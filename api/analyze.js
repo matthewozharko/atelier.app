@@ -11,13 +11,13 @@ module.exports = async function (req, res) {
     const occasion = body.occasion || "На каждый день";
     const weather = body.weather || "0°C";
 
-    async function callGemini(model, parts, isJson, temp) {
+    async function callGemini(modelPath, parts, isJson, temp) {
       const ctrl = new AbortController();
-      const t = setTimeout(function () { ctrl.abort(); }, 7500);
+      const t = setTimeout(function () { ctrl.abort(); }, 20000);
       try {
         const cfg = { temperature: temp };
         if (isJson) cfg.responseMimeType = "application/json";
-        const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent?key=" + apiKey, {
+        const r = await fetch("https://generativelanguage.googleapis.com/v1beta/" + modelPath + ":generateContent?key=" + apiKey, {
           method: "POST",
           signal: ctrl.signal,
           headers: { "Content-Type": "application/json" },
@@ -34,15 +34,23 @@ module.exports = async function (req, res) {
     if (action === "tryon") {
       if (!imageBase64) return res.status(400).json({ error: "No image" });
       const outfitText = body.outfit || "stylish modern outfit";
-      const imgModels = ["gemini-2.5-flash-image", "gemini-2.0-flash-exp-image-generation"];
+      const listR = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + apiKey);
+      let imgModels = [];
+      if (listR.ok) {
+        const lj = await listR.json();
+        imgModels = (lj.models || []).filter(function (m) {
+          return m.supportedGenerationMethods && m.supportedGenerationMethods.indexOf("generateContent") !== -1 &&
+            (m.name.indexOf("image") !== -1 || m.name.indexOf("banana") !== -1);
+        }).map(function (m) { return m.name; });
+      }
       for (let i = 0; i < imgModels.length; i++) {
         try {
-          const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + imgModels[i] + ":generateContent?key=" + apiKey, {
+          const r = await fetch("https://generativelanguage.googleapis.com/v1beta/" + imgModels[i] + ":generateContent?key=" + apiKey, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               contents: [{ parts: [
-                { text: "Edit this photo: keep the same person, face and background, replace only their clothes with: " + outfitText + ". Realistic photo." },
+                { text: "Edit this photo: keep the exact same person, face and background, replace only their clothes with: " + outfitText + ". Realistic photo." },
                 { inline_data: { mime_type: "image/jpeg", data: imageBase64 } }
               ]}],
               generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
@@ -60,7 +68,7 @@ module.exports = async function (req, res) {
           }
         } catch (e) {}
       }
-      return res.status(200).json({ unavailable: true, message: "Виртуальная примерка доступна на PRO-тарифе API (бесплатный лимит генерации фото пока закрыт)." });
+      return res.status(200).json({ unavailable: true, message: "Виртуальная примерка доступна на PRO-тарифе API (на бесплатном лимите генерация фото закрыта)." });
     }
 
     let promptParts = [];
@@ -88,24 +96,45 @@ module.exports = async function (req, res) {
       promptParts = [{ text: promptText }, { inline_data: { mime_type: "image/jpeg", data: imageBase64 } }];
     }
 
-    const fastModels = ["gemini-3.8-flash", "gemini-flash-latest", "gemini-3.8-flash-lite"];
     let geminiData = null;
-    let lastErr = "";
-    for (let i = 0; i < fastModels.length; i++) {
+    const errs = [];
+    const tempVal = mode === "roast" ? 0.85 : 0.4;
+
+    // 1. Бьём сразу в главную модель (2 попытки с паузой)
+    for (let k = 0; k < 2; k++) {
       try {
-        const r = await callGemini(fastModels[i], promptParts, true, mode === "roast" ? 0.85 : 0.4);
-        if (r.ok) {
-          geminiData = await r.json();
-          break;
-        } else {
-          lastErr = fastModels[i] + " (" + r.status + "): " + (await r.text()).slice(0, 100);
+        const r = await callGemini("models/gemini-3.8-flash", promptParts, true, tempVal);
+        if (r.ok) { geminiData = await r.json(); break; }
+        errs.push("3.8-flash(" + r.status + "): " + (await r.text()).slice(0, 70));
+        if (r.status === 503) await new Promise(function (fn) { setTimeout(fn, 1500); });
+        else break;
+      } catch (e) { errs.push("3.8-flash: " + e.message); }
+    }
+
+    // 2. Если 3.8-flash перегружена — узнаём живой список моделей у Google
+    if (!geminiData) {
+      const listR = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + apiKey);
+      if (listR.ok) {
+        const lj = await listR.json();
+        const backups = (lj.models || []).filter(function (m) {
+          const n = m.name;
+          return m.supportedGenerationMethods && m.supportedGenerationMethods.indexOf("generateContent") !== -1 &&
+            n !== "models/gemini-3.8-flash" && (n.indexOf("gemini") !== -1 || n.indexOf("gemma-3") !== -1) &&
+            n.indexOf("1.5") === -1 && n.indexOf("2.0") === -1 && n.indexOf("2.5") === -1 &&
+            n.indexOf("tts") === -1 && n.indexOf("image") === -1 && n.indexOf("robotics") === -1;
+        }).map(function (m) { return m.name; }).slice(0, 3);
+
+        for (let b = 0; b < backups.length; b++) {
+          try {
+            const r = await callGemini(backups[b], promptParts, backups[b].indexOf("gemini") !== -1, tempVal);
+            if (r.ok) { geminiData = await r.json(); break; }
+            errs.push(backups[b] + "(" + r.status + ")");
+          } catch (e) { errs.push(backups[b] + ": " + e.message); }
         }
-      } catch (e) {
-        lastErr = fastModels[i] + ": " + e.message;
       }
     }
 
-    if (!geminiData) return res.status(502).json({ error: "ИИ сейчас перегружен: " + lastErr });
+    if (!geminiData) return res.status(502).json({ error: "Перегруз ИИ: " + errs.join(" | ") });
     let rawText = geminiData.candidates[0].content.parts[0].text;
     const s = rawText.indexOf("{");
     const e = rawText.lastIndexOf("}");
