@@ -12,42 +12,25 @@
   <style>
     :root { --ink: #0f172a; --ink-muted: #52637a; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    overflow-x: clip {
+    body {
       margin: 0;
       background: linear-gradient(135deg, #c9ddf2 0%, #b3cde8 100%);
-      color: var(--ink);
-      font-family: 'Manrope', sans-serif;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-      overflow-x: hidden;
+      color: var(--ink); font-family: 'Manrope', sans-serif;
+      display: flex; justify-content: center; min-height: 100vh; overflow-x: clip;
     }
     .font-editorial { font-family: 'Cormorant Garamond', serif; }
-
     .app-shell {
       width: 100%; max-width: 430px; min-height: 100vh;
       background: linear-gradient(175deg, #f5f9ff 0%, #e4effb 48%, #d2e4f6 100%);
       position: relative; box-shadow: 0 24px 80px rgba(15, 35, 70, 0.14);
       overflow-x: clip; padding-bottom: 98px;
     }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(16px, -12px) scale(1.06); }
-    }
-    .ambient-spot {
-      position: absolute; border-radius: 50%; filter: blur(75px);
-      pointer-events: none; transition: background 0.6s ease;
-      animation: floatSlow 11s ease-in-out infinite;
-    }
-
+    @keyframes floatSlow { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(16px, -12px) scale(1.06); } }
+    .ambient-spot { position: absolute; border-radius: 50%; filter: blur(75px); pointer-events: none; transition: background 0.6s ease; animation: floatSlow 11s ease-in-out infinite; }
     .glass-card {
-      background: rgba(255, 255, 255, 0.76);
-      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.94);
-      box-shadow: 0 8px 28px rgba(15, 35, 70, 0.05);
+      background: rgba(255, 255, 255, 0.76); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.94); box-shadow: 0 8px 28px rgba(15, 35, 70, 0.05);
     }
-
     .mode-track {
       position: relative; display: grid; grid-template-columns: 1fr 1fr;
       background: rgba(255, 255, 255, 0.48); border: 1px solid rgba(255, 255, 255, 0.88);
@@ -55,36 +38,24 @@
     }
     .mode-pill {
       position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px);
-      border-radius: 12px; background: #ffffff;
-      box-shadow: 0 4px 16px rgba(15, 35, 70, 0.08);
+      border-radius: 12px; background: #ffffff; box-shadow: 0 4px 16px rgba(15, 35, 70, 0.08);
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); z-index: 1;
     }
     .mode-track[data-mode="pro"] .mode-pill { transform: translateX(100%); }
     .mode-btn { position: relative; z-index: 2; transition: color 0.3s ease; }
-
     input[type=range].temp-slider {
-      -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, #3b82f6 0%, #93c5fd 40%, #e2e8f0 55%, #f59e0b 100%);
-      outline: none;
+      -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 99px;
+      background: linear-gradient(90deg, #3b82f6 0%, #93c5fd 40%, #e2e8f0 55%, #f59e0b 100%); outline: none;
     }
     input[type=range].temp-slider::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none; width: 20px; height: 20px;
-      border-radius: 50%; background: #ffffff; border: 2.5px solid #0f172a;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.22); cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%;
+      background: #ffffff; border: 2.5px solid #0f172a; box-shadow: 0 2px 8px rgba(0,0,0,0.22); cursor: pointer;
     }
-
     .tab-stage { position: relative; width: 100%; }
     .tab-pane { transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
     .tab-hidden { opacity: 0; transform: translateY(8px); pointer-events: none; position: absolute; top: 0; left: 0; right: 0; visibility: hidden; }
     .tab-active { opacity: 1; transform: translateY(0); position: relative; visibility: visible; }
-
-    @keyframes scanSweep {
-      0% { transform: translateY(-10%); opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { transform: translateY(220px); opacity: 0; }
-    }
+    @keyframes scanSweep { 0% { transform: translateY(-10%); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(220px); opacity: 0; } }
     .clean-scanner {
       position: absolute; top: 0; left: 0; right: 0; height: 48px;
       background: linear-gradient(180deg, transparent 0%, rgba(30, 64, 175, 0.10) 85%, rgba(30, 64, 175, 0.75) 100%);
@@ -92,7 +63,6 @@
     }
     @keyframes shakeErr { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
     .shake-box { animation: shakeErr 0.3s ease; border-color: #7f1d32 !important; }
-
     .modal-backdrop { transition: opacity 0.3s ease; }
     .modal-panel { transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
     .sheet-closed { pointer-events: none; }
@@ -101,13 +71,7 @@
     .sheet-open { pointer-events: auto; }
     .sheet-open .modal-backdrop { opacity: 1; }
     .sheet-open .modal-panel { transform: translateY(0); }
-
-    .garment-picked {
-      background: rgba(255, 255, 255, 0.96) !important;
-      border-color: #1e40af !important;
-      box-shadow: 0 12px 28px rgba(30, 64, 175, 0.14) !important;
-      transform: translateY(-3px);
-    }
+    .garment-picked { background: rgba(255, 255, 255, 0.96) !important; border-color: #1e40af !important; box-shadow: 0 12px 28px rgba(30, 64, 175, 0.14) !important; transform: translateY(-3px); }
     .hide-scroll::-webkit-scrollbar { display: none; }
   </style>
 </head>
@@ -123,7 +87,6 @@
         </div>
         <span class="font-editorial text-2xl font-bold tracking-tight text-[#0f172a]">Atelier</span>
       </div>
-
       <button onclick="switchTab('sub')" class="px-3.5 py-1.5 rounded-full bg-white/90 shadow-sm border border-white text-xs font-semibold text-[#0f172a] active:scale-95 transition flex items-center gap-1.5">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <span id="scansLeftBadge">3 разбора</span>
@@ -140,7 +103,6 @@
     </section>
 
     <div class="tab-stage px-5 pt-1.5">
-      <!-- ==================== ВКЛАДКА 1: РАЗБОР ==================== -->
       <main id="tab-scan" class="tab-pane tab-active space-y-3">
         <div id="modeTrack" class="mode-track" data-mode="roast">
           <div class="mode-pill"></div>
@@ -154,7 +116,6 @@
           </button>
         </div>
 
-        <!-- Ползунок погоды -->
         <div class="rounded-2xl p-3 glass-card space-y-1.5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-[#52637a]">Погода на улице</span>
@@ -163,7 +124,6 @@
           <input id="tempSlider" type="range" min="-25" max="35" step="1" value="-2" class="temp-slider" oninput="updateTemp(this.value)" onchange="updateTemp(this.value)">
         </div>
 
-        <!-- Повод -->
         <div class="flex items-center gap-1.5 overflow-x-auto hide-scroll">
           <button onclick="selectOccasion(this, 'На каждый день')" class="occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#0f172a] text-white shadow-sm transition-all">Повседневный</button>
           <button onclick="selectOccasion(this, 'Свидание')" class="occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/70 text-[#475569] border border-white transition-all">Свидание</button>
@@ -171,7 +131,6 @@
           <button onclick="selectOccasion(this, 'Вечерний выход')" class="occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/70 text-[#475569] border border-white transition-all">Вечер</button>
         </div>
 
-        <!-- Фото -->
         <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhoto(event)">
         <div id="dropZone" onclick="document.getElementById('photoInput').click()" class="relative h-[200px] rounded-[22px] glass-card cursor-pointer overflow-hidden group transition-all">
           <img id="previewImage" class="hidden w-full h-full object-cover" />
@@ -242,7 +201,7 @@
         </section>
       </main>
 
-      <!-- ==================== ВКЛАДКА 2: ГАРДЕРОБ ==================== -->
+      <!-- ГАРДЕРОБ -->
       <main id="tab-wardrobe" class="tab-pane tab-hidden space-y-4 pt-2">
         <div class="rounded-[24px] p-5 glass-card">
           <div class="flex items-center justify-between mb-2">
@@ -280,31 +239,26 @@
               <div class="h-20 flex items-center justify-center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.3"><path d="M12 3l3 2 4 1.5L21 15l-3 1-1-5v10H7V11l-1 5-3-1 2-8.5L9 5l3-2z"/></svg></div>
               <div class="mt-2"><div class="text-xs font-bold text-[#0f172a] truncate">Чёрный пуховик</div><div class="text-[11px] text-[#52637a]">Зима</div></div>
             </div>
-
             <div data-name="Серый джемпер оверсайз" class="garment-card rounded-[20px] glass-card p-3.5 transition-all duration-500">
               <div class="flex justify-end"><span class="w-2.5 h-2.5 rounded-full bg-[#94a3b8] border border-black/10"></span></div>
               <div class="h-20 flex items-center justify-center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.3"><path d="M6 4l3-1a3 3 0 0 0 6 0l3 1 3 4-2.5 2L17 8v12H7V8L5.5 10 3 8l3-4z"/></svg></div>
               <div class="mt-2"><div class="text-xs font-bold text-[#0f172a] truncate">Серый джемпер</div><div class="text-[11px] text-[#52637a]">Трикотаж</div></div>
             </div>
-
             <div data-name="Прямые брюки графит" class="garment-card rounded-[20px] glass-card p-3.5 transition-all duration-500">
               <div class="flex justify-end"><span class="w-2.5 h-2.5 rounded-full bg-[#334155] border border-black/10"></span></div>
               <div class="h-20 flex items-center justify-center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.3"><path d="M7 3h10l1.5 18h-4.5L12 10l-2 11H5.5L7 3z"/></svg></div>
               <div class="mt-2"><div class="text-xs font-bold text-[#0f172a] truncate">Прямые брюки</div><div class="text-[11px] text-[#52637a]">Графит</div></div>
             </div>
-
             <div data-name="Белые кожаные кеды (лето/весна)" class="garment-card rounded-[20px] glass-card p-3.5 transition-all duration-500">
               <div class="flex justify-end"><span class="w-2.5 h-2.5 rounded-full bg-[#f8fafc] border border-black/15"></span></div>
               <div class="h-20 flex items-center justify-center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.3"><path d="M4 15v3h16v-2c0-1.5-2-2.5-4.5-3L12 8l-4 3-4 4z"/></svg></div>
               <div class="mt-2"><div class="text-xs font-bold text-[#0f172a] truncate">Белые кеды</div><div class="text-[11px] text-[#52637a]">Лето / Весна</div></div>
             </div>
-
             <div data-name="Тёплые кожаные ботинки челси" class="garment-card rounded-[20px] glass-card p-3.5 transition-all duration-500">
               <div class="flex justify-end"><span class="w-2.5 h-2.5 rounded-full bg-[#0f172a] border border-black/10"></span></div>
               <div class="h-20 flex items-center justify-center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.3"><path d="M6 5h5v7l5 2.5c2 .8 3 1.8 3 3.5H5V5z"/></svg></div>
               <div class="mt-2"><div class="text-xs font-bold text-[#0f172a] truncate">Ботинки челси</div><div class="text-[11px] text-[#52637a]">Зима / Осень</div></div>
             </div>
-
             <button onclick="document.getElementById('addGarmentInput').click()" class="rounded-[20px] border border-dashed border-[#9bbce0] bg-white/35 p-3.5 flex flex-col items-center justify-center gap-2 transition min-h-[152px]">
               <div class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-[#1e40af]"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
               <span class="text-xs font-semibold text-[#475569]">Загрузить вещь</span>
@@ -313,7 +267,7 @@
         </div>
       </main>
 
-      <!-- ==================== ВКЛАДКА 3: ПОДПИСКА ==================== -->
+      <!-- ПОДПИСКА -->
       <main id="tab-sub" class="tab-pane tab-hidden space-y-4 pt-2">
         <div class="rounded-[24px] p-5 glass-card">
           <div class="text-xs font-semibold text-[#1e40af] mb-1">Клуб Atelier</div>
@@ -324,26 +278,14 @@
         </div>
 
         <div class="space-y-2.5 text-xs text-[#334155]">
-          <div class="p-4 rounded-2xl glass-card flex items-center gap-3">
-            <span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span>
-            <span>Открыты <b>все 3 варианта капсул</b> с прямыми ссылками под каждое фото</span>
-          </div>
-          <div class="p-4 rounded-2xl glass-card flex items-center gap-3">
-            <span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span>
-            <span><b>Безлимитные</b> прожарки, оценки стиля и подбор комплектов из шкафа</span>
-          </div>
-          <div class="p-4 rounded-2xl glass-card flex items-center gap-3">
-            <span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span>
-            <span>Доступ к <b>виртуальной примерке</b> одежды прямо на ваше фото</span>
-          </div>
+          <div class="p-4 rounded-2xl glass-card flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span><span>Открыты <b>все 3 варианта капсул</b> с прямыми ссылками под каждое фото</span></div>
+          <div class="p-4 rounded-2xl glass-card flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span><span><b>Безлимитные</b> прожарки, оценки стиля и подбор комплектов из шкафа</span></div>
+          <div class="p-4 rounded-2xl glass-card flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span><span>Доступ к <b>виртуальной примерке</b> одежды прямо на ваше фото</span></div>
         </div>
 
         <div class="rounded-[24px] p-5 glass-card space-y-3 border-[#1e40af]/30">
           <div class="flex items-center justify-between">
-            <div>
-              <div class="text-sm font-bold text-[#0f172a]">Месяц безлимита</div>
-              <div class="text-[11px] text-[#52637a]">Отмена в любой момент</div>
-            </div>
+            <div><div class="text-sm font-bold text-[#0f172a]">Месяц безлимита</div><div class="text-[11px] text-[#52637a]">Отмена в любой момент</div></div>
             <div class="font-editorial text-2xl font-bold text-[#1e40af]">299 ₽</div>
           </div>
           <button onclick="alert('Оплата через Telegram Stars (150 ★) или карту подключим на следующем шаге!')" class="w-full py-3.5 rounded-2xl bg-[#1e40af] text-white font-semibold text-xs shadow-[0_8px_22px_rgba(30,64,175,0.25)] active:scale-[0.98] transition">
@@ -373,7 +315,6 @@
     </nav>
   </div>
 
-  <!-- МОДАЛКИ -->
   <div id="tryOnSheet" class="sheet-closed fixed inset-0 z-50 flex items-end justify-center">
     <div onclick="toggleSheet('tryOnSheet', false)" class="modal-backdrop absolute inset-0 bg-[#0f172a]/55 backdrop-blur-md"></div>
     <div class="modal-panel relative w-full max-w-[430px] rounded-t-[28px] bg-gradient-to-b from-[#ffffff] to-[#eef5fc] p-5 pb-8 space-y-4">
@@ -403,10 +344,13 @@
 
   <script>
     if (window.Telegram && window.Telegram.WebApp) {
-      try { window.Telegram.WebApp.ready();
-  window.Telegram.WebApp.expand();
-  if (window.Telegram.WebApp.disableVerticalSwipes) {
-    window.Telegram.WebApp.disableVerticalSwipes(); } catch (e) {}
+      try {
+        window.Telegram.WebApp.ready();
+        window.Telegram.WebApp.expand();
+        if (window.Telegram.WebApp.disableVerticalSwipes) {
+          window.Telegram.WebApp.disableVerticalSwipes();
+        }
+      } catch (e) {}
     }
 
     var currentMode = 'roast';
@@ -416,7 +360,6 @@
     var uploadedImgObj = null;
     var lastOutfitPrompt = '';
 
-    // Жёстко ставим ползунок ровно на -2 при загрузке
     var sliderEl = document.getElementById('tempSlider');
     if (sliderEl) sliderEl.value = -2;
 
@@ -570,7 +513,11 @@
             weather: currentWeather
           })
         });
-        var data = await resp.json();
+        var rawText = await resp.text();
+        var data = null;
+        try { data = JSON.parse(rawText); } catch (pe) {
+          throw new Error('Сервер (' + resp.status + '): ' + rawText.slice(0, 100));
+        }
         if (!resp.ok) throw new Error(data.error || 'Ошибка сервера');
 
         freeScans = Math.max(0, freeScans - 1);
