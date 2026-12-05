@@ -12,7 +12,7 @@
   <style>
     :root { --ink: #0f172a; --ink-muted: #52637a; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body {
+    overflow-x: clip {
       margin: 0;
       background: linear-gradient(135deg, #c9ddf2 0%, #b3cde8 100%);
       color: var(--ink);
@@ -28,7 +28,7 @@
       width: 100%; max-width: 430px; min-height: 100vh;
       background: linear-gradient(175deg, #f5f9ff 0%, #e4effb 48%, #d2e4f6 100%);
       position: relative; box-shadow: 0 24px 80px rgba(15, 35, 70, 0.14);
-      overflow-x: hidden; padding-bottom: 98px;
+      overflow-x: clip; padding-bottom: 98px;
     }
 
     @keyframes floatSlow {
@@ -403,7 +403,10 @@
 
   <script>
     if (window.Telegram && window.Telegram.WebApp) {
-      try { window.Telegram.WebApp.ready(); window.Telegram.WebApp.expand(); } catch (e) {}
+      try { window.Telegram.WebApp.ready();
+  window.Telegram.WebApp.expand();
+  if (window.Telegram.WebApp.disableVerticalSwipes) {
+    window.Telegram.WebApp.disableVerticalSwipes(); } catch (e) {}
     }
 
     var currentMode = 'roast';
