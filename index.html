@@ -25,14 +25,10 @@
     .font-editorial { font-family: 'Cormorant Garamond', serif; }
 
     .app-shell {
-      width: 100%;
-      max-width: 430px;
-      min-height: 100vh;
+      width: 100%; max-width: 430px; min-height: 100vh;
       background: linear-gradient(175deg, #f5f9ff 0%, #e4effb 48%, #d2e4f6 100%);
-      position: relative;
-      box-shadow: 0 24px 80px rgba(15, 35, 70, 0.14);
-      overflow-x: hidden;
-      padding-bottom: 105px;
+      position: relative; box-shadow: 0 24px 80px rgba(15, 35, 70, 0.14);
+      overflow-x: hidden; padding-bottom: 105px;
     }
 
     @keyframes floatSlow {
@@ -47,16 +43,14 @@
 
     .glass-card {
       background: rgba(255, 255, 255, 0.74);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
+      backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(255, 255, 255, 0.94);
       box-shadow: 0 8px 30px rgba(15, 35, 70, 0.05);
     }
 
     .mode-track {
       position: relative; display: grid; grid-template-columns: 1fr 1fr;
-      background: rgba(255, 255, 255, 0.48);
-      border: 1px solid rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.48); border: 1px solid rgba(255, 255, 255, 0.88);
       border-radius: 18px; padding: 4px; backdrop-filter: blur(12px);
     }
     .mode-pill {
@@ -68,11 +62,9 @@
     .mode-track[data-mode="pro"] .mode-pill { transform: translateX(100%); }
     .mode-btn { position: relative; z-index: 2; transition: color 0.3s ease; }
 
-    /* Стильный ползунок температуры */
     input[type=range].temp-slider {
       -webkit-appearance: none; appearance: none; width: 100%; height: 6px;
-      border-radius: 99px; background: linear-gradient(90deg, #60a5fa 0%, #cbd5e1 50%, #f59e0b 100%);
-      outline: none;
+      border-radius: 99px; background: linear-gradient(90deg, #60a5fa 0%, #cbd5e1 50%, #f59e0b 100%); outline: none;
     }
     input[type=range].temp-slider::-webkit-slider-thumb {
       -webkit-appearance: none; appearance: none; width: 20px; height: 20px;
@@ -120,26 +112,20 @@
     <div class="ambient-spot w-72 h-72 -top-16 -left-16 bg-white/75"></div>
     <div id="modeGlow" class="ambient-spot w-64 h-64 top-20 -right-20 bg-[#e6c8d0]/55"></div>
 
-    <!-- ХЕДЕР -->
     <header class="sticky top-0 z-30 px-5 pt-4 pb-3 bg-[#f2f7fd]/75 backdrop-blur-xl border-b border-white/60 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
         <div class="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="1.9">
-            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
-          </svg>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="1.9"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
         </div>
         <span class="font-editorial text-2xl font-bold tracking-tight text-[#0f172a]">Atelier</span>
       </div>
 
       <button onclick="toggleSheet('paywallSheet', true)" class="px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white shadow-sm border border-white text-xs font-semibold text-[#0f172a] active:scale-95 transition flex items-center gap-1.5">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2.2">
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-        </svg>
-        <span id="scansLeftBadge">3 попытки</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span id="scansLeftBadge">3 разбора</span>
       </button>
     </header>
 
-    <!-- ОБЛОЖКА -->
     <section id="heroHeader" class="px-5 pt-5 pb-3">
       <h1 class="font-editorial text-[34px] leading-[1.04] text-[#0f172a] font-bold">
         Ваш образ,<br>
@@ -151,25 +137,20 @@
     </section>
 
     <div class="tab-stage px-5 pt-2">
-      <!-- ==================== ВКЛАДКА 1: РАЗБОР ==================== -->
+      <!-- ВКЛАДКА 1: РАЗБОР -->
       <main id="tab-scan" class="tab-pane tab-active space-y-3.5">
         <div id="modeTrack" class="mode-track" data-mode="roast">
           <div class="mode-pill"></div>
           <button onclick="setMode('roast')" class="mode-btn py-2.5 px-3 flex items-center justify-center gap-2">
-            <svg id="icon-roast" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7f1d32" stroke-width="2">
-              <path d="M12 2c.5 4-2 6-2 9 0 1.66 1.34 3 3 3s3-1.34 3-3c0-1.5-.5-2.5-1-3.5 3 1.5 5 4.5 5 8a8 8 0 1 1-16 0c0-4.5 3.5-8.5 8-13.5z"/>
-            </svg>
+            <svg id="icon-roast" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7f1d32" stroke-width="2"><path d="M12 2c.5 4-2 6-2 9 0 1.66 1.34 3 3 3s3-1.34 3-3c0-1.5-.5-2.5-1-3.5 3 1.5 5 4.5 5 8a8 8 0 1 1-16 0c0-4.5 3.5-8.5 8-13.5z"/></svg>
             <span id="lbl-roast" class="text-xs font-bold text-[#0f172a]">Прожарка</span>
-          </button>
+            </button>
           <button onclick="setMode('pro')" class="mode-btn py-2.5 px-3 flex items-center justify-center gap-2">
-            <svg id="icon-pro" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2">
-              <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/>
-            </svg>
+            <svg id="icon-pro" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
             <span id="lbl-pro" class="text-xs font-semibold text-[#64748b]">Стилист</span>
           </button>
         </div>
 
-        <!-- Виджет выбора погоды и температуры -->
         <div class="rounded-2xl p-3.5 glass-card space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold text-[#52637a]">Погода на улице</span>
@@ -178,7 +159,6 @@
           <input id="tempSlider" type="range" min="-25" max="35" value="-2" class="temp-slider" oninput="updateTemp(this.value)">
         </div>
 
-        <!-- Повод -->
         <div class="flex items-center gap-2 overflow-x-auto hide-scroll py-0.5">
           <button onclick="selectOccasion(this, 'На каждый день')" class="occ-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#0f172a] text-white shadow-sm transition-all">Повседневный</button>
           <button onclick="selectOccasion(this, 'Свидание')" class="occ-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/65 text-[#475569] border border-white hover:bg-white transition-all">Свидание</button>
@@ -186,7 +166,6 @@
           <button onclick="selectOccasion(this, 'Вечерний выход')" class="occ-chip shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-white/65 text-[#475569] border border-white hover:bg-white transition-all">Вечер</button>
         </div>
 
-        <!-- Фото -->
         <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhoto(event)">
         <div id="dropZone" onclick="document.getElementById('photoInput').click()" class="relative h-[260px] rounded-[24px] glass-card cursor-pointer overflow-hidden group transition-all hover:shadow-[0_12px_36px_rgba(30,64,175,0.10)]">
           <img id="previewImage" class="hidden w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
@@ -204,6 +183,7 @@
             <div class="text-xs text-[#64748b] mt-1 max-w-[220px]">Кадр в зеркало или в полный рост</div>
           </div>
         </div>
+
         <button id="mainActionBtn" onclick="runAnalysis()" class="w-full py-4 rounded-2xl font-semibold text-[13px] tracking-wide transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2 bg-[#7f1d32] text-[#fff8f9] shadow-[0_10px_26px_rgba(127,29,50,0.24)]">
           <span>Разобрать с юмором</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
@@ -211,7 +191,6 @@
 
         <div id="errorBanner" class="hidden rounded-2xl p-3.5 bg-[#7f1d32]/10 border border-[#7f1d32]/25 text-xs text-[#7f1d32] font-medium"></div>
 
-        <!-- РЕЗУЛЬТАТ -->
         <section id="resultContainer" class="hidden space-y-3.5 pt-1">
           <div class="rounded-[24px] p-5 glass-card">
             <div class="flex items-center justify-between gap-4">
@@ -248,7 +227,6 @@
             </div>
           </div>
 
-          <!-- 3 КАПСУЛЫ (1-я открыта + примерка, 2-я и 3-я за замком) -->
           <div id="capsulesWrapper" class="space-y-3"></div>
 
           <button onclick="openStoryModal()" class="w-full py-3.5 rounded-2xl bg-[#0f172a] text-white font-semibold text-xs tracking-wide hover:bg-[#1e293b] active:scale-[0.98] transition flex items-center justify-center gap-2 shadow-md">
@@ -257,14 +235,15 @@
           </button>
         </section>
       </main>
-      <!-- ==================== ВКЛАДКА 2: ГАРДЕРОБ ==================== -->
+
+      <!-- ВКЛАДКА 2: ГАРДЕРОБ -->
       <main id="tab-wardrobe" class="tab-pane tab-hidden space-y-4">
         <div class="rounded-[24px] p-5 glass-card">
           <div class="flex items-center justify-between mb-2">
             <div>
               <div class="text-xs font-semibold text-[#1e40af]">Личный шкаф</div>
               <div id="wardrobeTempTitle" class="font-editorial text-2xl font-bold text-[#0f172a] mt-0.5">Погода · -2°C, Прохладно</div>
-            </div>
+              </div>
             <div class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="1.7"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
             </div>
@@ -329,7 +308,6 @@
       </main>
     </div>
 
-    <!-- НИЖНЕЕ МЕНЮ -->
     <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] rounded-[22px] bg-white/85 backdrop-blur-2xl border border-white p-1.5 flex items-center justify-around z-40 shadow-[0_12px_36px_rgba(15,35,70,0.12)]">
       <button id="nav-scan" onclick="switchTab('scan')" class="flex-1 py-2 rounded-2xl bg-[#eaf2fc] text-[#1e40af] flex flex-col items-center gap-1 transition-all duration-300">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
@@ -345,7 +323,6 @@
       </button>
     </nav>
 
-    <!-- ШТОРКА ПОДПИСКИ -->
     <div id="paywallSheet" class="sheet-closed fixed inset-0 z-50 flex items-end justify-center pointer-events-none">
       <div onclick="toggleSheet('paywallSheet', false)" class="sheet-backdrop absolute inset-0 bg-[#0f172a]/45 backdrop-blur-sm"></div>
       <div class="sheet-panel relative w-full max-w-[430px] rounded-t-[28px] bg-gradient-to-b from-[#ffffff] to-[#eef5fc] p-6 pb-8 space-y-5 pointer-events-auto shadow-2xl">
@@ -357,13 +334,11 @@
           </div>
           <button onclick="toggleSheet('paywallSheet', false)" class="w-8 h-8 rounded-full bg-[#e2ecf8] flex items-center justify-center text-[#475569]">✕</button>
         </div>
-
         <div class="space-y-2 text-xs text-[#334155]">
           <div class="p-3.5 rounded-2xl bg-white/85 border border-white flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#1e40af]"></span><span>Все 3 готовых образа под каждое ваше фото и погоду</span></div>
           <div class="p-3.5 rounded-2xl bg-white/85 border border-white flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#1e40af]"></span><span>Безлимитный разбор и подбор вещей из гардероба</span></div>
           <div class="p-3.5 rounded-2xl bg-white/85 border border-white flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-[#1e40af]"></span><span>Виртуальная примерка одежды прямо на ваше фото</span></div>
         </div>
-
         <div class="space-y-2.5 pt-1">
           <button onclick="alert('Оплата 299 ₽ / мес через Telegram Stars (150 ★) подключим на следующем шаге!')" class="w-full py-4 rounded-2xl bg-[#1e40af] text-white font-semibold text-xs shadow-[0_8px_22px_rgba(30,64,175,0.25)] active:scale-[0.98] transition">
             Открыть доступ за 299 ₽ в месяц
@@ -375,7 +350,6 @@
       </div>
     </div>
 
-    <!-- ШТОРКА ВИРТУАЛЬНОЙ ПРИМЕРКИ -->
     <div id="tryOnSheet" class="sheet-closed fixed inset-0 z-50 flex items-end justify-center pointer-events-none">
       <div onclick="toggleSheet('tryOnSheet', false)" class="sheet-backdrop absolute inset-0 bg-[#0f172a]/55 backdrop-blur-md"></div>
       <div class="sheet-panel relative w-full max-w-[430px] rounded-t-[28px] bg-gradient-to-b from-[#ffffff] to-[#eef5fc] p-5 pb-8 space-y-4 pointer-events-auto">
@@ -387,7 +361,6 @@
       </div>
     </div>
 
-    <!-- ШТОРКА ПОСТЕРА 9:16 -->
     <div id="storySheet" class="sheet-closed fixed inset-0 z-50 flex items-end justify-center pointer-events-none">
       <div onclick="toggleSheet('storySheet', false)" class="sheet-backdrop absolute inset-0 bg-[#0f172a]/55 backdrop-blur-md"></div>
       <div class="sheet-panel relative w-full max-w-[430px] rounded-t-[28px] bg-gradient-to-b from-[#ffffff] to-[#eef5fc] p-5 pb-7 space-y-4 pointer-events-auto">
@@ -397,7 +370,7 @@
         </div>
         <div class="flex justify-center">
           <canvas id="storyCanvas" width="540" height="960" class="w-[215px] h-[382px] rounded-2xl border border-white shadow-xl"></canvas>
-        </div>
+          </div>
         <button onclick="downloadStoryPoster()" class="w-full py-3.5 rounded-2xl bg-[#0f172a] text-white font-semibold text-xs active:scale-[0.98] transition">
           Скачать картинку
         </button>
@@ -418,7 +391,6 @@
     let uploadedImgObj = null;
     let lastOutfitPrompt = '';
 
-    // Счётчик 3 бесплатных генераций
     let freeScans = parseInt(localStorage.getItem('atelier_scans') ?? '3', 10);
     function updateScansBadge() {
       const b = document.getElementById('scansLeftBadge');
@@ -578,7 +550,6 @@
         btn.disabled = false; btn.style.opacity = "1";
       }
     }
-
     function renderResult(data) {
       const accentColor = currentMode === 'roast' ? '#7f1d32' : '#1e40af';
       const tag = document.getElementById('resTag');
@@ -594,7 +565,6 @@
         <span class="w-5 h-5 rounded-full border border-black/15" style="background:${hex}"></span>
       ).join('');
 
-      // Отрисовка 3 вариантов образов (1 открытый + 2 платных за замком)
       const capWrap = document.getElementById('capsulesWrapper');
       const capsules = data.capsules || [];
       let html = '';
@@ -616,7 +586,7 @@
             </a>;
         }).join('');
 
-        html += `
+        html += 
           <div class="rounded-[24px] p-4 glass-card space-y-3">
             <div class="flex items-center justify-between px-1">
               <div class="text-xs font-bold text-[#0f172a]">${c0.title || 'Вариант 1 · Рекомендация'}</div>
@@ -625,21 +595,20 @@
             <p class="text-xs text-[#475569] px-1">${c0.summary || ''}</p>
             <div class="space-y-2">${itemsHtml}</div>
             <button onclick="runTryOn()" class="w-full py-3 rounded-xl bg-[#eaf2fc] hover:bg-[#dce9fa] text-[#1e40af] font-semibold text-xs transition flex items-center justify-center gap-2">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
               <span>Примерить этот образ на моём фото</span>
             </button>
           </div>;
       }
 
-      // 2-й и 3-й варианты за красивым замком
       for (let i = 1; i < capsules.length; i++) {
         const cx = capsules[i];
-        html += 
+        html += `
           <div onclick="toggleSheet('paywallSheet', true)" class="rounded-[24px] p-4 glass-card cursor-pointer relative overflow-hidden group hover:border-[#1e40af]/40 transition">
             <div class="flex items-center justify-between mb-1.5">
               <div class="text-xs font-bold text-[#0f172a]">${cx.title || ('Вариант ' + (i + 1))}</div>
               <div class="px-2.5 py-0.5 rounded-full bg-[#0f172a] text-white text-[10px] font-semibold">Клуб</div>
-            </div>
+              </div>
             <p class="text-xs text-[#64748b] blur-[3.5px] select-none">${cx.summary || 'Стильное сочетание под ваш тип фигуры и выбранную погоду с прямыми ссылками...'}</p>
             <div class="mt-2.5 text-[11px] font-semibold text-[#1e40af]">Нажмите, чтобы открыть полный образ →</div>
           </div>;
@@ -679,7 +648,7 @@
             </div>;
         }
       } catch (e) {
-        box.innerHTML = <div class="text-xs text-[#7f1d32]">Ошибка примерки: ${e.message}</div>`;
+        box.innerHTML = <div class="text-xs text-[#7f1d32]">Ошибка примерки: ${e.message}</div>;
       }
     }
 
@@ -709,7 +678,7 @@
             card.classList.remove('garment-picked'); card.style.opacity = '0.45';
           }
         });
-        document.getElementById('assembledScore').innerText = Образ дня (${currentWeather}) · ${data.score || '9.5'} из 10;
+        document.getElementById('assembledScore').innerText = Образ дня (${currentWeather}) · ${data.score || '9.5'} из 10`;
         document.getElementById('assembledComment').innerText = data.comment || 'Отличное сочетание по погоде!';
         box.classList.remove('hidden');
       } catch (e) {
@@ -774,6 +743,7 @@
       if (open) { el.classList.remove('sheet-closed'); el.classList.add('sheet-open'); }
       else { el.classList.remove('sheet-open'); el.classList.add('sheet-closed'); }
     }
+
     function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
       const words = text.split(' ');
       let line = '';
@@ -805,7 +775,6 @@
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 28px "Cormorant Garamond", serif';
       ctx.fillText('Atelier', 42, 68);
-
       ctx.save();
       ctx.beginPath(); ctx.roundRect(40, 100, W - 80, 500, 28); ctx.clip();
       if (uploadedImgObj) {
