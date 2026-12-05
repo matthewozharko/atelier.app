@@ -53,7 +53,11 @@
     }
     .tab-stage { position: relative; width: 100%; }
     .tab-pane { transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-    .tab-hidden { opacity: 0; transform: translateY(8px); pointer-events: none; position: absolute; top: 0; left: 0; right: 0; visibility: hidden; }
+    .tab-hidden {
+      opacity: 0; transform: translateY(8px); pointer-events: none;
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 0; overflow: hidden; visibility: hidden;
+    }
     .tab-active { opacity: 1; transform: translateY(0); position: relative; visibility: visible; }
     @keyframes scanSweep { 0% { transform: translateY(-10%); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(220px); opacity: 0; } }
     .clean-scanner {
@@ -132,8 +136,8 @@
         </div>
 
         <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhoto(event)">
-        <div id="dropZone" onclick="document.getElementById('photoInput').click()" class="relative min-h-[200px] max-h-[340px] rounded-[22px] glass-card cursor-pointer overflow-hidden group transition-all flex items-center justify-center">
-  <img id="previewImage" class="hidden w-full max-h-[340px] object-contain" />
+        <div id="dropZone" onclick="document.getElementById('photoInput').click()" class="relative h-[200px] rounded-[22px] glass-card cursor-pointer overflow-hidden group transition-all">
+          <img id="previewImage" class="hidden w-full max-h-[380px] object-contain mx-auto block" />
           <div id="scanOverlay" class="hidden absolute inset-0 bg-[#eef5ff]/60 backdrop-blur-[3px] z-20">
             <div class="clean-scanner"></div>
             <div class="absolute inset-0 flex items-center justify-center">
@@ -201,7 +205,6 @@
         </section>
       </main>
 
-      <!-- ГАРДЕРОБ -->
       <main id="tab-wardrobe" class="tab-pane tab-hidden space-y-4 pt-2">
         <div class="rounded-[24px] p-5 glass-card">
           <div class="flex items-center justify-between mb-2">
@@ -267,7 +270,6 @@
         </div>
       </main>
 
-      <!-- ПОДПИСКА -->
       <main id="tab-sub" class="tab-pane tab-hidden space-y-4 pt-2">
         <div class="rounded-[24px] p-5 glass-card">
           <div class="text-xs font-semibold text-[#1e40af] mb-1">Клуб Atelier</div>
@@ -369,12 +371,18 @@
       if (saved !== null) freeScans = parseInt(saved, 10);
     } catch (e) {}
 
+    function pluralScans(n) {
+      if (n === 1) return ['1 разбор', '1 бесплатный разбор'];
+      if (n >= 2 && n <= 4) return [n + ' разбора', n + ' бесплатных разбора'];
+      return [n + ' разборов', n + ' бесплатных разборов'];
+    }
+
     function updateScansBadge() {
       var b = document.getElementById('scansLeftBadge');
       var subTxt = document.getElementById('subScansText');
-      var label = freeScans <= 0 ? 'Доступ (0)' : (freeScans === 1 ? '1 разбор' : freeScans + ' разбора');
-      if (b) b.innerText = label;
-      if (subTxt) subTxt.innerText = freeScans + ' бесплатных разбора';
+      var forms = pluralScans(freeScans);
+      if (b) b.innerText = freeScans <= 0 ? 'Доступ (0)' : forms[0];
+      if (subTxt) subTxt.innerText = forms[1];
     }
     updateScansBadge();
 
@@ -452,11 +460,13 @@
           var compressedDataUrl = c.toDataURL('image/jpeg', 0.82);
           compressedBase64 = compressedDataUrl.split(',')[1];
 
+          var dz = document.getElementById('dropZone');
+          dz.className = "relative rounded-[22px] glass-card cursor-pointer overflow-hidden group transition-all flex items-center justify-center p-1.5";
           var preview = document.getElementById('previewImage');
           preview.src = compressedDataUrl;
           preview.classList.remove('hidden');
           document.getElementById('uploadPrompt').classList.add('hidden');
-          document.getElementById('dropZone').classList.remove('shake-box');
+          dz.classList.remove('shake-box');
         };
         img.src = evt.target.result;
       };
@@ -483,10 +493,7 @@
       var errBanner = document.getElementById('errorBanner');
       errBanner.classList.add('hidden');
 
-      if (freeScans <= 0) {
-        switchTab('sub');
-        return;
-      }
+      if (freeScans <= 0) { switchTab('sub'); return; }
       if (!compressedBase64) {
         var dz = document.getElementById('dropZone');
         dz.classList.remove('shake-box'); void dz.offsetWidth; dz.classList.add('shake-box');
