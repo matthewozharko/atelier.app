@@ -132,8 +132,8 @@
         </div>
 
         <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhoto(event)">
-        <div id="dropZone" onclick="document.getElementById('photoInput').click()" class="relative h-[200px] rounded-[22px] glass-card cursor-pointer overflow-hidden group transition-all">
-          <img id="previewImage" class="hidden w-full h-full object-cover" />
+        <div id="dropZone" onclick="document.getElementById('photoInput').click()" class="relative min-h-[200px] max-h-[340px] rounded-[22px] glass-card cursor-pointer overflow-hidden group transition-all flex items-center justify-center">
+  <img id="previewImage" class="hidden w-full max-h-[340px] object-contain" />
           <div id="scanOverlay" class="hidden absolute inset-0 bg-[#eef5ff]/60 backdrop-blur-[3px] z-20">
             <div class="clean-scanner"></div>
             <div class="absolute inset-0 flex items-center justify-center">
