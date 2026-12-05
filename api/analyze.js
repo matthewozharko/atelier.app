@@ -42,7 +42,7 @@ module.exports = async function (req, res) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               contents: [{ parts: [
-                { text: "Edit this photo: keep the exact same person, face and background, replace only their clothes with: " + outfitText + ". Realistic photo." },
+                { text: "Edit this photo: keep the same person, face and background, replace only their clothes with: " + outfitText + ". Realistic photo." },
                 { inline_data: { mime_type: "image/jpeg", data: imageBase64 } }
               ]}],
               generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
@@ -54,13 +54,13 @@ module.exports = async function (req, res) {
             for (let p = 0; p < parts.length; p++) {
               const idata = parts[p].inlineData || parts[p].inline_data;
               if (idata && idata.data) {
-                return res.status(200).json({ image: "data:" + (idata.mimeType  idata.mime_type  "image/png") + ";base64," + idata.data });
+                return res.status(200).json({ image: "data:" + (idata.mimeType || idata.mime_type || "image/png") + ";base64," + idata.data });
               }
             }
           }
         } catch (e) {}
       }
-      return res.status(200).json({ unavailable: true, message: "Виртуальная примерка доступна на PRO-тарифе API (на бесплатном лимите генерация фото закрыта)." });
+      return res.status(200).json({ unavailable: true, message: "Виртуальная примерка доступна на PRO-тарифе API (бесплатный лимит генерации фото пока закрыт)." });
     }
 
     let promptParts = [];
@@ -78,6 +78,7 @@ module.exports = async function (req, res) {
       const modePrompt = mode === "roast"
         ? "РЕЖИМ ПРОЖАРКА: Пиши как дерзкий остроумный стендап-комик. Шути метко про одежду, обувь и вайб при погоде " + weather + " (никогда про лицо и тело!)."
         : "РЕЖИМ ТОП-СТИЛИСТ: Пиши как дорогой стилист. Спокойно разбери пропорции, цвета и соответствие погоде " + weather + ".";
+
       const promptText = [
         "Ты главный стилист Atelier. Повод: " + occasion + ". Погода: " + weather + ".",
         modePrompt,
