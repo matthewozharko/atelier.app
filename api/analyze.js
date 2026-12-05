@@ -75,7 +75,7 @@ module.exports = async function (req, res) {
     if (action === "wardrobe") {
       const items = body.items || [];
       const wPrompt = [
-        "Ты стилист Atelier. Погода: " + weather + ". Вещи в шкафу:",
+        "Ты стилист Atelier. Погода: " + weather + ". Не упоминай названия городов. Вещи в шкафу:",
         items.map(function (t, idx) { return idx + ": " + t; }).join("\n"),
         "Выбери лучший комплект под погоду. Верни СТРОГО JSON:",
         '{"score":9.5,"selected_indices":[0,1,2],"comment":"Почему это круто при ' + weather + ' (2 предложения)"}'
@@ -84,8 +84,8 @@ module.exports = async function (req, res) {
     } else {
       if (!imageBase64) return res.status(400).json({ error: "No image" });
       const modePrompt = mode === "roast"
-        ? "РЕЖИМ ПРОЖАРКА: Пиши как дерзкий остроумный стендап-комик. Шути метко про одежду, обувь и вайб при погоде " + weather + " (никогда про лицо и тело!)."
-        : "РЕЖИМ ТОП-СТИЛИСТ: Пиши как дорогой стилист. Спокойно разбери пропорции, цвета и соответствие погоде " + weather + ".";
+        ? "РЕЖИМ ПРОЖАРКА: Пиши как дерзкий остроумный стендап-комик. Шути метко про одежду, обувь и вайб при погоде " + weather + " (никогда не шути про лицо/тело и НИКОГДА не упоминай конкретные города вроде Питера или Москвы)."
+        : "РЕЖИМ ТОП-СТИЛИСТ: Пиши как дорогой стилист. Спокойно разбери пропорции, цвета и соответствие погоде " + weather + " (без упоминания городов).";
 
       const promptText = [
         "Ты главный стилист Atelier. Повод: " + occasion + ". Погода: " + weather + ".",
@@ -100,7 +100,6 @@ module.exports = async function (req, res) {
     const errs = [];
     const tempVal = mode === "roast" ? 0.85 : 0.4;
 
-    // 1. Бьём сразу в главную модель (2 попытки с паузой)
     for (let k = 0; k < 2; k++) {
       try {
         const r = await callGemini("models/gemini-3.8-flash", promptParts, true, tempVal);
@@ -111,7 +110,6 @@ module.exports = async function (req, res) {
       } catch (e) { errs.push("3.8-flash: " + e.message); }
     }
 
-    // 2. Если 3.8-flash перегружена — узнаём живой список моделей у Google
     if (!geminiData) {
       const listR = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + apiKey);
       if (listR.ok) {
