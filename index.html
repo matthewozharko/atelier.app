@@ -55,8 +55,7 @@
     .tab-pane { transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
     .tab-hidden {
       opacity: 0; transform: translateY(8px); pointer-events: none;
-      position: absolute; top: 0; left: 0; right: 0;
-      height: 0; overflow: hidden; visibility: hidden;
+      position: absolute; top: 0; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden;
     }
     .tab-active { opacity: 1; transform: translateY(0); position: relative; visibility: visible; }
     @keyframes scanSweep { 0% { transform: translateY(-10%); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(220px); opacity: 0; } }
@@ -85,7 +84,7 @@
     <div id="modeGlow" class="ambient-spot w-64 h-64 top-20 -right-20 bg-[#e6c8d0]/55"></div>
 
     <header class="sticky top-0 z-30 px-5 pt-3.5 pb-2.5 bg-[#f2f7fd]/80 backdrop-blur-xl border-b border-white/60 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
+      <div onclick="handleLogoTap()" class="flex items-center gap-2.5 cursor-pointer select-none">
         <div class="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="1.9"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg>
         </div>
@@ -101,9 +100,7 @@
       <h1 class="font-editorial text-[30px] leading-[1.04] text-[#0f172a] font-bold">
         Ваш образ, <span id="heroHighlight" class="italic font-semibold text-[#7f1d32] transition-colors duration-500">без прикрас.</span>
       </h1>
-      <p id="heroSub" class="text-xs text-[#52637a] mt-1 leading-relaxed">
-        Тонкая ирония и честный взгляд на ваш стиль.
-      </p>
+      <p id="heroSub" class="text-xs text-[#52637a] mt-1 leading-relaxed">Тонкая ирония и честный взгляд на ваш стиль.</p>
     </section>
 
     <div class="tab-stage px-5 pt-1.5">
@@ -205,6 +202,7 @@
         </section>
       </main>
 
+      <!-- ГАРДЕРОБ -->
       <main id="tab-wardrobe" class="tab-pane tab-hidden space-y-4 pt-2">
         <div class="rounded-[24px] p-5 glass-card">
           <div class="flex items-center justify-between mb-2">
@@ -270,28 +268,39 @@
         </div>
       </main>
 
-      <main id="tab-sub" class="tab-pane tab-hidden space-y-4 pt-2">
+      <!-- ПОДПИСКА -->
+      <main id="tab-sub" class="tab-pane tab-hidden space-y-3.5 pt-2">
         <div class="rounded-[24px] p-5 glass-card">
           <div class="text-xs font-semibold text-[#1e40af] mb-1">Клуб Atelier</div>
           <h2 class="font-editorial text-3xl font-bold text-[#0f172a] leading-tight">Полный доступ к стилю</h2>
           <p class="text-xs text-[#52637a] mt-2 leading-relaxed">
-            У вас осталось: <span id="subScansText" class="font-bold text-[#0f172a]">3 бесплатных разбора</span>. Откройте все возможности стилиста без ограничений.
+            У вас осталось: <span id="subScansText" class="font-bold text-[#0f172a]">3 бесплатных разбора</span>.
           </p>
         </div>
 
-        <div class="space-y-2.5 text-xs text-[#334155]">
-          <div class="p-4 rounded-2xl glass-card flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span><span>Открыты <b>все 3 варианта капсул</b> с прямыми ссылками под каждое фото</span></div>
-          <div class="p-4 rounded-2xl glass-card flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span><span><b>Безлимитные</b> прожарки, оценки стиля и подбор комплектов из шкафа</span></div>
-          <div class="p-4 rounded-2xl glass-card flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span><span>Доступ к <b>виртуальной примерке</b> одежды прямо на ваше фото</span></div>
+        <div class="space-y-2 text-xs text-[#334155]">
+          <div class="p-3.5 rounded-2xl glass-card flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span><span>Открыты <b>все 3 варианта капсул</b> под каждое фото</span></div>
+          <div class="p-3.5 rounded-2xl glass-card flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span><span><b>Безлимитные</b> прожарки, оценки и умный гардероб</span></div>
         </div>
 
-        <div class="rounded-[24px] p-5 glass-card space-y-3 border-[#1e40af]/30">
+        <!-- Тарифы Telegram Stars -->
+        <div class="rounded-[24px] p-5 glass-card space-y-3 border-[#1e40af]/35">
           <div class="flex items-center justify-between">
-            <div><div class="text-sm font-bold text-[#0f172a]">Месяц безлимита</div><div class="text-[11px] text-[#52637a]">Отмена в любой момент</div></div>
-            <div class="font-editorial text-2xl font-bold text-[#1e40af]">299 ₽</div>
+            <div><div class="text-sm font-bold text-[#0f172a]">Месяц безлимита</div><div class="text-[11px] text-[#52637a]">Все функции и 3 капсулы</div></div>
+            <div class="font-editorial text-2xl font-bold text-[#1e40af]">150 ★</div>
           </div>
-          <button onclick="alert('Оплата через Telegram Stars (150 ★) или карту подключим на следующем шаге!')" class="w-full py-3.5 rounded-2xl bg-[#1e40af] text-white font-semibold text-xs shadow-[0_8px_22px_rgba(30,64,175,0.25)] active:scale-[0.98] transition">
-            Оформить доступ (150 ★ / 299 ₽)
+          <button id="btnBuyMonth" onclick="buyPlan('month')" class="w-full py-3.5 rounded-2xl bg-[#1e40af] text-white font-semibold text-xs shadow-[0_8px_22px_rgba(30,64,175,0.25)] active:scale-[0.98] transition">
+            Оформить за 150 ★ (~299 ₽)
+          </button>
+        </div>
+
+        <div class="rounded-[24px] p-4 glass-card space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div><div class="text-sm font-bold text-[#0f172a]">Пакет 10 разборов</div><div class="text-[11px] text-[#52637a]">Не сгорают по времени</div></div>
+            <div class="font-editorial text-xl font-bold text-[#0f172a]">50 ★</div>
+          </div>
+          <button id="btnBuyPack" onclick="buyPlan('pack')" class="w-full py-3 rounded-2xl bg-white border border-[#dbe7f6] text-[#0f172a] font-semibold text-xs active:scale-[0.98] transition">
+            Купить 10 разборов за 50 ★ (~99 ₽)
           </button>
         </div>
 
@@ -345,31 +354,54 @@
   </div>
 
   <script>
-    if (window.Telegram && window.Telegram.WebApp) {
+    var tgApp = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+    if (tgApp) {
       try {
-        window.Telegram.WebApp.ready();
-        window.Telegram.WebApp.expand();
-        if (window.Telegram.WebApp.disableVerticalSwipes) {
-          window.Telegram.WebApp.disableVerticalSwipes();
-        }
+        tgApp.ready();
+        tgApp.expand();
+        if (tgApp.disableVerticalSwipes) tgApp.disableVerticalSwipes();
       } catch (e) {}
     }
 
+    var ADMIN_TG_ID = 5249180032;
     var currentMode = 'roast';
     var currentOccasion = 'На каждый день';
     var currentWeather = '-2°C, Прохладно';
     var compressedBase64 = null;
     var uploadedImgObj = null;
     var lastOutfitPrompt = '';
+    var logoTapCount = 0;
+    var logoTapTimer = null;
 
     var sliderEl = document.getElementById('tempSlider');
     if (sliderEl) sliderEl.value = -2;
 
     var freeScans = 3;
+    var isPro = false;
+    var isDev = false;
     try {
       var saved = localStorage.getItem('atelier_scans');
       if (saved !== null) freeScans = parseInt(saved, 10);
+      if (localStorage.getItem('atelier_pro') === '1') isPro = true;
+      if (localStorage.getItem('atelier_dev') === '1') isDev = true;
     } catch (e) {}
+
+    if (tgApp && tgApp.initDataUnsafe && tgApp.initDataUnsafe.user && tgApp.initDataUnsafe.user.id === ADMIN_TG_ID) {
+      isDev = true;
+    }
+
+    function handleLogoTap() {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(function() { logoTapCount = 0; }, 1500);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        isDev = !isDev;
+        try { localStorage.setItem('atelier_dev', isDev ? '1' : '0'); } catch (e) {}
+        updateScansBadge();
+        alert(isDev ? 'Режим разработчика (DEV ∞) ВКЛЮЧЁН!' : 'Режим разработчика выключен (просмотр как обычный юзер).');
+      }
+    }
 
     function pluralScans(n) {
       if (n === 1) return ['1 разбор', '1 бесплатный разбор'];
@@ -380,6 +412,16 @@
     function updateScansBadge() {
       var b = document.getElementById('scansLeftBadge');
       var subTxt = document.getElementById('subScansText');
+      if (isDev) {
+        if (b) b.innerText = 'DEV ∞';
+        if (subTxt) subTxt.innerText = 'Безлимит разработчика (∞)';
+        return;
+      }
+      if (isPro) {
+        if (b) b.innerText = 'Клуб ∞';
+        if (subTxt) subTxt.innerText = 'Безлимитный доступ активен';
+        return;
+      }
       var forms = pluralScans(freeScans);
       if (b) b.innerText = freeScans <= 0 ? 'Доступ (0)' : forms[0];
       if (subTxt) subTxt.innerText = forms[1];
@@ -493,7 +535,7 @@
       var errBanner = document.getElementById('errorBanner');
       errBanner.classList.add('hidden');
 
-      if (freeScans <= 0) { switchTab('sub'); return; }
+      if (!isDev && !isPro && freeScans <= 0) { switchTab('sub'); return; }
       if (!compressedBase64) {
         var dz = document.getElementById('dropZone');
         dz.classList.remove('shake-box'); void dz.offsetWidth; dz.classList.add('shake-box');
@@ -527,9 +569,11 @@
         }
         if (!resp.ok) throw new Error(data.error || 'Ошибка сервера');
 
-        freeScans = Math.max(0, freeScans - 1);
-        try { localStorage.setItem('atelier_scans', String(freeScans)); } catch (e) {}
-        updateScansBadge();
+        if (!isDev && !isPro) {
+          freeScans = Math.max(0, freeScans - 1);
+          try { localStorage.setItem('atelier_scans', String(freeScans)); } catch (e) {}
+          updateScansBadge();
+        }
         renderResult(data);
       } catch (err) {
         errBanner.innerText = "Ошибка: " + err.message;
@@ -578,13 +622,20 @@
           '<span>Примерить этот образ на моём фото</span></button></div>';
       }
 
+      var unlocked = (isDev || isPro);
       for (var i = 1; i < capsules.length; i++) {
         var cx = capsules[i];
-        html += '<div onclick="switchTab(\'sub\')" class="rounded-[24px] p-4 glass-card cursor-pointer relative overflow-hidden">' +
-          '<div class="flex items-center justify-between mb-1.5"><div class="text-xs font-bold text-[#0f172a]">' + (cx.title || ('Вариант ' + (i + 1))) + '</div>' +
-          '<div class="px-2.5 py-0.5 rounded-full bg-[#0f172a] text-white text-[10px] font-semibold">Клуб</div></div>' +
-          '<p class="text-xs text-[#64748b] blur-[3.5px] select-none">' + (cx.summary || 'Стильное сочетание под ваш тип фигуры и выбранную погоду...') + '</p>' +
-          '<div class="mt-2.5 text-[11px] font-semibold text-[#1e40af]">Открыть в подписке →</div></div>';
+        if (unlocked) {
+          html += '<div class="rounded-[24px] p-4 glass-card space-y-2">' +
+            '<div class="flex items-center justify-between"><div class="text-xs font-bold text-[#0f172a]">' + (cx.title || ('Вариант ' + (i + 1))) + '</div><span class="text-[10px] font-semibold text-[#1e40af]">Клуб</span></div>' +
+            '<p class="text-xs text-[#334155]">' + (cx.summary || '') + '</p></div>';
+        } else {
+          html += '<div onclick="switchTab(\'sub\')" class="rounded-[24px] p-4 glass-card cursor-pointer relative overflow-hidden">' +
+            '<div class="flex items-center justify-between mb-1.5"><div class="text-xs font-bold text-[#0f172a]">' + (cx.title || ('Вариант ' + (i + 1))) + '</div>' +
+            '<div class="px-2.5 py-0.5 rounded-full bg-[#0f172a] text-white text-[10px] font-semibold">Клуб</div></div>' +
+            '<p class="text-xs text-[#64748b] blur-[3.5px] select-none">' + (cx.summary || 'Стильное сочетание под ваш тип фигуры и выбранную погоду...') + '</p>' +
+            '<div class="mt-2.5 text-[11px] font-semibold text-[#1e40af]">Открыть в подписке →</div></div>';
+        }
       }
       capWrap.innerHTML = html;
 
@@ -592,6 +643,48 @@
       var resBox = document.getElementById('resultContainer');
       resBox.classList.remove('hidden');
       resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    async function buyPlan(plan) {
+      if (!tgApp || !tgApp.openInvoice) {
+        alert('Оплата в звёздах работает при открытии внутри приложения Telegram!');
+        return;
+      }
+      var btnId = plan === 'pack' ? 'btnBuyPack' : 'btnBuyMonth';
+      var btn = document.getElementById(btnId);
+      var oldTxt = btn.innerText;
+      btn.disabled = true; btn.innerText = 'Создаём счёт...';
+
+      try {
+        var resp = await fetch('/api/invoice', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plan: plan })
+        });
+        var data = await resp.json();
+        if (!resp.ok || !data.invoiceLink) throw new Error(data.error || 'Не удалось создать счёт');
+
+        tgApp.openInvoice(data.invoiceLink, function(status) {
+          if (status === 'paid') {
+            if (plan === 'month') {
+              isPro = true;
+              try { localStorage.setItem('atelier_pro', '1'); } catch (e) {}
+            } else {
+              freeScans += 10;
+              try { localStorage.setItem('atelier_scans', String(freeScans)); } catch (e) {}
+            }
+            updateScansBadge();
+            switchTab('scan');
+            alert('Оплата прошла успешно! Доступ активирован.');
+          } else if (status === 'failed') {
+            alert('Платёж не прошёл. Попробуйте ещё раз.');
+          }
+        });
+      } catch (e) {
+        alert('Ошибка оплаты: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.innerText = oldTxt;
+      }
     }
 
     async function runTryOn() {
@@ -688,11 +781,13 @@
     }
 
     function shareInvite() {
+      var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(window.location.href) + '&text=' + encodeURIComponent('Зацени, как жёстко ИИ разбирает стиль и прожаривает фотки!');
+      if (tgApp && tgApp.openTelegramLink) {
+        tgApp.openTelegramLink(shareUrl);
+      }
       freeScans += 2;
       try { localStorage.setItem('atelier_scans', String(freeScans)); } catch (e) {}
       updateScansBadge();
-      switchTab('scan');
-      alert('Ссылка-приглашение скопирована! Начислено +2 бесплатных разбора.');
     }
 
     function toggleSheet(id, open) {
