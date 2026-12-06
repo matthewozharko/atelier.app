@@ -5,8 +5,30 @@ module.exports = async function (req, res) {
 
   try {
     const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
-    const plan = body.plan || "month";
 
+    // Отправка готового постера 9:16 прямо пользователю в чат Telegram
+    if (body.action === "poster") {
+      const chatId = body.chatId;
+      const imgB64 = body.imageBase64;
+      if (!chatId || !imgB64) return res.status(400).json({ error: "Откройте приложение внутри Telegram" });
+
+      const bin = Buffer.from(imgB64, "base64");
+      const form = new FormData();
+      form.append("chat_id", String(chatId));
+      form.append("caption", "Твой разбор стиля в Atelier ✨\nПроверить свой лук: @atelier_style_ai_bot");
+      form.append("photo", new Blob([bin], { type: "image/png" }), "atelier-story.png");
+
+      const sr = await fetch("https://api.telegram.org/bot" + botToken + "/sendPhoto", {
+        method: "POST",
+        body: form
+      });
+      const sj = await sr.json();
+      if (!sj.ok) return res.status(502).json({ error: sj.description || "Не удалось отправить фото" });
+      return res.status(200).json({ ok: true });
+    }
+
+    // Создание счёта Telegram Stars
+    const plan = body.plan || "month";
     const title = plan === "pack" ? "Пакет: 10 разборов Atelier" : "Atelier Клуб: Безлимит на месяц";
     const description = plan === "pack"
       ? "10 детальных разборов или прожарок с подбором образов под погоду"
