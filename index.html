@@ -275,7 +275,7 @@
         </div>
 
         <button onclick="shareInvite()" class="w-full py-3.5 rounded-2xl bg-white/85 border border-white text-[#0f172a] text-xs font-semibold shadow-sm active:scale-[0.98] transition">
-          Пригласить друга
+          Пригласить друга · +2 за первый вход
         </button>
       </main>
     </div>
@@ -311,7 +311,6 @@
       </div>
 
       <div class="space-y-2 pt-1">
-        <p id="posterShareStatus" role="status" class="text-xs text-[#52637a]"></p>
         <button onclick="sharePosterNative()" class="w-full py-3.5 rounded-2xl bg-[#1e40af] text-white font-semibold text-xs shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
           <span>Поделиться</span>
@@ -345,6 +344,9 @@
     var sliderEl = document.getElementById('tempSlider');
     if (sliderEl) sliderEl.value = -2;
 
+    var referralBalance = 0;
+    var inviteCode = '';
+    var referralSync;
     var freeScans = 3;
     var isPro = false;
     var isDev = false;
@@ -391,8 +393,8 @@
         if (subTxt) subTxt.innerText = 'Безлимитный доступ активен';
         return;
       }
-      var forms = pluralScans(freeScans);
-      if (b) b.innerText = freeScans <= 0 ? 'Доступ (0)' : forms[0];
+      var forms = pluralScans(freeScans + referralBalance);
+      if (b) b.innerText = freeScans + referralBalance <= 0 ? 'Доступ (0)' : forms[0];
       if (subTxt) subTxt.innerText = forms[1];
     }
     updateScansBadge();
@@ -504,7 +506,14 @@
       var errBanner = document.getElementById('errorBanner');
       errBanner.classList.add('hidden');
 
-      if (!isDev && !isPro && freeScans <= 0) { switchTab('sub'); return; }
+      if (!isDev && !isPro && freeScans + referralBalance <= 0) {
+        try { await refreshReferral(); } catch (error) {
+          errBanner.textContent = error.message;
+          errBanner.classList.remove('hidden');
+          return;
+        }
+        if (freeScans + referralBalance <= 0) { switchTab('sub'); return; }
+      }
       if (!compressedBase64) {
         var dz = document.getElementById('dropZone');
         dz.classList.remove('shake-box'); void dz.offsetWidth; dz.classList.add('shake-box');
@@ -512,6 +521,7 @@
         return;
       }
 
+      if (document.getElementById('mainActionBtn').disabled) return;
       var overlay = document.getElementById('scanOverlay');
       var resBox = document.getElementById('resultContainer');
       var btn = document.getElementById('mainActionBtn');
@@ -539,8 +549,18 @@
         if (!resp.ok) throw new Error(data.error || 'Ошибка сервера');
 
         if (!isDev && !isPro) {
-          freeScans = Math.max(0, freeScans - 1);
-          try { localStorage.setItem('atelier_scans', String(freeScans)); } catch (e) {}
+          if (freeScans > 0) {
+            freeScans -= 1;
+            try { localStorage.setItem('atelier_scans', String(freeScans)); } catch (e) {}
+          } else {
+            var spend = { action: 'spend', requestId: crypto.randomUUID() };
+            // Retrying the same receipt consumes at most one bonus.
+            if (referralSync) await referralSync;
+            var receipt;
+            try { receipt = await referralRequest(spend); }
+            catch (e) { receipt = await referralRequest(spend); }
+            referralBalance = receipt.balance;
+          }
           updateScansBadge();
         }
         renderResult(data);
@@ -812,14 +832,48 @@
     }
     loadWardrobe();
 
-    function shareInvite() {
-      var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(BOT_URL) + '&text=' + encodeURIComponent('Зацени, как жёстко ИИ разбирает стиль и прожаривает фотки!');
-      if (tgApp && tgApp.openTelegramLink) {
-        tgApp.openTelegramLink(shareUrl);
-      } else {
-        window.open(shareUrl, '_blank');
-      }
+    async function referralRequest(params) {
+      var response = await fetch('/api/referral', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({ initData: tgApp.initData }, params))
+      });
+      var data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Не удалось обновить бонусы.');
+      return data;
+    }
 
+    function refreshReferral() {
+      if (!tgApp || !tgApp.initData) return Promise.resolve();
+      if (!referralSync) {
+        referralSync = referralRequest({ action: 'launch' }).then(function(data) {
+          referralBalance = data.balance;
+          inviteCode = data.inviteCode;
+          updateScansBadge();
+        }).finally(function() { referralSync = null; });
+      }
+      return referralSync;
+    }
+
+    function syncVisibleReferral() {
+      if (!document.hidden) refreshReferral().catch(function() {});
+    }
+    syncVisibleReferral();
+    document.addEventListener('visibilitychange', syncVisibleReferral);
+    if (tgApp && tgApp.onEvent) tgApp.onEvent('activated', syncVisibleReferral);
+
+    async function shareInvite() {
+      if (!tgApp || !tgApp.initData) {
+        alert('Открой Atelier в Telegram, чтобы пригласить друга.');
+        return;
+      }
+      if (!inviteCode) {
+        try { await refreshReferral(); }
+        catch (error) { alert(error.message); return; }
+      }
+      var link = BOT_URL + '?startapp=' + inviteCode;
+      var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) +
+        '&text=' + encodeURIComponent('Зацени, как ИИ разбирает стиль и прожаривает луки!');
+      tgApp.openTelegramLink(shareUrl);
     }
 
     function toggleSheet(id, open) {
@@ -900,32 +954,36 @@
       ctx.font = '600 19px Manrope, sans-serif';
       ctx.fillText('Проверить свой лук: @atelier_style_ai_bot', 42, 918);
 
-      var preview = canvas.toDataURL('image/png');
-      document.getElementById('storyPreviewImg').src = preview;
-      document.getElementById('posterShareStatus').textContent = '';
-      posterFile = null;
-      if (navigator.share && typeof File === 'function') {
-        var bytes = Uint8Array.from(atob(preview.split(',')[1]), function(c) { return c.charCodeAt(0); });
-        posterFile = new File([bytes], 'atelier-story.png', { type: 'image/png' });
-      }
+      document.getElementById('storyPreviewImg').src = canvas.toDataURL('image/png');
     }
 
-    var posterFile = null;
     async function sharePosterNative() {
-      var status = document.getElementById('posterShareStatus');
-      status.textContent = '';
-      try {
-        if (posterFile && navigator.share) {
-          var payload = { files: [posterFile] };
-          if (!navigator.canShare || navigator.canShare(payload)) {
-            await navigator.share(payload);
+      var canvas = document.getElementById('storyCanvas');
+      var verdict = document.getElementById('resTitle').innerText || 'Мой разбор в Atelier';
+      var sc = document.getElementById('scoreNumber').innerText || '';
+      var shareText = verdict + ' (' + sc + '/10) — проверь свой лук: ' + BOT_URL;
+
+      if (navigator.share) {
+        try {
+          var blob = await new Promise(function(res) { canvas.toBlob(res, 'image/png'); });
+          var file = new File([blob], 'atelier-story.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'Atelier', text: shareText });
             return;
           }
-        }
-      } catch (error) {
-        if (error.name === 'AbortError' || error.name === 'InvalidStateError') return;
+        } catch (e) {}
+
+        // Запасной нативный Share (открывает точно такое же системное меню со всеми соцсетями!)
+        try {
+          await navigator.share({ title: 'Atelier', text: shareText, url: BOT_URL });
+          return;
+        } catch (e2) {}
       }
-      status.textContent = 'Здесь меню отправки картинки недоступно. Нажми «Скачать картинку», сохрани постер и выбери «Поделиться» в галерее.';
+
+      // Если открыто внутри старого клиента без navigator.share
+      var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(BOT_URL) + '&text=' + encodeURIComponent(shareText);
+      if (tgApp && tgApp.openTelegramLink) tgApp.openTelegramLink(shareUrl);
+      else window.open(shareUrl, '_blank');
     }
 
     async function sendOrDownloadPoster(silent) {
