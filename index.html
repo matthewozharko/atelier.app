@@ -275,7 +275,7 @@
         </div>
 
         <button onclick="shareInvite()" class="w-full py-3.5 rounded-2xl bg-white/85 border border-white text-[#0f172a] text-xs font-semibold shadow-sm active:scale-[0.98] transition">
-          Пригласить друга (+2 бесплатных разбора)
+          Пригласить друга
         </button>
       </main>
     </div>
@@ -311,6 +311,7 @@
       </div>
 
       <div class="space-y-2 pt-1">
+        <p id="posterShareStatus" role="status" class="text-xs text-[#52637a]"></p>
         <button onclick="sharePosterNative()" class="w-full py-3.5 rounded-2xl bg-[#1e40af] text-white font-semibold text-xs shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
           <span>Поделиться</span>
@@ -818,9 +819,7 @@
       } else {
         window.open(shareUrl, '_blank');
       }
-      freeScans += 2;
-      try { localStorage.setItem('atelier_scans', String(freeScans)); } catch (e) {}
-      updateScansBadge();
+
     }
 
     function toggleSheet(id, open) {
@@ -901,36 +900,32 @@
       ctx.font = '600 19px Manrope, sans-serif';
       ctx.fillText('Проверить свой лук: @atelier_style_ai_bot', 42, 918);
 
-      document.getElementById('storyPreviewImg').src = canvas.toDataURL('image/png');
+      var preview = canvas.toDataURL('image/png');
+      document.getElementById('storyPreviewImg').src = preview;
+      document.getElementById('posterShareStatus').textContent = '';
+      posterFile = null;
+      if (navigator.share && typeof File === 'function') {
+        var bytes = Uint8Array.from(atob(preview.split(',')[1]), function(c) { return c.charCodeAt(0); });
+        posterFile = new File([bytes], 'atelier-story.png', { type: 'image/png' });
+      }
     }
 
+    var posterFile = null;
     async function sharePosterNative() {
-      var canvas = document.getElementById('storyCanvas');
-      var verdict = document.getElementById('resTitle').innerText || 'Мой разбор в Atelier';
-      var sc = document.getElementById('scoreNumber').innerText || '';
-      var shareText = verdict + ' (' + sc + '/10) — проверь свой лук: ' + BOT_URL;
-
-      if (navigator.share) {
-        try {
-          var blob = await new Promise(function(res) { canvas.toBlob(res, 'image/png'); });
-          var file = new File([blob], 'atelier-story.png', { type: 'image/png' });
-          if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ files: [file], title: 'Atelier', text: shareText });
+      var status = document.getElementById('posterShareStatus');
+      status.textContent = '';
+      try {
+        if (posterFile && navigator.share) {
+          var payload = { files: [posterFile] };
+          if (!navigator.canShare || navigator.canShare(payload)) {
+            await navigator.share(payload);
             return;
           }
-        } catch (e) {}
-
-        // Запасной нативный Share (открывает точно такое же системное меню со всеми соцсетями!)
-        try {
-          await navigator.share({ title: 'Atelier', text: shareText, url: BOT_URL });
-          return;
-        } catch (e2) {}
+        }
+      } catch (error) {
+        if (error.name === 'AbortError' || error.name === 'InvalidStateError') return;
       }
-
-      // Если открыто внутри старого клиента без navigator.share
-      var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(BOT_URL) + '&text=' + encodeURIComponent(shareText);
-      if (tgApp && tgApp.openTelegramLink) tgApp.openTelegramLink(shareUrl);
-      else window.open(shareUrl, '_blank');
+      status.textContent = 'Здесь меню отправки картинки недоступно. Нажми «Скачать картинку», сохрани постер и выбери «Поделиться» в галерее.';
     }
 
     async function sendOrDownloadPoster(silent) {
