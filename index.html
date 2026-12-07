@@ -134,6 +134,7 @@
           <button onclick="selectOccasion(this, 'Вечерний выход')" class="occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/70 text-[#475569] border border-white transition-all">Вечер</button>
         </div>
 
+        <details class="glass-card rounded-2xl p-3"><summary class="text-xs font-semibold cursor-pointer">Настроить подбор</summary><div class="grid grid-cols-2 gap-2 mt-3"><label class="block text-xs font-semibold">Возраст<select id="ageBand" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm"><option value="">Не указывать</option><option value="До 15">До 15</option><option value="15–17">15–17</option><option value="18–25">18–25</option><option value="26–39">26–39</option><option value="40–54">40–54</option><option value="55+">55+</option></select></label><label class="block text-xs font-semibold">Эстетика<select id="styleChoice" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm"><option value="">По фото</option><option value="street">Стритвир</option><option value="y2k">Y2K и гранж</option><option value="outdoor">Горпкор</option><option value="retro">Ретро-спорт</option><option value="smart">Мягкая классика</option><option value="simple">Минимализм</option></select></label></div></details>
         <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhoto(event)">
         <div id="dropZone" onclick="document.getElementById('photoInput').click()" class="relative h-[200px] rounded-[22px] glass-card cursor-pointer overflow-hidden group transition-all">
           <img id="previewImage" class="hidden w-full max-h-[380px] object-contain mx-auto block" />
@@ -450,6 +451,33 @@
       }
     }
 
+    function personalizedOccasion() {
+      const age = document.getElementById('ageBand').value;
+      const style = document.getElementById('styleChoice').value;
+      if (!age && !style) return currentOccasion;
+      const ideas = {
+        street: 'Стритвир: свободный деним, зип-худи, один акцент.',
+        y2k: 'Y2K или гранж: варёный деним, слоистый лонгслив или клетка.',
+        outdoor: 'Горпкор: карго, флис или анорак по температуре.',
+        retro: 'Ретро-спорт: джерси, лампасы, летом джорты, зимой утеплённый верх.',
+        smart: 'Мягкая классика: прямые брюки, свободный жакет, трикотаж.',
+        simple: 'Минимализм: чистые линии, спокойная палитра и контраст фактур.'
+      };
+      const inspiration = {
+        'До 15':'Для повседневного образа можно предложить удобные слои и цветовой акцент.',
+        '15–17':'Если подходит к фото, попробуй багги, зипку или скейтерский силуэт.',
+        '18–25':'Рассмотри смесь расслабленного денима, ретро-спорта или городского аутдора.',
+        '26–39':'Можно сочетать деним с жакетом или спортивную вещь с прямыми брюками.',
+        '40–54':'Можно предложить фактурный трикотаж, современный деним или акцентный верх.',
+        '55+':'Можно обыграть цветную рубашку, мягкие слои, прямой деним или удобные лоферы.'
+      };
+      const parts = [currentOccasion];
+      if (age) parts.push('Выбранная возрастная группа: '+age+'. '+(style ? '' : inspiration[age]));
+      if (style) parts.push(ideas[style]);
+      parts.push('Ориентируйся на фото, выбранный повод и температуру. Примеры адаптируй. Не угадывай возраст по внешности, не называй его, не шути про возраст или тело. В поиске WB опиши вещь, фасон и цвет без возрастных ярлыков. Не обещай наличие и цены.');
+      return parts.join(' ');
+    }
+
     function selectOccasion(el, name) {
       currentOccasion = name;
       document.querySelectorAll('.occ-chip').forEach(function(c) {
@@ -553,7 +581,7 @@
             action: 'analyze',
             imageBase64: compressedBase64,
             mode: currentMode,
-            occasion: currentOccasion,
+            occasion: personalizedOccasion(),
             weather: currentWeather
           })
         });
