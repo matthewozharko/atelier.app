@@ -74,6 +74,7 @@
     .sheet-open { pointer-events: auto; }
     .sheet-open .modal-backdrop { opacity: 1; }
     .sheet-open .modal-panel { transform: translateY(0); }
+    #wardrobeBtn:disabled { opacity: 0.55; }
     .garment-picked { background: rgba(255, 255, 255, 0.96) !important; border-color: #1e40af !important; box-shadow: 0 12px 28px rgba(30, 64, 175, 0.14) !important; transform: translateY(-3px); }
     .hide-scroll::-webkit-scrollbar { display: none; }
   </style>
@@ -215,9 +216,9 @@
             </div>
           </div>
           <p class="text-xs text-[#52637a] leading-relaxed mb-4">
-            В шкафу <span id="wardrobeCountText" class="text-[#0f172a] font-bold">5 вещей</span>. ИИ подберёт комплект строго под выбранную температуру.
+            В шкафу <span id="wardrobeCountText" class="text-[#0f172a] font-bold">0 вещей</span>. ИИ подберёт комплект строго под выбранную температуру.
           </p>
-          <button id="wardrobeBtn" onclick="assembleLook()" class="w-full py-3.5 rounded-2xl bg-[#1e40af] text-white font-semibold text-xs tracking-wide shadow-[0_8px_22px_rgba(30,64,175,0.22)] active:scale-[0.98] transition">
+          <button disabled id="wardrobeBtn" onclick="assembleLook()" class="w-full py-3.5 rounded-2xl bg-[#1e40af] text-white font-semibold text-xs tracking-wide shadow-[0_8px_22px_rgba(30,64,175,0.22)] active:scale-[0.98] transition">
             Подобрать образ под погоду
           </button>
         </div>
@@ -227,45 +228,15 @@
           <p id="assembledComment" class="text-xs text-[#334155] leading-relaxed"></p>
         </div>
 
-        <div>
-          <div class="flex items-center justify-between mb-3 px-1">
-            <span class="text-sm font-bold text-[#0f172a]">Коллекция</span>
-            <button onclick="document.getElementById('addGarmentInput').click()" class="text-xs font-semibold text-[#1e40af]">+ Добавить</button>
-            <input type="file" id="addGarmentInput" accept="image/*" class="hidden" onchange="addGarmentPhoto(event)">
-          </div>
-
-          <div id="wardrobeGrid" class="grid grid-cols-2 gap-3">
-            <div data-name="Чёрный пуховик (зима)" class="garment-card rounded-[20px] glass-card p-3.5 transition-all duration-500">
-              <div class="flex justify-end"><span class="w-2.5 h-2.5 rounded-full bg-[#18181b] border border-black/10"></span></div>
-              <div class="h-20 flex items-center justify-center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.3"><path d="M12 3l3 2 4 1.5L21 15l-3 1-1-5v10H7V11l-1 5-3-1 2-8.5L9 5l3-2z"/></svg></div>
-              <div class="mt-2"><div class="text-xs font-bold text-[#0f172a] truncate">Чёрный пуховик</div><div class="text-[11px] text-[#52637a]">Зима</div></div>
-            </div>
-            <div data-name="Серый джемпер оверсайз" class="garment-card rounded-[20px] glass-card p-3.5 transition-all duration-500">
-              <div class="flex justify-end"><span class="w-2.5 h-2.5 rounded-full bg-[#94a3b8] border border-black/10"></span></div>
-              <div class="h-20 flex items-center justify-center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.3"><path d="M6 4l3-1a3 3 0 0 0 6 0l3 1 3 4-2.5 2L17 8v12H7V8L5.5 10 3 8l3-4z"/></svg></div>
-              <div class="mt-2"><div class="text-xs font-bold text-[#0f172a] truncate">Серый джемпер</div><div class="text-[11px] text-[#52637a]">Трикотаж</div></div>
-            </div>
-            <div data-name="Прямые брюки графит" class="garment-card rounded-[20px] glass-card p-3.5 transition-all duration-500">
-              <div class="flex justify-end"><span class="w-2.5 h-2.5 rounded-full bg-[#334155] border border-black/10"></span></div>
-              <div class="h-20 flex items-center justify-center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.3"><path d="M7 3h10l1.5 18h-4.5L12 10l-2 11H5.5L7 3z"/></svg></div>
-              <div class="mt-2"><div class="text-xs font-bold text-[#0f172a] truncate">Прямые брюки</div><div class="text-[11px] text-[#52637a]">Графит</div></div>
-            </div>
-            <div data-name="Белые кожаные кеды (лето/весна)" class="garment-card rounded-[20px] glass-card p-3.5 transition-all duration-500">
-              <div class="flex justify-end"><span class="w-2.5 h-2.5 rounded-full bg-[#f8fafc] border border-black/15"></span></div>
-              <div class="h-20 flex items-center justify-center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.3"><path d="M4 15v3h16v-2c0-1.5-2-2.5-4.5-3L12 8l-4 3-4 4z"/></svg></div>
-              <div class="mt-2"><div class="text-xs font-bold text-[#0f172a] truncate">Белые кеды</div><div class="text-[11px] text-[#52637a]">Лето / Весна</div></div>
-            </div>
-            <div data-name="Тёплые кожаные ботинки челси" class="garment-card rounded-[20px] glass-card p-3.5 transition-all duration-500">
-              <div class="flex justify-end"><span class="w-2.5 h-2.5 rounded-full bg-[#0f172a] border border-black/10"></span></div>
-              <div class="h-20 flex items-center justify-center"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="1.3"><path d="M6 5h5v7l5 2.5c2 .8 3 1.8 3 3.5H5V5z"/></svg></div>
-              <div class="mt-2"><div class="text-xs font-bold text-[#0f172a] truncate">Ботинки челси</div><div class="text-[11px] text-[#52637a]">Зима / Осень</div></div>
-            </div>
-            <button onclick="document.getElementById('addGarmentInput').click()" class="rounded-[20px] border border-dashed border-[#9bbce0] bg-white/35 p-3.5 flex flex-col items-center justify-center gap-2 transition min-h-[152px]">
-              <div class="w-9 h-9 rounded-full bg-white shadow-sm flex items-center justify-center text-[#1e40af]"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></div>
-              <span class="text-xs font-semibold text-[#475569]">Загрузить вещь</span>
-            </button>
-          </div>
-        </div>
+        <form id="garmentForm" class="rounded-[22px] glass-card p-4 space-y-3">
+          <label for="garmentName" class="block text-sm font-bold">Добавить вещь</label>
+          <input id="garmentName" required maxlength="160" placeholder="Например, серый свитер" class="w-full rounded-xl border border-slate-200 bg-white p-3 text-base">
+          <label for="garmentPhoto" class="block text-xs text-slate-600">Фото по желанию</label>
+          <input id="garmentPhoto" type="file" accept="image/*" class="block w-full text-xs">
+          <button type="submit" id="saveGarment" disabled class="w-full rounded-xl bg-[#1e40af] py-3 text-xs font-semibold text-white disabled:opacity-50">Добавить в шкаф</button>
+          <p id="wardrobeStatus" role="status" class="text-xs text-slate-600"></p>
+        </form>
+        <div id="wardrobeGrid" class="grid grid-cols-2 gap-3"></div>
       </main>
 
       <!-- ПОДПИСКА -->
@@ -684,6 +655,7 @@
       var btn = document.getElementById('wardrobeBtn');
       var box = document.getElementById('assembledLookBox');
       var cards = Array.from(document.querySelectorAll('.garment-card'));
+      if (!cards.length || btn.disabled) return;
       var itemNames = cards.map(function(c) { return c.getAttribute('data-name') || 'Вещь'; });
 
       btn.disabled = true; btn.innerText = 'Подбираем под погоду...';
@@ -696,7 +668,8 @@
         var data = await resp.json();
         if (!resp.ok) throw new Error(data.error || 'Ошибка');
 
-        var picked = data.selected_indices || [0, 1, 2, 4];
+        var picked = data.selected_indices;
+        if (!Array.isArray(picked) || !picked.some(function(i) { return Number.isInteger(i) && i >= 0 && i < cards.length; })) throw new Error('ИИ не выбрал вещи из шкафа. Попробуй ещё раз.');
         cards.forEach(function(card, idx) {
           if (picked.indexOf(idx) !== -1) { card.classList.add('garment-picked'); card.style.opacity = '1'; }
           else { card.classList.remove('garment-picked'); card.style.opacity = '0.45'; }
@@ -730,25 +703,113 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function addGarmentPhoto(e) {
-      var file = e.target.files[0];
-      if (!file) return;
-      var title = prompt('Как назовём эту вещь? (например: Бежевое пальто)', 'Моя вещь') || 'Новая вещь';
-      var reader = new FileReader();
-      reader.onload = function(evt) {
-        var grid = document.getElementById('wardrobeGrid');
-        var addBtn = grid.lastElementChild;
-        var count = grid.querySelectorAll('.garment-card').length + 1;
-        var card = document.createElement('div');
-        card.setAttribute('data-name', title);
-        card.className = "garment-card rounded-[20px] glass-card p-3 transition-all duration-500";
-        card.innerHTML = '<div class="h-24 rounded-xl overflow-hidden bg-white/50"><img src="' + evt.target.result + '" class="w-full h-full object-cover"/></div>' +
-          '<div class="mt-2"><div class="text-xs font-bold text-[#0f172a] truncate">' + title + '</div><div class="text-[11px] text-[#52637a]">В шкафу</div></div>';
-        grid.insertBefore(card, addBtn);
-        document.getElementById('wardrobeCountText').innerText = count + ' вещей';
-      };
-      reader.readAsDataURL(file);
+    var wardrobeDb;
+    var wardrobeUser = tgApp && tgApp.initDataUnsafe && tgApp.initDataUnsafe.user;
+    var wardrobeForm = document.getElementById('garmentForm');
+    var wardrobeStatus = document.getElementById('wardrobeStatus');
+    var wardrobeGrid = document.getElementById('wardrobeGrid');
+
+    function appendGarment(item) {
+      var card = document.createElement('div');
+      card.className = 'garment-card rounded-[20px] glass-card p-3.5';
+      card.dataset.name = item.name;
+      if (item.photo) {
+        var photo = document.createElement('img');
+        photo.src = item.photo;
+        photo.alt = '';
+        photo.className = 'w-full h-24 object-cover rounded-xl mb-2';
+        card.appendChild(photo);
+      }
+      var name = document.createElement('div');
+      name.className = 'text-sm font-semibold break-words';
+      name.textContent = item.name;
+      card.appendChild(name);
+      wardrobeGrid.appendChild(card);
+      var n = wardrobeGrid.childElementCount;
+      var last = n % 10, tens = n % 100;
+      var noun = 'вещей';
+      if (tens < 11 || tens > 14) {
+        if (last === 1) noun = 'вещь';
+        else if (last >= 2 && last <= 4) noun = 'вещи';
+      }
+      document.getElementById('wardrobeCountText').textContent = n + ' ' + noun;
     }
+
+    async function garmentThumbnail(file) {
+      var url = URL.createObjectURL(file);
+      try {
+        var img = new Image();
+        img.src = url;
+        await img.decode();
+        var scale = Math.min(1, 480 / Math.max(img.width, img.height));
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        return canvas.toDataURL('image/jpeg', 0.78);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    wardrobeForm.addEventListener('submit', async function(event) {
+      event.preventDefault();
+      var save = document.getElementById('saveGarment');
+      if (save.disabled) return;
+      var input = document.getElementById('garmentName');
+      var name = input.value.trim();
+      if (!name) {
+        wardrobeStatus.textContent = 'Введи название вещи.';
+        input.focus();
+        return;
+      }
+      save.disabled = true;
+      var fileInput = document.getElementById('garmentPhoto');
+      input.disabled = fileInput.disabled = true;
+      try {
+        var photo = fileInput.files[0] ? await garmentThumbnail(fileInput.files[0]) : null;
+        var item = { name: name, photo: photo };
+        await new Promise(function(resolve, reject) {
+          var tx = wardrobeDb.transaction('items', 'readwrite');
+          tx.oncomplete = resolve;
+          tx.onabort = function() { reject(tx.error); };
+          tx.objectStore('items').add(item);
+        });
+        var firstItem = !wardrobeGrid.childElementCount;
+        appendGarment(item);
+        if (firstItem) document.getElementById('wardrobeBtn').disabled = false;
+        wardrobeForm.reset();
+        wardrobeStatus.textContent = 'Вещь сохранена.';
+      } catch (error) {
+        wardrobeStatus.textContent = 'Не удалось сохранить вещь. Проверь свободное место или попробуй без фото.';
+      } finally {
+        input.disabled = fileInput.disabled = save.disabled = false;
+      }
+    });
+
+    function loadWardrobe() {
+      function failed() {
+        wardrobeStatus.textContent = 'Не удалось открыть шкаф на этом устройстве. Проверь доступ к хранилищу и открой приложение снова.';
+      }
+      try {
+        var request = indexedDB.open('atelier-wardrobe-' + (wardrobeUser ? wardrobeUser.id : 'local'), 1);
+        request.onupgradeneeded = function() {
+          request.result.createObjectStore('items', { autoIncrement: true });
+        };
+        request.onerror = failed;
+        request.onsuccess = function() {
+          wardrobeDb = request.result;
+          var read = wardrobeDb.transaction('items').objectStore('items').getAll();
+          read.onerror = failed;
+          read.onsuccess = function() {
+            read.result.forEach(appendGarment);
+            document.getElementById('wardrobeBtn').disabled = !read.result.length;
+            document.getElementById('saveGarment').disabled = false;
+          };
+        };
+      } catch (error) { failed(); }
+    }
+    loadWardrobe();
 
     function shareInvite() {
       var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(BOT_URL) + '&text=' + encodeURIComponent('Зацени, как жёстко ИИ разбирает стиль и прожаривает фотки!');
