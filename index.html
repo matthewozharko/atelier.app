@@ -713,7 +713,7 @@
       var weather = currentWeather;
       var degrees = Number(document.getElementById('tempSlider').value);
       var controller = new AbortController();
-      var timeout = setTimeout(() => controller.abort(), 12000);
+      var timeout = setTimeout(() => controller.abort(), 20000);
       btn.disabled = true;
       btn.innerText = 'Подбираем под погоду...';
       var result, title;
