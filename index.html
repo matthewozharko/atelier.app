@@ -338,6 +338,7 @@
     var currentWeather = '-2°C, Прохладно';
     var compressedBase64 = null;
     var uploadedImgObj = null;
+    var posterResult = null;
     var logoTapCount = 0;
     var logoTapTimer = null;
 
@@ -348,12 +349,15 @@
     var inviteCode = '';
     var referralSync;
     var freeScans = 3;
-    var isPro = false;
+    var clubUntil = 0;
+    var clubCheckedAt = 0;
+    var clubRequest;
+    var expiryTimer;
+    function hasClub() { return clubUntil > Date.now(); }
     var isDev = false;
     try {
       var saved = localStorage.getItem('atelier_scans');
       if (saved !== null) freeScans = parseInt(saved, 10);
-      if (localStorage.getItem('atelier_pro') === '1') isPro = true;
       if (localStorage.getItem('atelier_dev') === '1') isDev = true;
     } catch (e) {}
 
@@ -388,9 +392,9 @@
         if (subTxt) subTxt.innerText = 'Безлимит разработчика (∞)';
         return;
       }
-      if (isPro) {
+      if (hasClub()) {
         if (b) b.innerText = 'Клуб ∞';
-        if (subTxt) subTxt.innerText = 'Безлимитный доступ активен';
+        if (subTxt) subTxt.innerText = 'Клуб до ' + new Date(clubUntil).toLocaleDateString('ru-RU');
         return;
       }
       var forms = pluralScans(freeScans + referralBalance);
@@ -506,7 +510,16 @@
       var errBanner = document.getElementById('errorBanner');
       errBanner.classList.add('hidden');
 
-      if (!isDev && !isPro && freeScans + referralBalance <= 0) {
+      if (!isDev && tgApp && tgApp.initData && Date.now() - clubCheckedAt > 60000) {
+        try { await refreshClub(); } catch (error) {
+          if (!hasClub()) {
+            errBanner.textContent = 'Не удалось проверить доступ. Попробуй ещё раз.';
+            errBanner.classList.remove('hidden');
+            return;
+          }
+        }
+      }
+      if (!isDev && !hasClub() && freeScans + referralBalance <= 0) {
         try { await refreshReferral(); } catch (error) {
           errBanner.textContent = error.message;
           errBanner.classList.remove('hidden');
@@ -522,6 +535,8 @@
       }
 
       if (document.getElementById('mainActionBtn').disabled) return;
+      var analysisImage = uploadedImgObj;
+      var analysisMode = currentMode;
       var overlay = document.getElementById('scanOverlay');
       var resBox = document.getElementById('resultContainer');
       var btn = document.getElementById('mainActionBtn');
@@ -548,7 +563,7 @@
         }
         if (!resp.ok) throw new Error(data.error || 'Ошибка сервера');
 
-        if (!isDev && !isPro) {
+        if (!isDev && !hasClub()) {
           if (freeScans > 0) {
             freeScans -= 1;
             try { localStorage.setItem('atelier_scans', String(freeScans)); } catch (e) {}
@@ -563,7 +578,14 @@
           }
           updateScansBadge();
         }
-        renderResult(data);
+        var value = Number(data.score);
+        posterResult = {
+          image: analysisImage,
+          score: Number.isFinite(value) ? Math.min(10, Math.max(0, value)) : 7.5,
+          title: data.headline || 'Разбор завершён',
+          tag: data.vibe_tag || (analysisMode === 'roast' ? 'Ироничный разбор' : 'Оценка стиля')
+        };
+        renderResult(data, analysisMode);
       } catch (err) {
         errBanner.innerText = "Ошибка: " + err.message;
         errBanner.classList.remove('hidden');
@@ -573,12 +595,12 @@
       }
     }
 
-    function renderResult(data) {
-      var accentColor = currentMode === 'roast' ? '#7f1d32' : '#1e40af';
+    function renderResult(data, analysisMode) {
+      var accentColor = analysisMode === 'roast' ? '#7f1d32' : '#1e40af';
       var tag = document.getElementById('resTag');
-      tag.innerText = data.vibe_tag || (currentMode === 'roast' ? 'Ироничный разбор' : 'Оценка стиля');
+      tag.innerText = data.vibe_tag || (analysisMode === 'roast' ? 'Ироничный разбор' : 'Оценка стиля');
       tag.style.color = accentColor;
-      tag.style.backgroundColor = currentMode === 'roast' ? 'rgba(127,29,50,0.1)' : 'rgba(30,64,175,0.1)';
+      tag.style.backgroundColor = analysisMode === 'roast' ? 'rgba(127,29,50,0.1)' : 'rgba(30,64,175,0.1)';
 
       document.getElementById('resTitle').innerText = data.headline || 'Разбор завершён';
       document.getElementById('resBody').innerText = data.main_comment || '';
@@ -607,7 +629,7 @@
           '<div class="space-y-2">' + itemsHtml + '</div></div>';
       }
 
-      var unlocked = (isDev || isPro);
+      var unlocked = (isDev || hasClub());
       for (var i = 1; i < capsules.length; i++) {
         var cx = capsules[i];
         if (unlocked) {
@@ -624,7 +646,7 @@
       }
       capWrap.innerHTML = html;
 
-      animateScore(parseFloat(data.score) || 7.5, accentColor);
+      animateScore(posterResult.score, accentColor);
       var resBox = document.getElementById('resultContainer');
       resBox.classList.remove('hidden');
       resBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -649,11 +671,19 @@
         var data = await resp.json();
         if (!resp.ok || !data.invoiceLink) throw new Error(data.error || 'Не удалось создать счёт');
 
-        tgApp.openInvoice(data.invoiceLink, function(status) {
+        tgApp.openInvoice(data.invoiceLink, async function(status) {
           if (status === 'paid') {
             if (plan === 'month') {
-              isPro = true;
-              try { localStorage.setItem('atelier_pro', '1'); } catch (e) {}
+              var previous = clubUntil;
+              for (var attempt = 0; attempt < 4; attempt++) {
+                if (attempt) await new Promise(resolve => setTimeout(resolve, 2200));
+                try { await refreshClub(); } catch (error) { continue; }
+                if (clubUntil > previous && hasClub()) break;
+              }
+              if (clubUntil <= previous || !hasClub()) {
+                alert('Платёж принят. Если срок ещё не обновился, открой Atelier снова чуть позже.');
+                return;
+              }
             } else {
               freeScans += 10;
               try { localStorage.setItem('atelier_scans', String(freeScans)); } catch (e) {}
@@ -677,7 +707,7 @@
         coat: /куртк|пуховик|пальто|парка|дубленк|ветровк|плащ/,
         layer: /зипк|худи|толстовк|джемпер|свитер|кардиган|свитшот|жакет|пиджак/,
         top: /футб|рубашк|блуз|лонгслив|майк|водолазк|топ/,
-        bottom: /брюк|штан|джинс|юбк|шорт|леггин|лосин|джоггер/,
+        bottom: /брюк|штан|(?:^|[^а-яё])джинс(?:ы|ов|ам|ами|ах)?(?=$|[^а-яё])|юбк|шорт|леггин|лосин|джоггер/,
         dress: /плать|сарафан|комбинезон/,
         shoes: /ботин|сапог|кед|кроссов|туфл|сандал|лофер|челси/
       };
@@ -897,8 +927,29 @@
       return referralSync;
     }
 
+    function refreshClub() {
+      if (!tgApp || !tgApp.initData) return Promise.resolve();
+      if (!clubRequest) {
+        clubRequest = referralRequest({ action: 'club' }).then(function(data) {
+          if (!Number.isSafeInteger(data.until)) throw new Error('Нет данных Клуба');
+          clubUntil = data.until;
+          clubCheckedAt = Date.now();
+          clearTimeout(expiryTimer);
+          function updateExpiry() {
+            updateScansBadge();
+            if (hasClub()) expiryTimer = setTimeout(updateExpiry, Math.min(2147483647, clubUntil - Date.now() + 1));
+          }
+          updateExpiry();
+        }).finally(function() { clubRequest = null; });
+      }
+      return clubRequest;
+    }
+
     function syncVisibleReferral() {
-      if (!document.hidden) refreshReferral().catch(function() {});
+      if (!document.hidden) {
+        refreshReferral().catch(function() {});
+        refreshClub().catch(function() {});
+      }
     }
     syncVisibleReferral();
     document.addEventListener('visibilitychange', syncVisibleReferral);
@@ -941,6 +992,7 @@
     }
 
     function openStoryModal() {
+      if (!posterResult) return;
       drawStoryPoster();
       toggleSheet('storySheet', true);
     }
@@ -959,20 +1011,20 @@
 
       ctx.fillStyle = '#52637a';
       ctx.font = '600 18px Manrope, sans-serif';
-      ctx.fillText(document.getElementById('resTag').innerText || 'Разбор', 42, 95);
+      ctx.fillText(posterResult.tag, 42, 95);
 
       // Вписываем фото целиком БЕЗ обрезки голов и обуви (Math.min)
       var boxX = 40, boxY = 115, boxW = W - 80, boxH = 500;
-      if (uploadedImgObj) {
-        var scale = Math.min(boxW / uploadedImgObj.width, boxH / uploadedImgObj.height);
-        var dw = Math.round(uploadedImgObj.width * scale);
-        var dh = Math.round(uploadedImgObj.height * scale);
+      if (posterResult.image) {
+        var scale = Math.min(boxW / posterResult.image.width, boxH / posterResult.image.height);
+        var dw = Math.round(posterResult.image.width * scale);
+        var dh = Math.round(posterResult.image.height * scale);
         var dx = Math.round(boxX + (boxW - dw) / 2);
         var dy = Math.round(boxY + (boxH - dh) / 2);
 
         ctx.save();
         ctx.beginPath(); ctx.roundRect(dx, dy, dw, dh, 24); ctx.clip();
-        ctx.drawImage(uploadedImgObj, dx, dy, dw, dh);
+        ctx.drawImage(posterResult.image, dx, dy, dw, dh);
         ctx.restore();
 
         ctx.strokeStyle = 'rgba(255,255,255,0.9)';
@@ -980,7 +1032,7 @@
         ctx.beginPath(); ctx.roundRect(dx, dy, dw, dh, 24); ctx.stroke();
       }
 
-      var sc = document.getElementById('scoreNumber').innerText || '8.6';
+      var sc = posterResult.score.toFixed(1);
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 82px "Cormorant Garamond", serif';
       ctx.fillText(sc, 42, 705);
@@ -990,7 +1042,7 @@
 
       ctx.fillStyle = '#0f172a';
       ctx.font = 'bold 30px "Cormorant Garamond", serif';
-      var verdict = document.getElementById('resTitle').innerText;
+      var verdict = posterResult.title;
       wrapCanvasText(ctx, verdict, 42, 765, W - 84, 38);
 
       ctx.fillStyle = '#1e40af';
@@ -1002,8 +1054,8 @@
 
     async function sharePosterNative() {
       var canvas = document.getElementById('storyCanvas');
-      var verdict = document.getElementById('resTitle').innerText || 'Мой разбор в Atelier';
-      var sc = document.getElementById('scoreNumber').innerText || '';
+      var verdict = posterResult.title;
+      var sc = posterResult.score.toFixed(1);
       var shareText = verdict + ' (' + sc + '/10) — проверь свой лук: ' + BOT_URL;
 
       if (navigator.share) {
