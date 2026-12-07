@@ -36,17 +36,71 @@ const spendScript = `
   return redis.call('DECR', KEYS[1])
 `;
 
+// Telegram is the durable ledger. A warm function only requests new transactions.
+const monthLength = 30 * 24 * 60 * 60 * 1000;
+const purchases = new Map();
+let offset = 0;
+let checkedAt = 0;
+let pending;
+
+async function syncPayments(token) {
+  while (true) {
+    const response = await fetch('https://api.telegram.org/bot' + token + '/getStarTransactions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ offset, limit: 100 }), signal: AbortSignal.timeout(6000)
+    });
+    if (!response.ok) throw new Error('Ledger unavailable');
+    const page = await response.json();
+    if (!page.ok || !Array.isArray(page.result?.transactions)) throw new Error('Invalid ledger');
+    for (const tx of page.result.transactions) {
+      const payer = tx.source;
+      if (payer?.type === 'user' && payer.transaction_type === 'invoice_payment' &&
+          tx.amount === 150 && /^atelier_month_\d+$/.test(payer.invoice_payload || '')) {
+        const id = String(payer.user.id);
+        if (!purchases.has(id)) purchases.set(id, new Map());
+        purchases.get(id).set(tx.id, tx.date * 1000);
+      } else if (tx.receiver?.type === 'user') {
+        // Telegram uses the original transaction ID for its refund.
+        purchases.get(String(tx.receiver.user.id))?.delete(tx.id);
+      }
+    }
+    offset += page.result.transactions.length;
+    if (page.result.transactions.length < 100) break;
+  }
+  checkedAt = Date.now();
+}
+
+async function clubExpiry(id, token) {
+  if (Date.now() - checkedAt >= 5000) {
+    if (!pending) pending = syncPayments(token).finally(() => { pending = null; });
+    await pending;
+  }
+  const dates = purchases.get(id);
+  let until = 0;
+  if (dates) {
+    for (const date of Array.from(dates.values()).sort((a, b) => a - b)) {
+      until = Math.max(until, date) + monthLength;
+    }
+  }
+  return until;
+}
+
 module.exports = async function (req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST') return res.status(405).end();
   const { BOT_TOKEN, UPSTASH_REDIS_REST_URL: url, UPSTASH_REDIS_REST_TOKEN: token } = process.env;
-  if (!BOT_TOKEN || !url || !token) return res.status(503).json({ error: 'Приглашения пока не настроены.' });
+  if (!BOT_TOKEN) return res.status(503).json({ error: 'Приглашения пока не настроены.' });
   let body, launch;
   try {
     body = typeof req.body === 'string' ? JSON.parse(req.body) : req.body;
     launch = telegramLaunch(body.initData, BOT_TOKEN);
   } catch { return res.status(400).json({ error: 'Некорректный запрос.' }); }
   if (!launch) return res.status(401).json({ error: 'Открой Atelier заново через Telegram.' });
+  if (body.action === 'club') {
+    try { return res.status(200).json({ until: await clubExpiry(launch.id, BOT_TOKEN) }); }
+    catch { return res.status(503).json({ error: 'Не удалось проверить Клуб. Попробуй ещё раз.' }); }
+  }
+  if (!url || !token) return res.status(503).json({ error: 'Приглашения пока не настроены.' });
   const prefix = 'atelier:ref:v1:';
   const user = prefix + launch.id;
   const inviter = prefix + launch.inviter;
