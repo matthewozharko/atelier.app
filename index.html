@@ -672,37 +672,80 @@
       }
     }
 
+    function basicWardrobeLook(names, degrees) {
+      var categories = {
+        coat: /куртк|пуховик|пальто|парка|дубленк|ветровк|плащ/,
+        layer: /зипк|худи|толстовк|джемпер|свитер|кардиган|свитшот|жакет|пиджак/,
+        top: /футб|рубашк|блуз|лонгслив|майк|водолазк|топ/,
+        bottom: /брюк|штан|джинс|юбк|шорт|леггин|лосин|джоггер/,
+        dress: /плать|сарафан|комбинезон/,
+        shoes: /ботин|сапог|кед|кроссов|туфл|сандал|лофер|челси/
+      };
+      var selected = [];
+      function pick(group) {
+        var index = names.findIndex(function(name, index) {
+          var text = name.toLowerCase().replace(/ё/g, 'е');
+          if (degrees <= 5 && /шорт|сандал|босонож|сарафан/.test(text)) return false;
+          if (degrees <= 0 && group === 'coat' && /ветровк|плащ|летн/.test(text)) return false;
+          return categories[group].test(text) && !selected.includes(index);
+        });
+        if (index >= 0) selected.push(index);
+        return index >= 0;
+      }
+      if (!pick('dress')) {
+        pick('top');
+        pick('bottom');
+      }
+      if (degrees < 19) pick('layer');
+      var hasCoat = degrees < 10 && pick('coat');
+      pick('shoes');
+      var comment = selected.length ? 'Из твоего шкафа: ' + selected.map(i => names[i]).join(', ') + '.' :
+        'Не удалось распознать подходящие вещи. Укажи тип в названии, например «серая зипка».';
+      if (selected.length && degrees < 10 && !hasCoat) comment += ' Для такой погоды стоит добавить верхнюю одежду.';
+      return { selected_indices: selected, comment: comment };
+    }
+
     async function assembleLook() {
       var btn = document.getElementById('wardrobeBtn');
-      var box = document.getElementById('assembledLookBox');
       var cards = Array.from(document.querySelectorAll('.garment-card'));
       if (!cards.length || btn.disabled) return;
-      var itemNames = cards.map(function(c) { return c.getAttribute('data-name') || 'Вещь'; });
-
-      btn.disabled = true; btn.innerText = 'Подбираем под погоду...';
+      var names = cards.map(card => card.dataset.name);
+      var weather = currentWeather;
+      var degrees = Number(document.getElementById('tempSlider').value);
+      var controller = new AbortController();
+      var timeout = setTimeout(() => controller.abort(), 12000);
+      btn.disabled = true;
+      btn.innerText = 'Подбираем под погоду...';
+      var result, title;
       try {
-        var resp = await fetch('/api/analyze', {
-          method: 'POST',
+        var response = await fetch('/api/analyze', {
+          method: 'POST', signal: controller.signal,
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'wardrobe', items: itemNames, weather: currentWeather })
+          body: JSON.stringify({ action: 'wardrobe', items: names, weather: weather })
         });
-        var data = await resp.json();
-        if (!resp.ok) throw new Error(data.error || 'Ошибка');
-
-        var picked = data.selected_indices;
-        if (!Array.isArray(picked) || !picked.some(function(i) { return Number.isInteger(i) && i >= 0 && i < cards.length; })) throw new Error('ИИ не выбрал вещи из шкафа. Попробуй ещё раз.');
-        cards.forEach(function(card, idx) {
-          if (picked.indexOf(idx) !== -1) { card.classList.add('garment-picked'); card.style.opacity = '1'; }
-          else { card.classList.remove('garment-picked'); card.style.opacity = '0.45'; }
-        });
-        document.getElementById('assembledScore').innerText = 'Образ дня (' + currentWeather + ') · ' + (data.score || '9.5') + ' из 10';
-        document.getElementById('assembledComment').innerText = data.comment || 'Отличное сочетание по погоде!';
-        box.classList.remove('hidden');
-      } catch (e) {
-        alert('Не удалось подобрать: ' + e.message);
+        if (!response.ok) throw new Error('unavailable');
+        result = await response.json();
+        if (!Array.isArray(result.selected_indices) || !result.selected_indices.length ||
+            !result.selected_indices.every(i => Number.isInteger(i) && i >= 0 && i < cards.length) ||
+            typeof result.comment !== 'string') throw new Error('invalid outfit');
+        title = 'Образ дня · ' + weather;
+        if (Number.isFinite(result.score)) title += ' · ' + result.score + ' из 10';
+      } catch {
+        result = basicWardrobeLook(names, degrees);
+        title = 'Базовый подбор · ' + weather;
       } finally {
-        btn.disabled = false; btn.innerText = 'Подобрать образ под погоду';
+        clearTimeout(timeout);
+        btn.disabled = false;
+        btn.innerText = 'Подобрать образ под погоду';
       }
+      cards.forEach(function(card, index) {
+        var picked = result.selected_indices.includes(index);
+        card.classList.toggle('garment-picked', picked);
+        card.style.opacity = picked || !result.selected_indices.length ? '1' : '0.45';
+      });
+      document.getElementById('assembledScore').innerText = title;
+      document.getElementById('assembledComment').innerText = result.comment;
+      document.getElementById('assembledLookBox').classList.remove('hidden');
     }
 
     function switchTab(tab) {
