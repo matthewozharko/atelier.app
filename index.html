@@ -724,7 +724,7 @@
           wbLink.href = 'https://www.wildberries.ru/catalog/0/search.aspx?search=' + encodeURIComponent(name);
           wbLink.target = '_blank'; wbLink.rel = 'noopener noreferrer';
 
-          var avQuery = name.replace(/в стиле\s+/gi, '').replace(/в духе\s+/gi, '').split(/\s+/).slice(0, 5).join(' ');
+          var avQuery = name.replace(/в стиле\s+/gi, '').replace(/в духе\s+/gi, '').replace(/\s+/g, ' ').trim();
           var avLink = append(btns, 'a', 'flex-1 py-2 px-3 rounded-xl bg-[#eaf6ff] text-[#0284c7] text-[11px] font-semibold text-center hover:opacity-90 transition', 'Авито ↗');
           avLink.href = 'https://www.avito.ru/all/odezhda_obuv_aksessuary?q=' + encodeURIComponent(avQuery);
           avLink.target = '_blank'; avLink.rel = 'noopener noreferrer';
@@ -831,7 +831,7 @@
         var response = await fetch('/api/analyze', {
           method: 'POST', signal: controller.signal,
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'wardrobe', items: names, weather: weather + '. Повод: ' + currentOccasion + '. ' + styleContext(false) + ' Выбирай исключительно из переданного списка, сохраняй индексы. В комментарии называй реальные выбранные вещи.' })
+          body: JSON.stringify({ action: 'wardrobe', items: names, weather: weather + '. Повод: ' + currentOccasion + '. ' + styleContext(true) + ' Выбирай исключительно из переданного списка, сохраняй индексы. В комментарии называй реальные выбранные вещи.' })
         });
         if (!response.ok) throw new Error('unavailable');
         result = await response.json();
