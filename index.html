@@ -6,6 +6,7 @@
   <title>Atelier — Стиль</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/looks.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -53,10 +54,7 @@
     }
     .tab-stage { position: relative; width: 100%; }
     .tab-pane { transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
-    .tab-hidden {
-      opacity: 0; transform: translateY(8px); pointer-events: none;
-      position: absolute; top: 0; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden;
-    }
+    .tab-hidden { opacity: 0; transform: translateY(8px); pointer-events: none; position: absolute; top: 0; left: 0; right: 0; height: 0; overflow: hidden; visibility: hidden; }
     .tab-active { opacity: 1; transform: translateY(0); position: relative; visibility: visible; }
     @keyframes scanSweep { 0% { transform: translateY(-10%); opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { transform: translateY(220px); opacity: 0; } }
     .clean-scanner {
@@ -134,7 +132,24 @@
           <button onclick="selectOccasion(this, 'Вечерний выход')" class="occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/70 text-[#475569] border border-white transition-all">Вечер</button>
         </div>
 
-        <details class="glass-card rounded-2xl p-3"><summary class="text-xs font-semibold cursor-pointer">Настроить подбор</summary><div class="mt-3"><label class="block text-xs font-semibold">Возраст<select id="ageBand" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm"><option value="">Не указывать</option><option value="До 15">До 15</option><option value="15–17">15–17</option><option value="18–25">18–25</option><option value="26–39">26–39</option><option value="40–54">40–54</option><option value="55+">55+</option></select></label></div><label class="block mt-3 text-xs font-semibold">Подбор одежды<select id="collection" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm"><option value="any">Универсальный</option><option value="men">Мужской</option><option value="women">Женский</option></select></label></details>
+        <details class="glass-card rounded-2xl p-3">
+          <summary class="text-xs font-semibold cursor-pointer">Настроить подбор</summary>
+          <div class="mt-3">
+            <label class="block text-xs font-semibold">Возраст
+              <select id="ageBand" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm">
+                <option value="">Не указывать</option><option value="До 15">До 15</option>
+                <option value="15–17">15–17</option><option value="18–25">18–25</option>
+                <option value="26–39">26–39</option><option value="40–54">40–54</option><option value="55+">55+</option>
+              </select>
+            </label>
+          </div>
+          <label class="block mt-3 text-xs font-semibold">Подбор одежды
+            <select id="collection" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm">
+              <option value="any">Универсальный</option><option value="men">Мужской</option><option value="women">Женский</option>
+            </select>
+          </label>
+        </details>
+
         <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhoto(event)">
         <div id="dropZone" onclick="document.getElementById('photoInput').click()" class="relative h-[200px] rounded-[22px] glass-card cursor-pointer overflow-hidden group transition-all">
           <img id="previewImage" class="hidden w-full max-h-[380px] object-contain mx-auto block" />
@@ -311,7 +326,6 @@
         <img id="storyPreviewImg" class="w-[205px] h-[364px] rounded-2xl border border-white shadow-xl object-contain bg-[#f5f9ff]" />
         <span class="text-[10px] text-[#52637a] mt-1.5">Зажмите картинку пальцем, чтобы сохранить</span>
       </div>
-
       <div class="space-y-2 pt-1">
         <button onclick="sharePosterNative()" class="w-full py-3.5 rounded-2xl bg-[#1e40af] text-white font-semibold text-xs shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
@@ -451,125 +465,44 @@
       }
     }
 
-    const outfitReferences = {
-      men: {
-        cold: 'Голубой объёмный пуховик в духе Trapstar, белая зипка, светлый свободный деним. Другой вариант — матовый чёрный пуховик, тёмные багги и рыжие ботинки на шнуровке в духе Timberland.',
-        mild: 'Оливковый стёганый жилет поверх молочного джемпера на короткой молнии и голубой рубашки, прямые джинсы, зелёные ретро-кеды. Для более уличной подачи — короткая куртка с нашивками, графитовые широкие джинсы.',
-        hot: 'Свободное джерси, джинсовые шорты ниже колена и ретро-кроссовки. Спокойный вариант — светлая рубашка поверх майки и прямые льняные брюки.',
-        smart: 'Тёмно-синий свитер с косами поверх голубой рубашки, светлый прямой деним, синие замшевые кеды. На вечер — чёрная водолазка и свободные брюки с защипами.',
-        sport: 'Олимпийка с контрастными вставками, широкие однотонные брюки и кроссовки. Или тёмно-синее худи с серыми спортивными штанами.'
-      },
-      women: {
-        cold: 'Шоколадная дублёнка с молочным воротником, тёмно-синие широкие джинсы и зимние ботинки. Уличный вариант — короткий объёмный пуховик, широкие карго с серым камуфляжем, утеплённая обувь.',
-        mild: 'Серый кардиган, белая футболка, широкие чёрные брюки и светлые кеды. Или бордовый лонгслив, серый свободный деним и небольшая сумка с пряжкой.',
-        hot: 'Молочный топ, белые широкие брюки и тонкий ремень. Для стритвира — спортивная футболка с номером, вытертые багги и низкие кеды.',
-        smart: 'Для учёбы — розовый кардиган и тёмные прямые джинсы с отворотом. На вечер — голубая атласная рубашка со светлым денимом или короткий бежевый тренч с высокими сапогами.',
-        sport: 'Белая свободная футболка, тёмные широкие спортивные брюки с лампасами и белые кроссовки. Или однотонная серая зипка со свободными брюками из того же трикотажа.'
-      },
-      any: {
-        cold: 'Объёмный пуховик, белая зипка, широкие джинсы и зимние ботинки на рельефной подошве.',
-        mild: 'Серый фактурный свитер, видимый край белой футболки, голубые прямые джинсы и замшевые ретро-кеды.',
-        hot: 'Свободная хлопковая футболка, лёгкие брюки или джорты, низкие кеды.',
-        smart: 'Трикотаж на короткой молнии поверх рубашки и прямой деним либо брюки с защипами.',
-        sport: 'Олимпийка с контрастным кантом, свободные спортивные брюки и ретро-кроссовки.'
-      }
-    };
-
-    const referenceLooks = [
-      ["men", "mild", "чёрный свитшот с белым графическим принтом, чёрные джинсы багги, чёрные кеды на каучуковой подошве"],
-      ["any", "hot", "однотонная футболка прямого кроя белая, чёрная или тёмно-зелёная"],
-      ["any", "sport", "тёмно-синее худи без молнии, серые свободные спортивные брюки"],
-      ["any", "smart", "прямые брюки шоколадные либо тёмно-синие, молочный лонгслив хенли на трёх пуговицах, кожаные лоферы"],
-      ["men", "smart", "джемпер поло на короткой молнии серый в рубчик либо тёмно-синий, белая футболка, широкие чёрные брюки с защипами, молочные кеды"],
-      ["any", "mild", "графитовая зип-худи до пояса, белая футболка, чёрные джинсы баллоны"],
-      ["any", "mild", "серый джемпер крупной вязки, светло-голубые джинсы relaxed fit, чёрный ремень с серебристой пряжкой"],
-      ["men", "smart", "чёрная водолазка тонкой вязки, чёрные прямые брюки со стрелками"],
-      ["men", "mild", "белая рубашка свободного кроя поверх белой футболки, чёрные брюки палаццо с защипами"],
-      ["men", "mild", "светло-серая короткая зипка, тёмно-синие широкие джинсы со складками"],
-      ["any", "sport", "молочная олимпийка на короткой молнии с тёмными вставками и гоночным принтом, широкие графитовые брюки"],
-      ["men", "cold", "красный глянцевый пуховик с капюшоном, светло-серые джоггеры на манжетах, серо-белые кроссовки в стиле New Balance 530"],
-      ["men", "cold", "коричневая куртка с накладными карманами и меховым воротником, бежевые брюки с защипами, рыжие ботинки в стиле Timberland 6 Inch"],
-      ["men", "cold", "чёрный стёганый бомбер с молочным воротником, кремовый свитер с косами, тёмно-синие джинсы, коричневые челси"],
-      ["men", "mild", "шоколадный бомбер со стойкой, бежевый джемпер на короткой молнии, чёрные вытертые джинсы, белые кожаные кеды"],
-      ["any", "cold", "короткий чёрный дутый пуховик с высоким воротом, широкие чёрные брюки с вышивкой, утеплённые кроссовки с протектором в стиле ASICS GEL"],
-      ["men", "cold", "чёрный глянцевый пуховик с капюшоном, серые брюки с защипами, чёрные кожаные челси"],
-      ["men", "cold", "чёрный пуховик с клетчатой подкладкой, чёрные багги с белой графикой, чёрно-белые кроссовки"],
-      ["any", "cold", "чёрная куртка с нашивками и меховой опушкой, широкие камуфляжные карго, белые кроссовки в стиле Nike Air Force 1"],
-      ["any", "cold", "голубой короткий пуховик в стиле Trapstar, белая зипка с капюшоном, светло-голубые багги"],
-      ["any", "cold", "светло-серый пуховик с капюшоном, графитовые широкие джинсы с цветной графикой"],
-      ["any", "sport", "белая ветровка с чёрным кантом и широкие спортивные брюки с контрастными боковыми вставками"],
-      ["men", "cold", "чёрная куртка с меховой отделкой, тёмные широкие джинсы, ремень с крупной металлической пряжкой"],
-      ["men", "cold", "чёрный стёганый пуховик со стойкой в стиле The North Face Nuptse, вытертые чёрные джинсы прямые, чёрные низкие кроссовки"],
-      ["men", "cold", "чёрная зипка под коротким пуховиком, графитовые багги с вышивкой и поясной цепочкой"],
-      ["men", "cold", "чёрный пуховик на двойной молнии, тёмные багги, песочные ботинки на шнуровке в стиле Timberland 6 Inch"],
-      ["men", "cold", "чёрный джемпер с мелким контрастным узором, короткий глянцевый пуховик, серые джинсы с потёртостями"],
-      ["men", "mild", "чёрная куртка с вышитыми спортивными нашивками, широкие чёрные джинсы, белые кеды"],
-      ["any", "mild", "чёрная короткая куртка с нагрудными карманами и стойкой, широкие прямые брюки"],
-      ["women", "cold", "объёмный графитовый пуховик с высоким воротом, серые камуфляжные брюки"],
-      ["women", "mild", "коричневый кожаный бомбер, белые широкие джинсы, клетчатый шарф, рыжие короткие угги"],
-      ["women", "smart", "молочная короткая шуба, чёрный асимметричный топ на одно плечо, синие широкие джинсы, чёрные слингбэки для помещения"],
-      ["women", "cold", "чёрный стёганый пуховик, длинный молочный шарф с бахромой, серые широкие джинсы, коричневая сумка хобо"],
-      ["women", "smart", "коричневая кожаная куртка с клапанами, чёрная прямая мини-юбка, шоколадные сапоги до колена"],
-      ["women", "cold", "короткая шоколадная шуба с объёмным ворсом, тёмные высокие сапоги, бордовая сумка"],
-      ["women", "mild", "коричневая меховая куртка поверх худи, серые широкие трикотажные брюки, бежевая бейсболка"],
-      ["women", "cold", "коричневая дублёнка авиатор с молочной отделкой, широкие джинсы индиго"],
-      ["women", "mild", "серый меланжевый джемпер поверх белой футболки, голубые прямые джинсы, серые низкие кеды"],
-      ["women", "cold", "чёрный пуховик со стойкой, молочный шарф-плед, чёрные прямые брюки, короткие рыжие угги"],
-      ["women", "mild", "розовый укороченный кардиган на пуговицах, тёмно-синие джинсы с широким отворотом, белые кеды"],
-      ["women", "smart", "серый пушистый кардиган с круглым воротом, белая футболка, чёрные свободные брюки"],
-      ["women", "mild", "молочное худи, светлый широкий деним, оливковый шарф в крупную клетку"],
-      ["women", "cold", "тёмно-синее короткое пальто, молочный джемпер, голубой клетчатый шарф, прямые джинсы"],
-      ["women", "mild", "бордовый облегающий лонгслив, серые широкие брюки, чёрная сумка через плечо с люверсами"],
-      ["women", "mild", "чёрный базовый лонгслив, светло-серые джинсы wide leg, белые кеды"],
-      ["women", "hot", "чёрная приталенная футболка, вытертые джинсы багги с отворотами"],
-      ["women", "mild", "графитовый джемпер в рубчик, чёрные свободные джинсы, узкая сумка на плечо"],
-      ["women", "sport", "светло-серая зипка и свободные трикотажные брюки в тон"],
-      ["women", "sport", "белая футболка оверсайз, тёмно-синие широкие брюки с белыми лампасами, белые кроссовки"],
-      ["women", "smart", "короткий бежевый двубортный тренч с поясом, чёрные шорты, высокие чёрные сапоги"],
-      ["women", "smart", "чёрное платье мини с длинным рукавом, чёрные сапоги с широким голенищем, маленькая сумка с ручкой"],
-      ["women", "hot", "молочный топ на бретелях, белые широкие брюки, тонкий коричневый ремень"],
-      ["women", "smart", "голубая атласная рубашка с длинными манжетами, светлый прямой деним, чёрные остроносые туфли"],
-      ["women", "hot", "приталенный трикотажный топ в тонкую разноцветную полоску, белые джинсы wide leg, розовая мини-сумка"],
-      ["women", "mild", "молочный лонгслив с квадратным вырезом, серые широкие джинсы, белые низкие кеды"],
-      ["women", "hot", "белый топ бандо, свободные голубые брюки в тонкую полоску, белая зипка"],
-      ["women", "hot", "коричневая футболка джерси с номером, вытертые синие багги, рыжие ботинки"],
-      ["men", "smart", "тёмно-синий джемпер с косами, светло-голубая рубашка button-down, прямые голубые джинсы, тёмно-синие замшевые кеды в стиле adidas Spezial"],
-      ["men", "smart", "тёмно-синий джемпер на четверть молнии, белая футболка, серые джинсы relaxed fit, белые кроссовки в стиле New Balance 550"],
-      ["men", "mild", "оливковый джемпер с круглым воротом, вытертые чёрные прямые джинсы, оливковые замшевые кеды со звездой"],
-      ["men", "mild", "оливковый стёганый жилет с волнистой строчкой, кремовый джемпер на короткой молнии, голубая рубашка, зелёные замшевые кеды"],
-      ["men", "cold", "тёмно-оливковый глянцевый пуховик, молочный джемпер со стойкой, графитовые брюки с защипами"],
-      ["men", "cold", "чёрный глянцевый пуховик, чёрные прямые брюки, чёрная шапка бини, сумка боулинг с графикой"],
-      ["any", "sport", "чёрный короткий пуховик, светло-серые свободные спортивные брюки, чёрные массивные кроссовки"],
-      ["any", "sport", "чёрный лонгслив с белой графикой на рукавах, чёрные джоггеры с таким же узором, высокие кроссовки в стиле Air Jordan 3"],
-      ["men", "mild", "чёрная куртка на двусторонней молнии, широкие оливковые брюки, чёрные ботинки"]
-    ];
+    var outfitReferences = window.outfitReferences || { men: { cold: '', mild: '', hot: '', smart: '', sport: '' }, women: { cold: '', mild: '', hot: '', smart: '', sport: '' }, any: { cold: '', mild: '', hot: '', smart: '', sport: '' } };
+    var referenceLooks = window.referenceLooks || [];
+    var wbGuides = window.wbGuides || [];
 
     function styleContext(includeCatalogue = true) {
       const field = document.getElementById('collection');
-      const looks = outfitReferences[field.value];
+      const looks = outfitReferences[field.value] || outfitReferences.any;
       const degrees = Number(document.getElementById('tempSlider').value);
       const season = degrees <= 4 ? 'cold' : degrees >= 23 ? 'hot' : 'mild';
-      const notes = [field.selectedOptions[0].textContent + ' подбор. Учитывай выбранный крой при рекомендациях и поиске WB.'];
+      const styleTag = currentOccasion.includes('спортивный') ? 'sport' : (currentOccasion === 'На каждый день' ? 'casual' : 'smart');
+      const notes = [field.selectedOptions[0].textContent + ' подбор. Учитывай выбранный крой при рекомендациях и поиске WB и Авито.'];
       if (field.value === 'any') notes.push('Подбирай по вещам на фото или в шкафу, не определяй пол человека.');
-      notes.push('Идея по погоде: ' + looks[season]);
-      if (currentOccasion.includes('спортивный')) notes.push(looks.sport);
-      else if (currentOccasion !== 'На каждый день') notes.push(looks.smart);
+      if (looks[season]) notes.push('Идея по погоде: ' + looks[season]);
+      if (currentOccasion.includes('спортивный') && looks.sport) notes.push(looks.sport);
+      else if (currentOccasion !== 'На каждый день' && looks.smart) notes.push(looks.smart);
       notes.push('Адаптируй к исходным вещам и поводу. Для каждой капсулы меняй силуэт, слой или обувь. Объясни один конкретный приём.');
-      if (season === 'cold') notes.push('Для снега выбирай утеплённые ботинки с протектором; по форме возможны Timberland или спортивный силуэт в духе ASICS. Утепление конкретной модели требует проверки. В мороз добавь тёплый слой и достаточную длину куртки.');
-      if (!includeCatalogue) return notes.join(' ');
-      const topics = [season];
-      if (currentOccasion.includes('спортивный')) topics.push('sport');
-      else if (currentOccasion !== 'На каждый день') topics.push('smart');
-      const examples = topics.flatMap(topic => referenceLooks.filter(([group, tag]) =>
-        tag === topic && (group === 'any' || group === field.value || field.value === 'any')
-      ).map(row => row[2]));
-      notes.push('Подбери ближайшие к одежде на фото сочетания из этих примеров или адаптируй детали: ' + examples.join(' / '));
+      if (season === 'cold') notes.push('Для снега выбирай утеплённые ботинки с протектором. В мороз добавь тёплый слой и достаточную длину куртки.');
+      if (!includeCatalogue || !referenceLooks.length) return notes.join(' ');
+
+      const examples = referenceLooks.filter(row => {
+        const g = row[0];
+        const matchG = (g === 'any' || field.value === 'any' || g === field.value);
+        if (row.length >= 4) {
+          const w = row[1], s = row[2];
+          return matchG && (w === 'any' || w === season) && (s === styleTag || s === 'any');
+        }
+        const tag = row[1];
+        return matchG && (tag === season || tag === styleTag);
+      }).map(row => row.length >= 4 ? row[3] : row[2]);
+
+      if (examples.length) {
+        notes.push('Подбери ближайшие к одежде на фото сочетания из этих примеров или адаптируй детали: ' + examples.join(' / '));
+      }
       return notes.join(' ');
     }
 
     function personalizedOccasion() {
       const age = document.getElementById('ageBand').value;
-
       const inspiration = {
         'До 15':'Для повседневного образа можно предложить удобные слои и цветовой акцент.',
         '15–17':'Если подходит к фото, попробуй багги, зипку или скейтерский силуэт.',
@@ -578,14 +511,9 @@
         '40–54':'Можно предложить фактурный трикотаж, современный деним или акцентный верх.',
         '55+':'Можно обыграть цветную рубашку, мягкие слои, прямой деним или удобные лоферы.'
       };
-      const parts = [currentOccasion, styleContext(), "В названии рекомендации сначала укажи вещь, цвет и крой. Когда уместно, добавь бренд как ориентир, например синий короткий пуховик в духе Trapstar. Поле item — готовая короткая фраза для поиска одной вещи: тип, конкретный крой или конструкция, простой цвет, узнаваемая модель при уместности. Например: «Пуховик короткий голубой в стиле Trapstar», «Ботинки песочные на шнуровке в стиле Timberland 6 Inch», «Джемпер тёмно-синий с косами». Поле search_query повторяет item. Марка в рекомендации — ориентир по дизайну, не подтверждение марки на фото. Формулируй как покупатель WB: «голубой короткий пуховик в стиле Trapstar», «джинсы багги графит с вышивкой», «зимние кроссовки в стиле ASICS GEL с протектором». По возможности выбери близкую по силуэту модель из референсов. Название бренда не служит доказательством утепления. Не объединяй несколько вещей в одном item и не перечисляй альтернативы через запятую."];
+      const parts = [currentOccasion, styleContext(), "В названии рекомендации сначала укажи вещь, цвет и крой. Поле item — готовая короткая фраза для поиска одной вещи: тип, конкретный крой или конструкция, простой цвет (плюс марка/модель, если есть в примерах). Поле search_query повторяет item. Не объединяй несколько вещей в одном item и не перечисляй альтернативы через запятую."];
       if (age) parts.push('Выбранная возрастная группа: '+age+'. '+inspiration[age]);
-      if (['До 15','15–17','18–25'].includes(age)) {
-        parts.push('Сначала назови одну реально видимую деталь одежды. Объясни, как работают длина верха, ширина штанин или объём обуви. Дай один конкретный приём, который можно попробовать прямо с вещами на фото. Если обувь или низ вне кадра, обозначь их как предложение.');
-        parts.push('Подбирай городской молодёжный образ под повод и температуру. Для холода возможен объёмный пуховик до верхней части бедра, короткая зипка и широкие джинсы, которые ложатся на кроссовки одной складкой. В сильный мороз предложи более длинный тёплый верх. В межсезонье попробуй бомбер или олимпийку; в жару — плотную по форме, но лёгкую футболку, джорты или свободные хлопковые брюки. Выбери уместное сочетание, меняй силуэты под фото, учитывай вкус человека.');
-        parts.push('Если пользователь любит брендовый спорт, можно привести Nike как ориентир по форме кроссовок или крою олимпийки. Не приписывай марку вещи без ясных оснований. Объясни, какая форма даст похожий эффект при любом бюджете. Поиск WB формируй по вещи, посадке, цвету и материалу. Не выдумывай оригинальность, артикул или скидку.');
-      }
-      parts.push('Ориентируйся на фото, выбранный повод и температуру. Примеры адаптируй. Не угадывай возраст по внешности, не называй его, не шути про возраст или тело. В поиске WB опиши вещь, фасон и цвет без возрастных ярлыков. Не обещай наличие и цены.');
+      parts.push('Ориентируйся на фото, выбранный повод и температуру. Не угадывай возраст по внешности, не называй его, не шути про возраст или тело. В поиске опиши вещь, фасон и цвет без возрастных ярлыков. Не обещай наличие и цены.');
       return parts.join(' ');
     }
 
@@ -713,7 +641,6 @@
             try { localStorage.setItem('atelier_scans', String(freeScans)); } catch (e) {}
           } else {
             var spend = { action: 'spend', requestId: crypto.randomUUID() };
-            // Retrying the same receipt consumes at most one bonus.
             if (referralSync) await referralSync;
             var receipt;
             try { receipt = await referralRequest(spend); }
@@ -739,27 +666,6 @@
       }
     }
 
-    // Add identifying details from the reference outfits only to broad product names.
-    const wbGuides = [
-      [/пуховик|куртк/, (t, cold) => /голуб|синяя|синий/.test(t) && cold ? 'в стиле Trapstar с объёмной стёжкой' :
-        cold ? 'со стойкой в стиле The North Face Nuptse' : 'свободного кроя с накладными карманами'],
-      [/ботинк/, () => 'на шнуровке с рельефной подошвой в стиле Timberland 6 Inch'],
-      [/кроссов/, (t,cold) => cold || /зимн|утепл/.test(t) ? 'зимние с протектором в стиле ASICS GEL' : 'низкие кожаные в стиле Nike Air Force 1'],
-      [/кеды/, () => 'замшевые на каучуковой подошве в стиле adidas Handball Spezial'],
-      [/джинс/, () => 'багги из вытертого денима wide leg'],
-      [/брюк|штан/, t => /спорт|трикотаж/.test(t) ? 'свободные с лампасами' : 'широкие с защипами'],
-      [/худи|толстовк/, () => 'boxy fit на молнии до пояса'],
-      [/свитер|джемпер/, () => 'с круглым воротом и вязаными косами'],
-      [/футболк/, () => 'boxy fit из плотного хлопка'],
-      [/лонгслив/, () => 'с графикой вдоль рукавов'],
-      [/кардиган/, () => 'укороченный на пуговицах с круглым воротом'],
-      [/жилет/, () => 'стёганый с волнистой строчкой'],
-      [/рубашк/, () => 'свободная с воротником button-down'],
-      [/юбк/, () => 'мини прямого кроя'],
-      [/шорт/, () => 'свободные джинсовые до колена'],
-      [/сумк/, () => 'хобо на плечо с короткой ручкой'],
-      [/шарф/, () => 'широкий в крупную клетку с бахромой']
-    ];
     function wbProductName(item, degrees) {
       const clean = value => typeof value === 'string' ? value.trim().replace(/\s+/g,' ') : '';
       const name = clean(item.item);
@@ -767,7 +673,6 @@
       const rule = wbGuides.find(([type]) => type.test((name || search).toLowerCase()));
       const detailed = /[a-z]{2,}|багги|карго|палаццо|джоггер|защип|лампас|график|вышив|принт|косами|рубчик|стойк|подошв|протектор|клетк|бахром|воротник|глянцев|кам[уы]фляж|ст[её]ган|капюшон|манжет|накладн|молни|асимметр|квадратн|вар[её]н|пот[её]рт|хенли|баллон|авиатор|бомбер|слингбэк|челси/i;
       if (!name || detailed.test(name) || !rule) return name || search;
-      // Preserve the model's specific variant when it describes the same garment.
       const colors = /черн|бел|голуб|син|сер|беж|коричнев|красн|оливков|графит|молочн|розов|зелен/g;
       const tones = text => text.toLowerCase().replace(/ё/g,'е').match(colors) || [];
       if (rule[0].test(search.toLowerCase()) && detailed.test(search) &&
@@ -797,20 +702,32 @@
       var palette=document.getElementById('paletteDots');palette.replaceChildren();
       data.palette_hex.forEach(color=>{append(palette,'span','w-5 h-5 rounded-full border border-black/15').style.backgroundColor=color;});
       var wrap=document.getElementById('capsulesWrapper');wrap.replaceChildren();
+
       data.capsules.forEach((c,index)=>{
         var card=append(wrap,'div','rounded-[24px] p-4 glass-card space-y-3');
         append(card,'div','text-xs font-bold',c.title);
-        if(c.locked || (index>0 && !(isDev || hasClub()))){append(card,'button','text-xs font-semibold text-[#1e40af]','Открыть в Клубе →').onclick=()=>switchTab('sub');return;}
+        if(c.locked || (index>0 && !(isDev || hasClub()))){
+          append(card,'button','text-xs font-semibold text-[#1e40af]','Открыть в Клубе →').onclick=()=>switchTab('sub');
+          return;
+        }
         append(card,'p','text-xs text-[#475569]',c.summary);
         for(var item of (c.items || [])){
-          var link=append(card,'a','block p-3 rounded-2xl bg-white/80 border border-white');
           const name = wbProductName(item, degrees);
-          if (!name) { link.remove(); continue; }
-          link.href='https://www.wildberries.ru/catalog/0/search.aspx?search='+encodeURIComponent(name);
-          link.target='_blank';link.rel='noopener noreferrer';
-          append(link,'div','text-xs font-semibold',name);
-          append(link,'div','text-[11px] text-[#52637a]',item.why);
-          append(link,'span','text-[11px] text-[#1e40af]','Найти на Wildberries ↗');
+          if (!name) continue;
+          var itemBox = append(card, 'div', 'p-3 rounded-2xl bg-white/80 border border-white space-y-2');
+          append(itemBox, 'div', 'text-xs font-semibold text-[#0f172a]', name);
+          append(itemBox, 'div', 'text-[11px] text-[#52637a]', item.why);
+
+          var btns = append(itemBox, 'div', 'flex items-center gap-2 pt-0.5');
+
+          var wbLink = append(btns, 'a', 'flex-1 py-2 px-3 rounded-xl bg-[#f3e8ff] text-[#6b21a8] text-[11px] font-semibold text-center hover:opacity-90 transition', 'Wildberries ↗');
+          wbLink.href = 'https://www.wildberries.ru/catalog/0/search.aspx?search=' + encodeURIComponent(name);
+          wbLink.target = '_blank'; wbLink.rel = 'noopener noreferrer';
+
+          var avQuery = name.replace(/в стиле\s+/gi, '').replace(/в духе\s+/gi, '').split(/\s+/).slice(0, 5).join(' ');
+          var avLink = append(btns, 'a', 'flex-1 py-2 px-3 rounded-xl bg-[#eaf6ff] text-[#0284c7] text-[11px] font-semibold text-center hover:opacity-90 transition', 'Авито ↗');
+          avLink.href = 'https://www.avito.ru/all/odezhda_obuv_aksessuary?q=' + encodeURIComponent(avQuery);
+          avLink.target = '_blank'; avLink.rel = 'noopener noreferrer';
         }
       });
       animateScore(posterResult.score, accentColor);
@@ -889,10 +806,7 @@
         if (index >= 0) selected.push(index);
         return index >= 0;
       }
-      if (!pick('dress')) {
-        pick('top');
-        pick('bottom');
-      }
+      if (!pick('dress')) { pick('top'); pick('bottom'); }
       if (degrees < 19) pick('layer');
       var hasCoat = degrees < 10 && pick('coat');
       pick('shoes');
@@ -911,14 +825,13 @@
       var degrees = Number(document.getElementById('tempSlider').value);
       var controller = new AbortController();
       var timeout = setTimeout(() => controller.abort(), 20000);
-      btn.disabled = true;
-      btn.innerText = 'Подбираем под погоду...';
+      btn.disabled = true; btn.innerText = 'Подбираем под погоду...';
       var result, title;
       try {
         var response = await fetch('/api/analyze', {
           method: 'POST', signal: controller.signal,
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'wardrobe', items: names, weather: weather + '. Повод: ' + currentOccasion + '. ' + styleContext(false) + ' Используй примеры только как ориентир. Выбирай исключительно из переданного списка, сохраняй индексы. В комментарии называй реальные выбранные вещи.' })
+          body: JSON.stringify({ action: 'wardrobe', items: names, weather: weather + '. Повод: ' + currentOccasion + '. ' + styleContext(false) + ' Выбирай исключительно из переданного списка, сохраняй индексы. В комментарии называй реальные выбранные вещи.' })
         });
         if (!response.ok) throw new Error('unavailable');
         result = await response.json();
@@ -932,8 +845,7 @@
         title = 'Базовый подбор · ' + weather;
       } finally {
         clearTimeout(timeout);
-        btn.disabled = false;
-        btn.innerText = 'Подобрать образ под погоду';
+        btn.disabled = false; btn.innerText = 'Подобрать образ под погоду';
       }
       cards.forEach(function(card, index) {
         var picked = result.selected_indices.includes(index);
@@ -949,7 +861,6 @@
       var tabs = ['scan', 'wardrobe', 'sub'];
       var hero = document.getElementById('heroHeader');
       hero.style.display = (tab === 'scan') ? 'block' : 'none';
-
       tabs.forEach(function(t) {
         var pane = document.getElementById('tab-' + t);
         var navBtn = document.getElementById('nav-' + t);
@@ -976,8 +887,7 @@
       card.dataset.name = item.name;
       if (item.photo) {
         var photo = document.createElement('img');
-        photo.src = item.photo;
-        photo.alt = '';
+        photo.src = item.photo; photo.alt = '';
         photo.className = 'w-full h-24 object-cover rounded-xl mb-2';
         card.appendChild(photo);
       }
@@ -999,18 +909,14 @@
     async function garmentThumbnail(file) {
       var url = URL.createObjectURL(file);
       try {
-        var img = new Image();
-        img.src = url;
-        await img.decode();
+        var img = new Image(); img.src = url; await img.decode();
         var scale = Math.min(1, 480 / Math.max(img.width, img.height));
         var canvas = document.createElement('canvas');
         canvas.width = Math.max(1, Math.round(img.width * scale));
         canvas.height = Math.max(1, Math.round(img.height * scale));
         canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
         return canvas.toDataURL('image/jpeg', 0.78);
-      } finally {
-        URL.revokeObjectURL(url);
-      }
+      } finally { URL.revokeObjectURL(url); }
     }
 
     wardrobeForm.addEventListener('submit', async function(event) {
@@ -1019,11 +925,7 @@
       if (save.disabled) return;
       var input = document.getElementById('garmentName');
       var name = input.value.trim();
-      if (!name) {
-        wardrobeStatus.textContent = 'Введи название вещи.';
-        input.focus();
-        return;
-      }
+      if (!name) { wardrobeStatus.textContent = 'Введи название вещи.'; input.focus(); return; }
       save.disabled = true;
       var fileInput = document.getElementById('garmentPhoto');
       input.disabled = fileInput.disabled = true;
@@ -1032,8 +934,7 @@
         var item = { name: name, photo: photo };
         await new Promise(function(resolve, reject) {
           var tx = wardrobeDb.transaction('items', 'readwrite');
-          tx.oncomplete = resolve;
-          tx.onabort = function() { reject(tx.error); };
+          tx.oncomplete = resolve; tx.onabort = function() { reject(tx.error); };
           tx.objectStore('items').add(item);
         });
         var firstItem = !wardrobeGrid.childElementCount;
@@ -1042,21 +943,15 @@
         wardrobeForm.reset();
         wardrobeStatus.textContent = 'Вещь сохранена.';
       } catch (error) {
-        wardrobeStatus.textContent = 'Не удалось сохранить вещь. Проверь свободное место или попробуй без фото.';
-      } finally {
-        input.disabled = fileInput.disabled = save.disabled = false;
-      }
+        wardrobeStatus.textContent = 'Не удалось сохранить вещь. Попробуй без фото.';
+      } finally { input.disabled = fileInput.disabled = save.disabled = false; }
     });
 
     function loadWardrobe() {
-      function failed() {
-        wardrobeStatus.textContent = 'Не удалось открыть шкаф на этом устройстве. Проверь доступ к хранилищу и открой приложение снова.';
-      }
+      function failed() { wardrobeStatus.textContent = 'Не удалось открыть шкаф на этом устройстве.'; }
       try {
         var request = indexedDB.open('atelier-wardrobe-' + (wardrobeUser ? wardrobeUser.id : 'local'), 1);
-        request.onupgradeneeded = function() {
-          request.result.createObjectStore('items', { autoIncrement: true });
-        };
+        request.onupgradeneeded = function() { request.result.createObjectStore('items', { autoIncrement: true }); };
         request.onerror = failed;
         request.onsuccess = function() {
           wardrobeDb = request.result;
@@ -1086,9 +981,7 @@
       if (!tgApp || !tgApp.initData) return Promise.resolve();
       if (!referralSync) {
         referralSync = referralRequest({ action: 'launch' }).then(function(data) {
-          referralBalance = data.balance;
-          inviteCode = data.inviteCode;
-          updateScansBadge();
+          referralBalance = data.balance; inviteCode = data.inviteCode; updateScansBadge();
         }).finally(function() { referralSync = null; });
       }
       return referralSync;
@@ -1099,8 +992,7 @@
       if (!clubRequest) {
         clubRequest = referralRequest({ action: 'club' }).then(function(data) {
           if (!Number.isSafeInteger(data.until)) throw new Error('Нет данных Клуба');
-          clubUntil = data.until;
-          clubCheckedAt = Date.now();
+          clubUntil = data.until; clubCheckedAt = Date.now();
           clearTimeout(expiryTimer);
           function updateExpiry() {
             updateScansBadge();
@@ -1123,17 +1015,12 @@
     if (tgApp && tgApp.onEvent) tgApp.onEvent('activated', syncVisibleReferral);
 
     async function shareInvite() {
-      if (!tgApp || !tgApp.initData) {
-        alert('Открой Atelier в Telegram, чтобы пригласить друга.');
-        return;
-      }
+      if (!tgApp || !tgApp.initData) { alert('Открой Atelier в Telegram, чтобы пригласить друга.'); return; }
       if (!inviteCode) {
-        try { await refreshReferral(); }
-        catch (error) { alert(error.message); return; }
+        try { await refreshReferral(); } catch (error) { alert(error.message); return; }
       }
       var link = BOT_URL + '?startapp=' + inviteCode;
-      var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) +
-        '&text=' + encodeURIComponent('Зацени, как ИИ разбирает стиль и прожаривает луки!');
+      var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent('Зацени, как ИИ разбирает стиль и прожаривает луки!');
       tgApp.openTelegramLink(shareUrl);
     }
 
@@ -1151,8 +1038,7 @@
         var testLine = line + words[n] + ' ';
         if (ctx.measureText(testLine).width > maxWidth && n > 0) {
           ctx.fillText(line.trim(), x, curY);
-          line = words[n] + ' ';
-          curY += lineHeight;
+          line = words[n] + ' '; curY += lineHeight;
         } else { line = testLine; }
       }
       ctx.fillText(line.trim(), x, curY);
@@ -1172,15 +1058,12 @@
       grad.addColorStop(0, '#f5f9ff'); grad.addColorStop(1, '#d2e4f6');
       ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
 
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 30px "Cormorant Garamond", serif';
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 30px "Cormorant Garamond", serif';
       ctx.fillText('Atelier', 42, 66);
 
-      ctx.fillStyle = '#52637a';
-      ctx.font = '600 18px Manrope, sans-serif';
+      ctx.fillStyle = '#52637a'; ctx.font = '600 18px Manrope, sans-serif';
       ctx.fillText(posterResult.tag, 42, 95);
 
-      // Вписываем фото целиком БЕЗ обрезки голов и обуви (Math.min)
       var boxX = 40, boxY = 115, boxW = W - 80, boxH = 500;
       if (posterResult.image) {
         var scale = Math.min(boxW / posterResult.image.width, boxH / posterResult.image.height);
@@ -1189,31 +1072,23 @@
         var dx = Math.round(boxX + (boxW - dw) / 2);
         var dy = Math.round(boxY + (boxH - dh) / 2);
 
-        ctx.save();
-        ctx.beginPath(); ctx.roundRect(dx, dy, dw, dh, 24); ctx.clip();
-        ctx.drawImage(posterResult.image, dx, dy, dw, dh);
-        ctx.restore();
+        ctx.save(); ctx.beginPath(); ctx.roundRect(dx, dy, dw, dh, 24); ctx.clip();
+        ctx.drawImage(posterResult.image, dx, dy, dw, dh); ctx.restore();
 
-        ctx.strokeStyle = 'rgba(255,255,255,0.9)';
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(255,255,255,0.9)'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.roundRect(dx, dy, dw, dh, 24); ctx.stroke();
       }
 
       var sc = posterResult.score.toFixed(1);
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 82px "Cormorant Garamond", serif';
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 82px "Cormorant Garamond", serif';
       ctx.fillText(sc, 42, 705);
-      ctx.fillStyle = '#52637a';
-      ctx.font = '600 24px Manrope, sans-serif';
+      ctx.fillStyle = '#52637a'; ctx.font = '600 24px Manrope, sans-serif';
       ctx.fillText('из 10', 165, 705);
 
-      ctx.fillStyle = '#0f172a';
-      ctx.font = 'bold 30px "Cormorant Garamond", serif';
-      var verdict = posterResult.title;
-      wrapCanvasText(ctx, verdict, 42, 765, W - 84, 38);
+      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 30px "Cormorant Garamond", serif';
+      wrapCanvasText(ctx, posterResult.title, 42, 765, W - 84, 38);
 
-      ctx.fillStyle = '#1e40af';
-      ctx.font = '600 19px Manrope, sans-serif';
+      ctx.fillStyle = '#1e40af'; ctx.font = '600 19px Manrope, sans-serif';
       ctx.fillText('Проверить свой лук: @atelier_style_ai_bot', 42, 918);
 
       document.getElementById('storyPreviewImg').src = canvas.toDataURL('image/png');
@@ -1221,10 +1096,7 @@
 
     async function sharePosterNative() {
       var canvas = document.getElementById('storyCanvas');
-      var verdict = posterResult.title;
-      var sc = posterResult.score.toFixed(1);
-      var shareText = verdict + ' (' + sc + '/10) — проверь свой лук: ' + BOT_URL;
-
+      var shareText = posterResult.title + ' (' + posterResult.score.toFixed(1) + '/10) — проверь свой лук: ' + BOT_URL;
       if (navigator.share) {
         try {
           var blob = await new Promise(function(res) { canvas.toBlob(res, 'image/png'); });
@@ -1234,15 +1106,11 @@
             return;
           }
         } catch (e) { if(e.name==="AbortError")return; }
-
-        // Запасной нативный Share (открывает точно такое же системное меню со всеми соцсетями!)
         try {
           await navigator.share({ title: 'Atelier', text: shareText, url: BOT_URL });
           return;
         } catch (e2) { if(e2.name==="AbortError")return; }
       }
-
-      // Если открыто внутри старого клиента без navigator.share
       var shareUrl = 'https://t.me/share/url?url=' + encodeURIComponent(BOT_URL) + '&text=' + encodeURIComponent(shareText);
       if (tgApp && tgApp.openTelegramLink) tgApp.openTelegramLink(shareUrl);
       else window.open(shareUrl, '_blank');
@@ -1252,33 +1120,25 @@
       var canvas = document.getElementById('storyCanvas');
       var dataUrl = canvas.toDataURL('image/png');
       var chatId = (tgApp && tgApp.initDataUnsafe && tgApp.initDataUnsafe.user) ? tgApp.initDataUnsafe.user.id : null;
-
       if (chatId) {
         var btn = document.getElementById('btnSendPoster');
         var oldTxt = btn.innerText;
         btn.disabled = true; btn.innerText = 'Отправляем в чат...';
         try {
           var resp = await fetch('/api/invoice', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ action: 'poster', chatId: chatId, imageBase64: dataUrl.split(',')[1] })
           });
           var d = await resp.json();
           if (resp.ok) {
             if (!silent) alert('Постер отправлен вам в чат @atelier_style_ai_bot! Там нажмите на него -> Сохранить в галерею.');
-          } else {
-            throw new Error(d.error || 'Ошибка');
-          }
+          } else { throw new Error(d.error || 'Ошибка'); }
         } catch (e) {
           if (!silent) alert('Зажмите саму картинку пальцем и выберите «Сохранить».');
-        } finally {
-          btn.disabled = false; btn.innerText = oldTxt;
-        }
+        } finally { btn.disabled = false; btn.innerText = oldTxt; }
       } else {
         var link = document.createElement('a');
-        link.download = 'atelier-story.png';
-        link.href = dataUrl;
-        link.click();
+        link.download = 'atelier-story.png'; link.href = dataUrl; link.click();
       }
     }
   </script>
