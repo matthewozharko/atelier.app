@@ -578,7 +578,7 @@
         '40–54':'Можно предложить фактурный трикотаж, современный деним или акцентный верх.',
         '55+':'Можно обыграть цветную рубашку, мягкие слои, прямой деним или удобные лоферы.'
       };
-      const parts = [currentOccasion, styleContext(), "В названии рекомендации сначала укажи вещь, цвет и крой. Когда уместно, добавь бренд как ориентир, например синий короткий пуховик в духе Trapstar. Поле item — готовая короткая фраза для поиска одной вещи: тип, конкретный крой или конструкция, простой цвет, узнаваемая модель при уместности. Например: «Пуховик короткий голубой в стиле Trapstar», «Ботинки песочные на шнуровке в стиле Timberland 6 Inch», «Джемпер тёмно-синий с косами». Поле search_query повторяет item. Марка в рекомендации — ориентир по дизайну, не подтверждение марки на фото. Не объединяй несколько вещей в одном item и не перечисляй альтернативы через запятую."];
+      const parts = [currentOccasion, styleContext(), "В названии рекомендации сначала укажи вещь, цвет и крой. Когда уместно, добавь бренд как ориентир, например синий короткий пуховик в духе Trapstar. Поле item — готовая короткая фраза для поиска одной вещи: тип, конкретный крой или конструкция, простой цвет, узнаваемая модель при уместности. Например: «Пуховик короткий голубой в стиле Trapstar», «Ботинки песочные на шнуровке в стиле Timberland 6 Inch», «Джемпер тёмно-синий с косами». Поле search_query повторяет item. Марка в рекомендации — ориентир по дизайну, не подтверждение марки на фото. Формулируй как покупатель WB: «голубой короткий пуховик в стиле Trapstar», «джинсы багги графит с вышивкой», «зимние кроссовки в стиле ASICS GEL с протектором». По возможности выбери близкую по силуэту модель из референсов. Название бренда не служит доказательством утепления. Не объединяй несколько вещей в одном item и не перечисляй альтернативы через запятую."];
       if (age) parts.push('Выбранная возрастная группа: '+age+'. '+inspiration[age]);
       if (['До 15','15–17','18–25'].includes(age)) {
         parts.push('Сначала назови одну реально видимую деталь одежды. Объясни, как работают длина верха, ширина штанин или объём обуви. Дай один конкретный приём, который можно попробовать прямо с вещами на фото. Если обувь или низ вне кадра, обозначь их как предложение.');
@@ -685,6 +685,7 @@
       btn.disabled = true; btn.style.opacity = "0.7";
 
       try {
+        const analysisDegrees = Number(document.getElementById('tempSlider').value);
         var resp = await fetch('/api/analyze', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -728,7 +729,7 @@
           title: data.headline || 'Разбор завершён',
           tag: data.vibe_tag || (analysisMode === 'roast' ? 'Ироничный разбор' : 'Оценка стиля')
         };
-        renderResult(data, analysisMode);
+        renderResult(data, analysisMode, analysisDegrees);
       } catch (err) {
         errBanner.innerText = "Ошибка: " + err.message;
         errBanner.classList.remove('hidden');
@@ -738,7 +739,44 @@
       }
     }
 
-    function renderResult(data, analysisMode) {
+    // Add identifying details from the reference outfits only to broad product names.
+    const wbGuides = [
+      [/пуховик|куртк/, (t, cold) => /голуб|синяя|синий/.test(t) && cold ? 'в стиле Trapstar с объёмной стёжкой' :
+        cold ? 'со стойкой в стиле The North Face Nuptse' : 'свободного кроя с накладными карманами'],
+      [/ботинк/, () => 'на шнуровке с рельефной подошвой в стиле Timberland 6 Inch'],
+      [/кроссов/, (t,cold) => cold || /зимн|утепл/.test(t) ? 'зимние с протектором в стиле ASICS GEL' : 'низкие кожаные в стиле Nike Air Force 1'],
+      [/кеды/, () => 'замшевые на каучуковой подошве в стиле adidas Handball Spezial'],
+      [/джинс/, () => 'багги из вытертого денима wide leg'],
+      [/брюк|штан/, t => /спорт|трикотаж/.test(t) ? 'свободные с лампасами' : 'широкие с защипами'],
+      [/худи|толстовк/, () => 'boxy fit на молнии до пояса'],
+      [/свитер|джемпер/, () => 'с круглым воротом и вязаными косами'],
+      [/футболк/, () => 'boxy fit из плотного хлопка'],
+      [/лонгслив/, () => 'с графикой вдоль рукавов'],
+      [/кардиган/, () => 'укороченный на пуговицах с круглым воротом'],
+      [/жилет/, () => 'стёганый с волнистой строчкой'],
+      [/рубашк/, () => 'свободная с воротником button-down'],
+      [/юбк/, () => 'мини прямого кроя'],
+      [/шорт/, () => 'свободные джинсовые до колена'],
+      [/сумк/, () => 'хобо на плечо с короткой ручкой'],
+      [/шарф/, () => 'широкий в крупную клетку с бахромой']
+    ];
+    function wbProductName(item, degrees) {
+      const clean = value => typeof value === 'string' ? value.trim().replace(/\s+/g,' ') : '';
+      const name = clean(item.item);
+      const search = clean(item.search_query);
+      const rule = wbGuides.find(([type]) => type.test((name || search).toLowerCase()));
+      const detailed = /[a-z]{2,}|багги|карго|палаццо|джоггер|защип|лампас|график|вышив|принт|косами|рубчик|стойк|подошв|протектор|клетк|бахром|воротник|глянцев|кам[уы]фляж|ст[её]ган|капюшон|манжет|накладн|молни|асимметр|квадратн|вар[её]н|пот[её]рт|хенли|баллон|авиатор|бомбер|слингбэк|челси/i;
+      if (!name || detailed.test(name) || !rule) return name || search;
+      // Preserve the model's specific variant when it describes the same garment.
+      const colors = /черн|бел|голуб|син|сер|беж|коричнев|красн|оливков|графит|молочн|розов|зелен/g;
+      const tones = text => text.toLowerCase().replace(/ё/g,'е').match(colors) || [];
+      if (rule[0].test(search.toLowerCase()) && detailed.test(search) &&
+          tones(name).every(color => tones(search).includes(color))) return search;
+      const detail = rule[1](name.toLowerCase(), degrees <= 4 || /пуховик|зимн|утепл/i.test(name));
+      return name + ' ' + detail;
+    }
+
+    function renderResult(data, analysisMode, degrees) {
       var accentColor = analysisMode === 'roast' ? '#7f1d32' : '#1e40af';
       var tag = document.getElementById('resTag');
       tag.innerText = data.vibe_tag || (analysisMode === 'roast' ? 'Ироничный разбор' : 'Оценка стиля');
@@ -766,10 +804,9 @@
         append(card,'p','text-xs text-[#475569]',c.summary);
         for(var item of (c.items || [])){
           var link=append(card,'a','block p-3 rounded-2xl bg-white/80 border border-white');
-          const name = String(item.item || item.search_query || '').trim();
+          const name = wbProductName(item, degrees);
           if (!name) { link.remove(); continue; }
-          const query = name.replace(/\s+в стиле\s+/gi, ' ').replace(/[«»]/g, '');
-          link.href='https://www.wildberries.ru/catalog/0/search.aspx?search='+encodeURIComponent(query);
+          link.href='https://www.wildberries.ru/catalog/0/search.aspx?search='+encodeURIComponent(name);
           link.target='_blank';link.rel='noopener noreferrer';
           append(link,'div','text-xs font-semibold',name);
           append(link,'div','text-[11px] text-[#52637a]',item.why);
