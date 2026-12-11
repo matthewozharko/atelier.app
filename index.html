@@ -473,7 +473,8 @@
       const field = document.getElementById('collection');
       const looks = outfitReferences[field.value] || outfitReferences.any;
       const degrees = Number(document.getElementById('tempSlider').value);
-      const season = degrees <= 4 ? 'cold' : degrees >= 23 ? 'hot' : 'mild';
+      const fallback = degrees <= 4 ? 'cold' : degrees >= 23 ? 'hot' : 'mild';
+      const { primary: season, adjacent } = window.atelierWeather?.(degrees) || { primary: fallback, adjacent: [] };
       const styleTag = currentOccasion.includes('спортивный') ? 'sport' : (currentOccasion === 'На каждый день' ? 'casual' : 'smart');
       const notes = [field.selectedOptions[0].textContent + ' подбор. Учитывай выбранный крой при рекомендациях и поиске WB и Авито.'];
       if (field.value === 'any') notes.push('Подбирай по вещам на фото или в шкафу, не определяй пол человека.');
@@ -484,17 +485,20 @@
       if (season === 'cold') notes.push('Для снега выбирай утеплённые ботинки с протектором. В мороз добавь тёплый слой и достаточную длину куртки.');
       if (!includeCatalogue || !referenceLooks.length) return notes.join(' ');
 
-      const examples = referenceLooks.filter(row => {
+      const examplesFor = weatherTag => referenceLooks.filter(row => {
         const g = row[0];
         const matchG = (g === 'any' || field.value === 'any' || g === field.value);
         if (row.length >= 4) {
           const w = row[1], s = row[2];
-          return matchG && (w === 'any' || w === season) && (s === styleTag || s === 'any');
+          return matchG && (w === 'any' || w === weatherTag) && (s === styleTag || s === 'any');
         }
         const tag = row[1];
-        return matchG && (tag === season || tag === styleTag);
+        return matchG && (tag === weatherTag || tag === styleTag);
       }).map(row => row.length >= 4 ? row[3] : row[2]);
 
+      const examples = examplesFor(season);
+      const alternatives = adjacent.flatMap(examplesFor).filter(item => !examples.includes(item));
+      if (alternatives.length) notes.push('На границе сезонов можно также взять детали из соседней группы, адаптируя слои под ' + degrees + ' °C: ' + alternatives.join(' / '));
       if (examples.length) {
         notes.push('Подбери ближайшие к одежде на фото сочетания из этих примеров или адаптируй детали: ' + examples.join(' / '));
       }
