@@ -6,7 +6,7 @@
   <title>Atelier — Стиль</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/looks.js"></script>
+  <script src="/looks.js?v=styles1"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -146,6 +146,11 @@
           <label class="block mt-3 text-xs font-semibold">Подбор одежды
             <select id="collection" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm">
               <option value="any">Универсальный</option><option value="men">Мужской</option><option value="women">Женский</option>
+            </select>
+          </label>
+          <label class="block mt-3 text-xs font-semibold">Стиль
+            <select id="lookStyle" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm">
+              <option value="">Авто по поводу</option>
             </select>
           </label>
         </details>
@@ -465,47 +470,71 @@
       }
     }
 
-    var outfitReferences = window.outfitReferences || { men: { cold: '', mild: '', hot: '', smart: '', sport: '' }, women: { cold: '', mild: '', hot: '', smart: '', sport: '' }, any: { cold: '', mild: '', hot: '', smart: '', sport: '' } };
-    var referenceLooks = window.referenceLooks || [];
-    var wbGuides = window.wbGuides || [];
-
-    function styleContext(includeCatalogue = true) {
-      const field = document.getElementById('collection');
-      const looks = outfitReferences[field.value] || outfitReferences.any;
-      const degrees = Number(document.getElementById('tempSlider').value);
-      const fallback = degrees <= 4 ? 'cold' : degrees >= 23 ? 'hot' : 'mild';
-      const { primary: season, adjacent } = window.atelierWeather?.(degrees) || { primary: fallback, adjacent: [] };
-      const styleTag = currentOccasion.includes('спортивный') ? 'sport' : (currentOccasion === 'На каждый день' ? 'casual' : 'smart');
-      const notes = [field.selectedOptions[0].textContent + ' подбор. Учитывай выбранный крой при рекомендациях и поиске WB и Авито.'];
-      if (field.value === 'any') notes.push('Подбирай по вещам на фото или в шкафу, не определяй пол человека.');
-      if (looks[season]) notes.push('Идея по погоде: ' + looks[season]);
-      if (currentOccasion.includes('спортивный') && looks.sport) notes.push(looks.sport);
-      else if (currentOccasion !== 'На каждый день' && looks.smart) notes.push(looks.smart);
-      notes.push('Адаптируй к исходным вещам и поводу. Для каждой капсулы меняй силуэт, слой или обувь. Объясни один конкретный приём.');
-      if (season === 'cold') notes.push('Для снега выбирай утеплённые ботинки с протектором. В мороз добавь тёплый слой и достаточную длину куртки.');
-      if (!includeCatalogue || !referenceLooks.length) return notes.join(' ');
-
-      const examplesFor = weatherTag => referenceLooks.filter(row => {
-        const g = row[0];
-        const matchG = (g === 'any' || field.value === 'any' || g === field.value);
-        if (row.length >= 4) {
-          const w = row[1], s = row[2];
-          return matchG && (w === 'any' || w === weatherTag) && (s === styleTag || s === 'any');
-        }
-        const tag = row[1];
-        return matchG && (tag === weatherTag || tag === styleTag);
-      }).map(row => row.length >= 4 ? row[3] : row[2]);
-
-      const examples = examplesFor(season);
-      const alternatives = adjacent.flatMap(examplesFor).filter(item => !examples.includes(item));
-      if (alternatives.length) notes.push('На границе сезонов можно также взять детали из соседней группы, адаптируя слои под ' + degrees + ' °C: ' + alternatives.join(' / '));
-      if (examples.length) {
-        notes.push('Подбери ближайшие к одежде на фото сочетания из этих примеров или адаптируй детали: ' + examples.join(' / '));
-      }
-      return notes.join(' ');
+    const styleLabels = {
+      streetwear: 'Streetwear', oldmoney: 'Old Money', clean: 'Clean',
+      casual: 'Casual', sport: 'Спортивный', y2k: 'Y2K',
+      stockholm: 'Stockholm', luxury: 'Luxury', dark: 'Dark'
+    };
+    const styleSelect = document.getElementById('lookStyle');
+    for (const [key,label] of Object.entries(styleLabels)) {
+      styleSelect.add(new Option(label,key));
     }
 
-    function personalizedOccasion() {
+    function getSelection(degrees) {
+      const gender = document.getElementById('collection').value;
+      const bands = ['deepFrost','frost','cold','cool','mild','warm','hot'];
+      const weather = bands[[-14,-4,5,13,19,23].filter(start => degrees >= start).length];
+      const priorities = currentOccasion.includes('спортивный') ? ['sport','streetwear'] :
+        currentOccasion === 'На каждый день' ? ['casual','streetwear','clean','stockholm','y2k','dark','sport','oldmoney','luxury'] :
+        currentOccasion === 'Учёба или офис' ? ['oldmoney','clean','stockholm'] : ['luxury','oldmoney','dark','clean'];
+      const styles = styleSelect.value ? [styleSelect.value] : priorities;
+      const candidates = (window.referenceLooks || []).filter(look =>
+        look && look.weather === weather && styles.includes(look.style) &&
+        (gender === 'any' || look.gender === gender || look.gender === 'any') &&
+        Array.isArray(look.items) && look.items.length &&
+        look.items.every(item => typeof item === 'string' && item.trim() && !/https?:\/\/|www\./i.test(item))
+      );
+      const pool = [];
+      for (const style of styles) {
+        const matches = candidates.filter(look => look.style === style);
+        const specific = matches.filter(look => look.gender !== 'any');
+        const universal = matches.filter(look => look.gender === 'any');
+        pool.push(...specific.slice(0,styles.length === 1 ? 5 : 1));
+        if (!specific.length || styles.length === 1) pool.push(...universal);
+      }
+      for (const look of candidates) {
+        if (!pool.includes(look)) pool.push(look);
+      }
+      return { gender, degrees, styles, pool: pool.slice(0,10) };
+    }
+
+    function styleContext(selection) {
+      const {gender,degrees,styles} = selection;
+      return 'Подбор: '+gender+', '+degrees+' °C. Стили: '+styles.map(key => styleLabels[key]).join(', ')+
+        '. Учитывай вещи на фото, не определяй пол по внешности.';
+    }
+
+    function catalogueCapsules(capsules, selection) {
+      const available = selection.pool.slice();
+      const result = [];
+      for (const capsule of capsules) {
+        if (!available.length) break;
+        const code = capsule.title.match(/AT(\d+)\b/i);
+        const chosen = code && selection.pool[Number(code[1])-1];
+        const exact = available.includes(chosen);
+        const look = exact ? chosen : available[0];
+        available.splice(available.indexOf(look),1);
+        result.push({
+          locked: capsule.locked,
+          title: styleLabels[look.style]+' · '+selection.degrees+' °C',
+          summary: exact ? capsule.summary : '',
+          items: look.items.map(item => ({item}))
+        });
+      }
+      return result;
+    }
+
+    function personalizedOccasion(selection) {
       const age = document.getElementById('ageBand').value;
       const inspiration = {
         'До 15':'Для повседневного образа можно предложить удобные слои и цветовой акцент.',
@@ -515,7 +544,9 @@
         '40–54':'Можно предложить фактурный трикотаж, современный деним или акцентный верх.',
         '55+':'Можно обыграть цветную рубашку, мягкие слои, прямой деним или удобные лоферы.'
       };
-      const parts = [currentOccasion, styleContext(), "В названии рекомендации сначала укажи вещь, цвет и крой. Поле item — готовая короткая фраза для поиска одной вещи: тип, конкретный крой или конструкция, простой цвет (плюс марка/модель, если есть в примерах). Поле search_query повторяет item. Не объединяй несколько вещей в одном item и не перечисляй альтернативы через запятую."];
+      const parts = [currentOccasion, styleContext(selection),
+        'Выбери из списка разные комплекты по фото и поводу. В title каждой капсулы запиши код AT1 и т.д. В summary объясни сочетание. В items повтори вещи выбранного комплекта без изменений, ссылок и артикулов.',
+        ...selection.pool.map((look,i) => 'AT'+(i+1)+' '+look.style+': '+look.items.join(' / '))];
       if (age) parts.push('Выбранная возрастная группа: '+age+'. '+inspiration[age]);
       parts.push('Ориентируйся на фото, выбранный повод и температуру. Не угадывай возраст по внешности, не называй его, не шути про возраст или тело. В поиске опиши вещь, фасон и цвет без возрастных ярлыков. Не обещай наличие и цены.');
       return parts.join(' ');
@@ -618,6 +649,8 @@
 
       try {
         const analysisDegrees = Number(document.getElementById('tempSlider').value);
+        const selection = getSelection(analysisDegrees);
+        if (!selection.pool.length) throw new Error('Нет комплектов для этого стиля и температуры. Попробуй «Авто по поводу».');
         var resp = await fetch('/api/analyze', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -625,7 +658,7 @@
             action: 'analyze',
             imageBase64: compressedBase64,
             mode: currentMode,
-            occasion: personalizedOccasion(),
+            occasion: personalizedOccasion(selection),
             weather: currentWeather
           })
         });
@@ -660,6 +693,7 @@
           title: data.headline || 'Разбор завершён',
           tag: data.vibe_tag || (analysisMode === 'roast' ? 'Ироничный разбор' : 'Оценка стиля')
         };
+        data.capsules = catalogueCapsules(data.capsules, selection);
         renderResult(data, analysisMode, analysisDegrees);
       } catch (err) {
         errBanner.innerText = "Ошибка: " + err.message;
@@ -668,21 +702,6 @@
         overlay.classList.add('hidden');
         btn.disabled = false; btn.style.opacity = "1";
       }
-    }
-
-    function wbProductName(item, degrees) {
-      const clean = value => typeof value === 'string' ? value.trim().replace(/\s+/g,' ') : '';
-      const name = clean(item.item);
-      const search = clean(item.search_query);
-      const rule = wbGuides.find(([type]) => type.test((name || search).toLowerCase()));
-      const detailed = /[a-z]{2,}|багги|карго|палаццо|джоггер|защип|лампас|график|вышив|принт|косами|рубчик|стойк|подошв|протектор|клетк|бахром|воротник|глянцев|кам[уы]фляж|ст[её]ган|капюшон|манжет|накладн|молни|асимметр|квадратн|вар[её]н|пот[её]рт|хенли|баллон|авиатор|бомбер|слингбэк|челси/i;
-      if (!name || detailed.test(name) || !rule) return name || search;
-      const colors = /черн|бел|голуб|син|сер|беж|коричнев|красн|оливков|графит|молочн|розов|зелен/g;
-      const tones = text => text.toLowerCase().replace(/ё/g,'е').match(colors) || [];
-      if (rule[0].test(search.toLowerCase()) && detailed.test(search) &&
-          tones(name).every(color => tones(search).includes(color))) return search;
-      const detail = rule[1](name.toLowerCase(), degrees <= 4 || /пуховик|зимн|утепл/i.test(name));
-      return name + ' ' + detail;
     }
 
     function renderResult(data, analysisMode, degrees) {
@@ -714,24 +733,12 @@
           append(card,'button','text-xs font-semibold text-[#1e40af]','Открыть в Клубе →').onclick=()=>switchTab('sub');
           return;
         }
-        append(card,'p','text-xs text-[#475569]',c.summary);
+        if (c.summary) append(card,'p','text-xs text-[#475569]',c.summary);
         for(var item of (c.items || [])){
-          const name = wbProductName(item, degrees);
+          const name = (typeof item === 'string' ? item : item?.item || item?.search_query || '').toString().replace(/(?:https?:\/\/|www\.)\S+/gi, '').trim();
           if (!name) continue;
           var itemBox = append(card, 'div', 'p-3 rounded-2xl bg-white/80 border border-white space-y-2');
           append(itemBox, 'div', 'text-xs font-semibold text-[#0f172a]', name);
-          append(itemBox, 'div', 'text-[11px] text-[#52637a]', item.why);
-
-          var btns = append(itemBox, 'div', 'flex items-center gap-2 pt-0.5');
-
-          var wbLink = append(btns, 'a', 'flex-1 py-2 px-3 rounded-xl bg-[#f3e8ff] text-[#6b21a8] text-[11px] font-semibold text-center hover:opacity-90 transition', 'Wildberries ↗');
-          wbLink.href = 'https://www.wildberries.ru/catalog/0/search.aspx?search=' + encodeURIComponent(name);
-          wbLink.target = '_blank'; wbLink.rel = 'noopener noreferrer';
-
-          var avQuery = name.replace(/в стиле\s+/gi, '').replace(/в духе\s+/gi, '').replace(/\s+/g, ' ').trim();
-          var avLink = append(btns, 'a', 'flex-1 py-2 px-3 rounded-xl bg-[#eaf6ff] text-[#0284c7] text-[11px] font-semibold text-center hover:opacity-90 transition', 'Авито ↗');
-          avLink.href = 'https://www.avito.ru/all/odezhda_obuv_aksessuary?q=' + encodeURIComponent(avQuery);
-          avLink.target = '_blank'; avLink.rel = 'noopener noreferrer';
         }
       });
       animateScore(posterResult.score, accentColor);
@@ -835,7 +842,7 @@
         var response = await fetch('/api/analyze', {
           method: 'POST', signal: controller.signal,
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'wardrobe', items: names, weather: weather + '. Повод: ' + currentOccasion + '. ' + styleContext(true) + ' Выбирай исключительно из переданного списка, сохраняй индексы. В комментарии называй реальные выбранные вещи.' })
+          body: JSON.stringify({ action: 'wardrobe', items: names, weather: weather + '. Повод: ' + currentOccasion + '. ' + styleContext(getSelection(Number(document.getElementById('tempSlider').value))) + ' Выбирай исключительно из переданного списка, сохраняй индексы. В комментарии называй реальные выбранные вещи.' })
         });
         if (!response.ok) throw new Error('unavailable');
         result = await response.json();
