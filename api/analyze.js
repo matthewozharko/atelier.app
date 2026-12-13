@@ -4,16 +4,20 @@ module.exports = async function (req, res) {
   if (!apiKey) return res.status(500).json({ error: "No GEMINI_API_KEY" });
 
   try {
-    const body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
+    let body;
+    try { body = typeof req.body === "string" ? JSON.parse(req.body) : req.body; }
+    catch { return res.status(400).json({error:"Не удалось прочитать запрос. Выбери фото ещё раз."}); }
+    if (!body || typeof body !== "object") return res.status(400).json({error:"Пустой запрос."});
     const action = body.action || "analyze";
     const imageBase64 = body.imageBase64;
     const mode = body.mode || "roast";
     const occasion = body.occasion || "На каждый день";
     const weather = body.weather || "0°C";
 
+    const deadline = Date.now()+26500;
     async function callGemini(modelPath, parts, isJson, temp) {
       const ctrl = new AbortController();
-      const t = setTimeout(function () { ctrl.abort(); }, 20000);
+      const t = setTimeout(function () { ctrl.abort(); }, Math.min(16000, Math.max(1, deadline - Date.now())));
       try {
         const cfg = { temperature: temp };
         if (isJson) cfg.responseMimeType = "application/json";
@@ -23,11 +27,9 @@ module.exports = async function (req, res) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ contents: [{ parts: parts }], generationConfig: cfg })
         });
+        return {ok:r.ok,status:r.status, payload:r.ok ? await r.json() : null};
+      } finally {
         clearTimeout(t);
-        return r;
-      } catch (err) {
-        clearTimeout(t);
-        throw err;
       }
     }
 
@@ -71,6 +73,9 @@ module.exports = async function (req, res) {
       return res.status(200).json({ unavailable: true, message: "Виртуальная примерка доступна на PRO-тарифе API (на бесплатном лимите генерация фото закрыта)." });
     }
 
+    const codes = [...new Set(Array.from(String(occasion).matchAll(/\b(AT(?:10|[1-9]))\s+[a-z0-9]+:/gi), m=>m[1].toUpperCase()))];
+    const wardrobe = action === "wardrobe";
+    if (wardrobe && (!Array.isArray(body.items) || !body.items.length)) return res.status(400).json({error:"Добавь вещи в гардероб."});
     let promptParts = [];
     if (action === "wardrobe") {
       const items = body.items || [];
@@ -78,7 +83,7 @@ module.exports = async function (req, res) {
         "Ты стилист Atelier. Погода: " + weather + ". Не упоминай названия городов. Вещи в шкафу:",
         items.map(function (t, idx) { return idx + ": " + t; }).join("\n"),
         "Выбери лучший комплект под погоду. Верни СТРОГО JSON:",
-        '{"score":9.5,"selected_indices":[0,1,2],"comment":"Почему это круто при ' + weather + ' (2 предложения)"}'
+        '{"score":9.5,"selected_indices":[0,1,2],"comment":"Объясни выбор в двух предложениях."}' 
       ].join("\n");
       promptParts = [{ text: wPrompt }];
     } else {
@@ -87,59 +92,97 @@ module.exports = async function (req, res) {
         ? "РЕЖИМ ПРОЖАРКА: Пиши как дерзкий остроумный стендап-комик. Шути метко про одежду, обувь и вайб при погоде " + weather + " (никогда про лицо/тело и НИКОГДА не упоминай конкретные города вроде Питера или Москвы)."
         : "РЕЖИМ ТОП-СТИЛИСТ: Пиши как дорогой стилист. Спокойно разбери пропорции, цвета и соответствие погоде " + weather + " (без упоминания городов).";
 
+      const context = String(occasion)
+        .replace(/В title каждой капсулы.*?Без ссылок и артикулов\./s,"Без ссылок и артикулов.")
+        .replace(/В поиске опиши вещь.*?ярлыков\./s,"");
       const promptText = [
-        "Ты главный стилист Atelier. Повод: " + occasion + ". Погода: " + weather + ".",
-        modePrompt,
-        "ВАЖНО ДЛЯ ПОИСКА WILDBERRIES (search_query): В поле search_query ВСЕГДА пиши точный запрос: 1) тип вещи, 2) пол (мужской/женский, определи по фото), 3) фасон (удлиненный, широкие, оверсайз), 4) ПРОСТОЙ РУССКИЙ ЦВЕТ (не пиши 'айвори' или 'тауп' в поиск — пиши 'молочный', 'бежевый', 'графитовый', 'черный', 'коричневый'), чтобы на Wildberries сразу находилась именно такая вещь!",
-        "Придумай 3 варианта капсулы под эту погоду. Верни СТРОГО JSON:",
-        '{"score":7.8,"vibe_tag":"Тег до 3 слов","headline":"Заголовок до 7 слов","main_comment":"Разбор 3-4 предложения","good_points":["Плюс 1","Плюс 2"],"bad_points":["Минус 1","Минус 2"],"palette_hex":["#1e293b","#f8fafc","#64748b","#1e40af"],"capsules":[{"title":"Вариант 1: Базовый апгрейд","summary":"Описание образа под ' + weather + '","outfit_prompt":"outfit description in English","items":[{"item":"Вещь на русском","why":"Зачем","search_query":"пуховик мужской удлиненный бежевый"},{"item":"Вторая вещь","why":"Зачем","search_query":"брюки мужские широкие серые шерстяные"}]},{"title":"Вариант 2: Стрит-кэжуал","summary":"Тизер второго образа"},{"title":"Вариант 3: Вечерний люкс","summary":"Тизер третьего образа"}]}'
+        "Ты стилист Atelier. Пиши по-русски. Не оценивай внешность или возраст. Учитывай одежду, пропорции и погоду " + weather,
+        modePrompt, context,
+        codes.length ? "Выбери три разных кода из списка в порядке убывания соответствия. В capsules верни только title с кодом. Вещи уже сохранены в приложении. Не пиши items, summary, search_query или названия новых вещей." :
+          "Предложи три разных комплекта. В каждом верни title, summary и массив items с полями item и why.",
+        "Верни один JSON-объект без Markdown. Оценка от 0 до 10. main_comment до 4 предложений, по два коротких плюса и минуса, 4 цвета #RRGGBB.",
+        JSON.stringify({score:7.8,vibe_tag:"Вайб",headline:"Заголовок",main_comment:"Разбор",good_points:["Плюс"],bad_points:["Минус"],palette_hex:["#1e293b"],
+          capsules:codes.length ? codes.slice(0,3).map(title=>({title})) : [{title:"Образ",summary:"Идея",items:[{item:"Бренд и модель",why:"Причина"}]}]})
       ].join("\n");
       promptParts = [{ text: promptText }, { inline_data: { mime_type: "image/jpeg", data: imageBase64 } }];
     }
 
-    let geminiData = null;
-    const errs = [];
-    const tempVal = mode === "roast" ? 0.85 : 0.4;
-
-    for (let k = 0; k < 2; k++) {
-      try {
-        const r = await callGemini("models/gemini-3.8-flash", promptParts, true, tempVal);
-        if (r.ok) { geminiData = await r.json(); break; }
-        errs.push("3.8-flash(" + r.status + "): " + (await r.text()).slice(0, 70));
-        if (r.status === 503) await new Promise(function (fn) { setTimeout(fn, 1500); });
-        else break;
-      } catch (e) { errs.push("3.8-flash: " + e.message); }
+    // Удаляем только запятые перед закрывающей скобкой вне строк.
+    function parseAnswer(text) {
+      const t = text.trim().replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"");
+      try { return JSON.parse(t); } catch {}
+      const repaired = t.replace(/"(?:[^"\\]|\\.)*"|,(?=\s*[}\]])/g, token => token === "," ? "" : token);
+      try { return JSON.parse(repaired); } catch { return null; }
     }
-
-    if (!geminiData) {
-      const listR = await fetch("https://generativelanguage.googleapis.com/v1beta/models?key=" + apiKey);
-      if (listR.ok) {
-        const lj = await listR.json();
-        const backups = (lj.models || []).filter(function (m) {
-          const n = m.name;
-          return m.supportedGenerationMethods && m.supportedGenerationMethods.indexOf("generateContent") !== -1 &&
-            n !== "models/gemini-3.8-flash" && (n.indexOf("gemini") !== -1 || n.indexOf("gemma-3") !== -1) &&
-            n.indexOf("1.5") === -1 && n.indexOf("2.0") === -1 && n.indexOf("2.5") === -1 &&
-            n.indexOf("tts") === -1 && n.indexOf("image") === -1 && n.indexOf("robotics") === -1;
-        }).map(function (m) { return m.name; }).slice(0, 3);
-
-        for (let b = 0; b < backups.length; b++) {
-          try {
-            const r = await callGemini(backups[b], promptParts, backups[b].indexOf("gemini") !== -1, tempVal);
-            if (r.ok) { geminiData = await r.json(); break; }
-            errs.push(backups[b] + "(" + r.status + ")");
-          } catch (e) { errs.push(backups[b] + ": " + e.message); }
-        }
+    const nonempty = s => typeof s === "string" && s.trim().length > 0;
+    function validated(d) {
+      if (!d || !Number.isFinite(d.score) || d.score < 0 || d.score > 10) return null;
+      if (wardrobe) {
+        const ids = d.selected_indices;
+        if (!nonempty(d.comment) || !Array.isArray(ids) || !ids.length ||
+            !ids.every(i => Number.isInteger(i) && i>=0 && i<body.items.length)) return null;
+        return {score:d.score,comment:d.comment,selected_indices:[...new Set(ids)]};
       }
+      if (!nonempty(d.headline) || !nonempty(d.main_comment) ||
+          ![d.good_points,d.bad_points].every(arr=>Array.isArray(arr)&&arr.every(nonempty)) ||
+          !Array.isArray(d.palette_hex) || !Array.isArray(d.capsules)) return null;
+      let capsules=d.capsules;
+      if (codes.length) {
+        const selected = capsules.map(c=>typeof c==="string"?c:c?.title)
+          .filter(nonempty).map(s=>s.trim().toUpperCase()).filter(s=>codes.includes(s));
+        if (!selected.length) return null;
+        capsules=[...new Set([...selected,...codes])].slice(0,3).map(title=>({title}));
+      } else if (!capsules.length || !capsules.every(c=>nonempty(c?.title)&&Array.isArray(c.items)&&c.items.length&&c.items.every(v=>nonempty(v?.item)))) return null;
+      return {score:d.score,headline:d.headline,vibe_tag:nonempty(d.vibe_tag)?d.vibe_tag:"",
+        main_comment:d.main_comment,good_points:d.good_points,bad_points:d.bad_points,
+        palette_hex:d.palette_hex.filter(c=>typeof c==="string"&&/^#[a-f0-9]{6}$/i.test(c)).slice(0,6),capsules};
     }
-
-    if (!geminiData) return res.status(502).json({ error: "Перегруз ИИ: " + errs.join(" | ") });
-    let rawText = geminiData.candidates[0].content.parts[0].text;
-    const s = rawText.indexOf("{");
-    const e = rawText.lastIndexOf("}");
-    if (s !== -1 && e !== -1) rawText = rawText.slice(s, e + 1);
-    return res.status(200).json(JSON.parse(rawText));
+    let attempts=0;
+    async function attempt(model) {
+      if (Date.now()>=deadline-500) return null;
+      try {
+        const temp = attempts++ ? 0.15 : wardrobe ? 0.25 : mode==="roast" ? 0.65 : 0.35;
+        const r = await callGemini(model,promptParts,model.includes("gemini"),temp);
+        if (!r.ok) {
+          console.warn("Atelier provider",model,r.status);
+          return {skip:[400,401,403,404,429].includes(r.status)};
+        }
+        for(const candidate of r.payload?.candidates || []) {
+          if (candidate.finishReason && candidate.finishReason!=="STOP") continue;
+          const parts = candidate.content?.parts;
+          if (!Array.isArray(parts)) continue;
+          const answer=parts.filter(p=>!p?.thought && typeof p?.text==="string").map(p=>p.text).join("");
+          const result=validated(parseAnswer(answer));
+          if(result) return {result};
+        }
+        console.warn("Atelier invalid model output",model,r.payload?.candidates?.[0]?.finishReason);
+      } catch(e) { console.warn("Atelier provider request failed",model,e.name); }
+      return null;
+    }
+    const primary="models/gemini-3.8-flash";
+    for(let i=0;i<2;i++){
+      const reply=await attempt(primary);
+      if(reply?.result) return res.status(200).json(reply.result);
+      if(reply?.skip) break;
+    }
+    if(Date.now()<deadline-1000){
+      try {
+        const list=await fetch("https://generativelanguage.googleapis.com/v1beta/models?key="+apiKey,
+          {signal:AbortSignal.timeout(Math.min(3500,deadline-Date.now()))});
+        const available=list.ok ? (await list.json()).models || [] : [];
+        const backups=available.filter(m=>m.supportedGenerationMethods?.includes("generateContent") &&
+          m.name!==primary && /^models\/gemini-/.test(m.name) &&
+          !/tts|image|robotics|audio|live|embedding|computer-use|deep-research/.test(m.name))
+          .sort((a,b)=>Number(b.name.includes("flash"))-Number(a.name.includes("flash")));
+        for(const m of backups.slice(0,3)){
+          const reply=await attempt(m.name);
+          if(reply?.result) return res.status(200).json(reply.result);
+        }
+      } catch(e) { console.warn("Atelier fallback unavailable",e.name); }
+    }
+    return res.status(502).json({error:"Не удалось получить полный разбор. Попробуй ещё раз через минуту."});
   } catch (err) {
-    return res.status(500).json({ error: err.message });
+    console.warn("Atelier analysis failed",err.name);
+    return res.status(500).json({error:"Не удалось выполнить запрос. Попробуй ещё раз."});
   }
 };
