@@ -6,7 +6,7 @@
   <title>Atelier — Стиль</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="./looks.js?v=catalog311r3"></script>
+  <script src="./looks.js?v=weather30v5"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -145,7 +145,9 @@
             <span class="text-xs font-semibold text-[#52637a]">Погода на улице</span>
             <span id="tempLabel" class="text-xs font-bold text-[#0f172a]">-2°C · Прохладно</span>
           </div>
-          <input id="tempSlider" type="range" min="-25" max="35" step="1" value="-2" class="temp-slider" oninput="updateTemp(this.value)" onchange="updateTemp(this.value)">
+          <input id="tempSlider" type="range" aria-label="Температура на улице в градусах Цельсия" min="-30" max="35" step="1" value="-2" class="temp-slider" oninput="updateTemp(this.value)" onchange="updateTemp(this.value)">
+          <div class="flex justify-between text-[11px] text-slate-500"><span>−30 °C</span><span>+35 °C</span></div>
+          <p id="weatherHint" class="text-xs text-slate-600" aria-live="polite"></p>
         </div>
 
         <div class="flex items-center gap-1.5 overflow-x-auto hide-scroll">
@@ -481,14 +483,27 @@
     }
     updateScansBadge();
 
+    function climate(t) {
+      return [
+        [-26,'extreme','Экстремальный мороз'],[-21,'severe','Сильный мороз'],
+        [-15,'deepFrost','Сильный мороз'],[-10,'frost','Мороз'],[-5,'ice','Мороз'],
+        [4,'cold','Холодно'],[9,'cool','Прохладно'],[12,'fresh','Свежо'],
+        [18,'mild','Умеренно тепло'],[22,'warm','Тепло'],[27,'hot','Жарко'],[35,'heat','Жара']
+      ].find(b => t<=b[0]) || [35,'heat','Жара'];
+    }
+    function weatherInfo(t) {
+      if(t<=-21) return 'Термослой, утеплённый низ и зимние ботинки. Закрой голову, лицо и руки. Сократи время на улице, особенно на ветру.';
+      if(t<=-15) return 'Добавляем термобельё и утеплённые брюки. Учитывай ветер и время на улице, защити голову и руки.';
+      if(t<=-5) return 'Зимняя обувь и тёплый верх. При долгой прогулке или ветре может понадобиться дополнительный слой.';
+      if(t<=4) return 'Закрытая обувь и верхняя одежда. В слякоть проверь защиту от воды.';
+      if(t<=12) return 'Для прохладной погоды. Учитывай ветер и осадки.';
+      if(t>=28) return 'Лёгкие ткани и минимум слоёв.';
+      return '';
+    }
     function updateTemp(val) {
-      var t = parseInt(val, 10);
-      var desc = 'Прохладно';
-      if (t <= -10) desc = 'Мороз';
-      else if (t <= 2) desc = 'Прохладно';
-      else if (t <= 14) desc = 'Свежо';
-      else if (t <= 22) desc = 'Комфортно';
-      else desc = 'Жара';
+      var t = parseInt(val,10);
+      var desc = climate(t)[2];
+      document.getElementById('weatherHint').textContent=weatherInfo(t);
       var label = (t > 0 ? '+' + t : t) + '°C · ' + desc;
       if (currentWeather !== label && typeof wardrobeGrid !== 'undefined' && wardrobeGrid) clearSelection();
       currentWeather = label;
@@ -496,6 +511,7 @@
       document.getElementById('wardrobeTempTitle').innerText = 'Погода · ' + label;
     }
 
+    updateTemp(sliderEl.value);
     function setMode(mode) {
       currentMode = mode;
       var track = document.getElementById('modeTrack');
@@ -564,9 +580,8 @@
     });
     function getSelection(degrees, offset = 0) {
       const gender = document.getElementById('collection').value;
-      const bands = ['deepFrost','frost','cold','cool','mild','warm','hot'];
-      const weather = bands[[-14,-4,5,13,19,23].filter(start => degrees >= start).length];
-      const priorities = currentOccasion.includes('спортивный') ? ['sport','streetwear'] :
+      const weather = climate(degrees)[1];
+      const priorities = currentOccasion.includes('спортивный') ? ['sport'] :
         currentOccasion === 'На каждый день' ? ['streetwear','clean','dark','stockholm','y2k','casual','sport','oldmoney','luxury'] :
         currentOccasion === 'Учёба или офис' ? ['oldmoney','clean','stockholm'] : ['luxury','oldmoney','dark','clean'];
       const styles = styleSelect.value ? [styleSelect.value] : priorities;
@@ -581,7 +596,7 @@
         groups[styles.indexOf(style)].push({...look, style, priority: asList(look.style).indexOf(style)});
       }
       const pool = [];
-      const rank = look => look.style === 'dark' && look.note ? -1 : look.priority;
+      const rank = look => look.note && (look.style==='dark' || look.style==='streetwear') ? -1 : look.priority;
       for (const q of groups) q.sort((a,b)=>rank(a)-rank(b));
       while (groups.some(q=>q.length)) for (const q of groups) if(q.length) pool.push(q.shift());
       const start = pool.length ? Math.max(0, Math.floor(offset)||0) % pool.length : 0;
@@ -592,7 +607,7 @@
     function styleContext(selection) {
       const {gender,degrees,styles} = selection;
       return 'Подбор: '+(gender || 'из своего гардероба')+', '+degrees+' °C. Стили: '+styles.map(key => styleLabels[key]).join(', ')+
-        '. Учитывай вещи на фото, не определяй пол по внешности.';
+        '. Учитывай вещи на фото, не определяй пол по внешности. '+(degrees<=-15?'Учитывай термослой. ':'Не добавляй термобельё. ')+(styles.length===1 && styles[0]==='sport'?'Только спортивные комплекты. ':'')+'Не обещай защиту до конкретной температуры.';
     }
 
     function catalogueCapsules(capsules, selection) {
@@ -638,12 +653,17 @@
 
     function selectOccasion(el, name) {
       currentOccasion = name;
+      if(name.includes('спортивный')) styleSelect.value='sport';
+      else if(styleSelect.value==='sport') styleSelect.value='';
       document.querySelectorAll('.occ-chip').forEach(function(c) {
         c.className = "occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/70 text-[#475569] border border-white transition-all";
       });
       el.className = "occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#0f172a] text-white shadow-sm transition-all";
     }
 
+    styleSelect.addEventListener('change',()=>{
+      if(styleSelect.value !== 'sport' && currentOccasion.includes('спортивный')) document.querySelector('.occ-chip').click();
+    });
     function handlePhoto(e) {
       var file = e.target.files[0];
       if (!file) return;
@@ -800,6 +820,30 @@
     }
 
     const shoppingTerms = {
+      "Nike Lunar Force 1 Duckboot Winter White": "Белые зимние Nike Lunar Force 1 Duckboot высокие",
+      "Nike Lunar Force 1 Duckboot 18 Triple Black": "Чёрные зимние Nike Lunar Force 1 Duckboot",
+      "Blundstone Thermal 566 Black": "Зимние челси Blundstone 566 чёрные",
+      "Columbia Moritza Shield Omni-Heat": "Зимние ботинки Columbia Moritza Shield светлые",
+      "UGG Men's Adirondack Boot XXV Black": "UGG Adirondack XXV мужские чёрные",
+      "UGG Women's Adirondack Boot III Black": "UGG Adirondack III чёрные женские",
+      "UNIQLO BLOCKTECH Parka Black": "Чёрная ветровка UNIQLO BLOCKTECH",
+      "Nike Therma-FIT Open Hem Fitness Pants Black": "Брюки Nike Therma FIT прямые мужские",
+      "Nike One Therma-FIT Mid-Rise Wide-Leg Pants Black": "Широкие брюки Nike One Therma FIT женские",
+      "Nike Sportswear Phoenix Fleece Oversized Full-Zip Hoodie Grey": "Серая зипка Nike Phoenix Fleece женская",
+      "Polo Ralph Lauren Polo Prepster Stretch Chino Short Khaki": "Мужские шорты чинос Polo Prepster бежевые",
+      "UNIQLO AIRism Cotton Oversized Crew Neck T-Shirt White": "Белая футболка UNIQLO AIRism оверсайз",
+      "Canada Goose Expedition Parka Black": "Парка Canada Goose Expedition чёрная",
+      "Canada Goose Women's Expedition Parka Tonal Disc Black": "Женская парка Canada Goose Expedition Tonal Disc",
+      "Canada Goose Snow Mantra Parka Black": "Парка Canada Goose Snow Mantra чёрная",
+      "Canada Goose Tundra Cargo Pant Black": "Утеплённые брюки Canada Goose Tundra Cargo",
+      "RefrigiWear Iron-Tuff Bib Overalls": "Зимний полукомбинезон RefrigiWear Iron Tuff",
+      "RefrigiWear Women's Iron-Tuff Bib Overalls": "Женский полукомбинезон RefrigiWear Iron Tuff",
+      "The North Face Freedom Insulated Pants Black": "Сноубордические штаны The North Face Freedom чёрные",
+      "Nike Therma-FIT Hooded Fitness Pullover Black": "Чёрное худи Nike Therma FIT мужское",
+      "Nike Dri-FIT Legend Fitness T-Shirt White": "Белая спортивная футболка Nike Dri FIT Legend",
+      "Nike One Classic Dri-FIT Short-Sleeve Top White": "Белая женская футболка Nike One Classic",
+      "Nike Sportswear Club Fleece Pullover Hoodie Grey": "Худи Nike Club Fleece мужское серое",
+
       "SELECTED Half Zip Sweatshirt Cream": "Молочный свитшот на молнии с тёмно-синими вставками",
       "Bershka Super Baggy Tailored Trousers": "Чёрные брюки-трубы",
       "adidas Stan Smith White": "Белые кожаные кеды с перфорацией",
@@ -1238,7 +1282,8 @@
           return;
         }
         append(card,'div','text-base font-bold','Так можно собрать образ');
-        append(card,'p','text-xs text-[#475569]','Модели для повторения образа. Цвет указан как ориентир и может отличаться от магазинного.');
+        append(card,'p','text-xs text-[#475569]','Модели для ориентира. Температура относится к подбору, у вещей могут быть разные пределы комфорта.');
+        if(degrees<=-15) append(card,'p','text-xs text-slate-600',weatherInfo(degrees));
         if (c.summary) append(card,'p','text-xs text-[#475569]',c.summary);
         for(var item of (c.items || [])){
           const name = (typeof item === 'string' ? item : item?.item || item?.search_query || '').toString().replace(/(?:https?:\/\/|www\.)\S+/gi, '').trim();
@@ -1324,6 +1369,8 @@
 
         var index = names.findIndex(function(name, index) {
           var text = name.toLowerCase().replace(/ё/g, 'е');
+          if (degrees > -15 && /heattech|термобель|термокальсон/.test(text)) return false;
+          if (degrees < 0 && group==='shoes' && /кед|туфл|лофер|samba|air force|jordan|кроссов/.test(text) && !/зимн|утепл|duckboot/.test(text)) return false;
           if (degrees <= 5 && /шорт|сандал|босонож|сарафан/.test(text)) return false;
           if (degrees <= 0 && group === 'coat' && /ветровк|плащ|летн/.test(text)) return false;
           return categories[group].test(text) && !selected.includes(index);
@@ -1338,6 +1385,7 @@
       var comment = selected.length ? 'Из твоего шкафа: ' + selected.map(i => names[i]).join(', ') + '.' :
         'Не удалось распознать подходящие вещи. Укажи тип в названии, например «серая зипка».';
       if (selected.length && degrees < 10 && !hasCoat) comment += ' Для такой погоды стоит добавить верхнюю одежду.';
+      if(degrees<=-15)comment+=' '+weatherInfo(degrees);
       return { selected_indices: selected, comment: comment };
     }
 
