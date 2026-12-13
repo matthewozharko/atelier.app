@@ -6,7 +6,7 @@
   <title>Atelier — Стиль</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/looks.js?v=styles1"></script>
+  <script src="/looks.js?v=catalog87"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -480,7 +480,22 @@
       styleSelect.add(new Option(label,key));
     }
 
-    function getSelection(degrees) {
+    function asList(value) {
+      return Array.isArray(value) ? value : [value];
+    }
+
+    function resolveItem(entry, answer = '') {
+      const name = typeof entry === 'string' ? entry : entry?.name;
+      if (typeof name !== 'string' || !name.trim() || /https?:\/\/|www\./i.test(name)) return null;
+      const item = name.replace(/\(([^()]*?\s+или\s+[^()]+)\)/gi, (_, choices) => {
+        const options = choices.split(/\s+или\s+/i).map(s => s.trim()).filter(Boolean);
+        const selected = options.find(s => answer.toLowerCase().includes(s.toLowerCase()));
+        return '(' + (selected || options[0]) + ')';
+      });
+      return { item: item.trim(), like: typeof entry.like === 'string' ? entry.like : '' };
+    }
+
+    function getSelection(degrees, offset = 0) {
       const gender = document.getElementById('collection').value;
       const bands = ['deepFrost','frost','cold','cool','mild','warm','hot'];
       const weather = bands[[-14,-4,5,13,19,23].filter(start => degrees >= start).length];
@@ -488,24 +503,34 @@
         currentOccasion === 'На каждый день' ? ['casual','streetwear','clean','stockholm','y2k','dark','sport','oldmoney','luxury'] :
         currentOccasion === 'Учёба или офис' ? ['oldmoney','clean','stockholm'] : ['luxury','oldmoney','dark','clean'];
       const styles = styleSelect.value ? [styleSelect.value] : priorities;
-      const candidates = (window.referenceLooks || []).filter(look =>
-        look && look.weather === weather && styles.includes(look.style) &&
-        (gender === 'any' || look.gender === gender || look.gender === 'any') &&
-        Array.isArray(look.items) && look.items.length &&
-        look.items.every(item => typeof item === 'string' && item.trim() && !/https?:\/\/|www\./i.test(item))
-      );
+      const groups = styles.map(() => []);
+      for (const look of window.referenceLooks || []) {
+        if (!look || !asList(look.weather).includes(weather)) continue;
+        if (gender !== 'any' && look.gender !== gender && look.gender !== 'any') continue;
+        if (!Array.isArray(look.items) || !look.items.length || !look.items.every(entry => resolveItem(entry))) continue;
+        const matching = asList(look.style).filter(style => styles.includes(style));
+        if (!matching.length) continue;
+        const style = matching[0];
+        groups[styles.indexOf(style)].push({...look, style});
+      }
+      // Сначала показываем авторские комплекты, затем универсальные.
       const pool = [];
-      for (const style of styles) {
-        const matches = candidates.filter(look => look.style === style);
-        const specific = matches.filter(look => look.gender !== 'any');
-        const universal = matches.filter(look => look.gender === 'any');
-        pool.push(...specific.slice(0,styles.length === 1 ? 5 : 1));
-        if (!specific.length || styles.length === 1) pool.push(...universal);
+      for (const universal of [false,true]) {
+        const queues = groups.map(group => group.filter(look => (look.gender === 'any') === universal));
+        while (queues.some(queue => queue.length)) {
+          for (const queue of queues) {
+            if (queue.length) pool.push(queue.shift());
+          }
+        }
       }
-      for (const look of candidates) {
-        if (!pool.includes(look)) pool.push(look);
+      // При большом каталоге меняем окно кандидатов после каждого запроса.
+      const authored = pool.filter(look => look.gender !== 'any');
+      const start = authored.length >= 10 ? offset % authored.length : 0;
+      const ordered = authored.slice(start).concat(authored.slice(0,start), pool.slice(authored.length));
+      if (styles.length === 1 && authored.length >= 10 && pool.length > authored.length) {
+        ordered[9] = pool[authored.length];
       }
-      return { gender, degrees, styles, pool: pool.slice(0,10) };
+      return {gender, degrees, styles, weather, pool: ordered.slice(0,10)};
     }
 
     function styleContext(selection) {
@@ -519,7 +544,7 @@
       const result = [];
       for (const capsule of capsules) {
         if (!available.length) break;
-        const code = capsule.title.match(/AT(\d+)\b/i);
+        const code = String(capsule.title).match(/AT(\d+)\b/i);
         const chosen = code && selection.pool[Number(code[1])-1];
         const exact = available.includes(chosen);
         const look = exact ? chosen : available[0];
@@ -528,7 +553,10 @@
           locked: capsule.locked,
           title: styleLabels[look.style]+' · '+selection.degrees+' °C',
           summary: exact ? capsule.summary : '',
-          items: look.items.map(item => ({item}))
+          items: look.items.map((entry, index) => {
+            const answer = exact ? capsule.items?.[index]?.item : '';
+            return resolveItem(entry, typeof answer === 'string' ? answer : '');
+          })
         });
       }
       return result;
@@ -545,8 +573,8 @@
         '55+':'Можно обыграть цветную рубашку, мягкие слои, прямой деним или удобные лоферы.'
       };
       const parts = [currentOccasion, styleContext(selection),
-        'Выбери из списка разные комплекты по фото и поводу. В title каждой капсулы запиши код AT1 и т.д. В summary объясни сочетание. В items повтори вещи выбранного комплекта без изменений, ссылок и артикулов.',
-        ...selection.pool.map((look,i) => 'AT'+(i+1)+' '+look.style+': '+look.items.join(' / '))];
+        'Выбери из списка разные комплекты по фото и поводу. В title каждой капсулы запиши код AT1 и т.д. В summary объясни сочетание. В items повтори вещи по порядку. В скобках с «или» выбери один вариант под палитру. Без ссылок и артикулов. Не придумывай бренды.',
+        ...selection.pool.map((look,i) => 'AT'+(i+1)+' '+look.style+': '+look.items.map(entry => typeof entry === 'string' ? entry : entry.name).join(' / '))];
       if (age) parts.push('Выбранная возрастная группа: '+age+'. '+inspiration[age]);
       parts.push('Ориентируйся на фото, выбранный повод и температуру. Не угадывай возраст по внешности, не называй его, не шути про возраст или тело. В поиске опиши вещь, фасон и цвет без возрастных ярлыков. Не обещай наличие и цены.');
       return parts.join(' ');
@@ -649,7 +677,9 @@
 
       try {
         const analysisDegrees = Number(document.getElementById('tempSlider').value);
-        const selection = getSelection(analysisDegrees);
+        let offset = 0;
+        try { offset = Number(localStorage.getItem('atelierLookOffset')) || 0; } catch {}
+        const selection = getSelection(analysisDegrees, offset);
         if (!selection.pool.length) throw new Error('Нет комплектов для этого стиля и температуры. Попробуй «Авто по поводу».');
         var resp = await fetch('/api/analyze', {
           method: 'POST',
@@ -695,6 +725,7 @@
         };
         data.capsules = catalogueCapsules(data.capsules, selection);
         renderResult(data, analysisMode, analysisDegrees);
+        try { localStorage.setItem('atelierLookOffset', String(offset + 1)); } catch {}
       } catch (err) {
         errBanner.innerText = "Ошибка: " + err.message;
         errBanner.classList.remove('hidden');
@@ -738,7 +769,8 @@
           const name = (typeof item === 'string' ? item : item?.item || item?.search_query || '').toString().replace(/(?:https?:\/\/|www\.)\S+/gi, '').trim();
           if (!name) continue;
           var itemBox = append(card, 'div', 'p-3 rounded-2xl bg-white/80 border border-white space-y-2');
-          append(itemBox, 'div', 'text-xs font-semibold text-[#0f172a]', name);
+          append(itemBox, 'div', 'text-xs font-semibold text-[#0f172a] break-words', name);
+          if (item.like) append(itemBox, 'div', 'text-xs text-[#475569] break-words', 'Ориентир — ' + item.like);
         }
       });
       animateScore(posterResult.score, accentColor);
