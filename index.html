@@ -6,7 +6,7 @@
   <title>Atelier — Стиль</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/looks.js?v=catalog87"></script>
+  <script src="./looks.js?v=catalog311r3"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -167,17 +167,19 @@
               </select>
             </label>
           </div>
-          <label class="block mt-3 text-xs font-semibold">Подбор одежды
+        </details>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block min-w-0 text-xs font-semibold">Подбор одежды
             <select id="collection" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm">
-              <option value="any">Универсальный</option><option value="men">Мужской</option><option value="women">Женский</option>
+              <option value="" disabled selected>Выбери</option><option value="men">Мужской</option><option value="women">Женский</option>
             </select>
           </label>
-          <label class="block mt-3 text-xs font-semibold">Стиль
+          <label class="block min-w-0 text-xs font-semibold">Стиль
             <select id="lookStyle" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm">
               <option value="">Авто по поводу</option>
             </select>
           </label>
-        </details>
+        </div>
 
         <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhoto(event)">
         <div id="dropZone" onclick="document.getElementById('photoInput').click()" class="relative h-[200px] rounded-[22px] glass-card cursor-pointer overflow-hidden group transition-all">
@@ -548,50 +550,48 @@
         const selected = options.find(s => answer.toLowerCase().includes(s.toLowerCase()));
         return '(' + (selected || options[0]) + ')';
       });
-      return { item: item.trim(), like: typeof entry.like === 'string' ? entry.like : '' };
+      return { item: item.trim(), search: typeof entry.search === 'string' ? entry.search.trim() : '', like: typeof entry.like === 'string' ? entry.like : '' };
     }
 
+    const collectionField = document.getElementById('collection');
+    const prefKey = 'atelier:collection:' + (tgApp?.initDataUnsafe?.user?.id || 'local');
+    try {
+      const saved = localStorage.getItem(prefKey);
+      if (['men','women'].includes(saved)) collectionField.value = saved;
+    } catch {}
+    collectionField.addEventListener('change', () => {
+      try { localStorage.setItem(prefKey, collectionField.value); } catch {}
+    });
     function getSelection(degrees, offset = 0) {
       const gender = document.getElementById('collection').value;
       const bands = ['deepFrost','frost','cold','cool','mild','warm','hot'];
       const weather = bands[[-14,-4,5,13,19,23].filter(start => degrees >= start).length];
       const priorities = currentOccasion.includes('спортивный') ? ['sport','streetwear'] :
-        currentOccasion === 'На каждый день' ? ['casual','streetwear','clean','stockholm','y2k','dark','sport','oldmoney','luxury'] :
+        currentOccasion === 'На каждый день' ? ['streetwear','clean','dark','stockholm','y2k','casual','sport','oldmoney','luxury'] :
         currentOccasion === 'Учёба или офис' ? ['oldmoney','clean','stockholm'] : ['luxury','oldmoney','dark','clean'];
       const styles = styleSelect.value ? [styleSelect.value] : priorities;
       const groups = styles.map(() => []);
       for (const look of window.referenceLooks || []) {
         if (!look || !asList(look.weather).includes(weather)) continue;
-        if (gender !== 'any' && look.gender !== gender && look.gender !== 'any') continue;
+        if (!['men','women'].includes(gender) || look.gender !== gender) continue;
         if (!Array.isArray(look.items) || !look.items.length || !look.items.every(entry => resolveItem(entry))) continue;
         const matching = asList(look.style).filter(style => styles.includes(style));
         if (!matching.length) continue;
         const style = matching[0];
-        groups[styles.indexOf(style)].push({...look, style});
+        groups[styles.indexOf(style)].push({...look, style, priority: asList(look.style).indexOf(style)});
       }
-      // Сначала показываем авторские комплекты, затем универсальные.
       const pool = [];
-      for (const universal of [false,true]) {
-        const queues = groups.map(group => group.filter(look => (look.gender === 'any') === universal));
-        while (queues.some(queue => queue.length)) {
-          for (const queue of queues) {
-            if (queue.length) pool.push(queue.shift());
-          }
-        }
-      }
-      // При большом каталоге меняем окно кандидатов после каждого запроса.
-      const authored = pool.filter(look => look.gender !== 'any');
-      const start = authored.length >= 10 ? offset % authored.length : 0;
-      const ordered = authored.slice(start).concat(authored.slice(0,start), pool.slice(authored.length));
-      if (styles.length === 1 && authored.length >= 10 && pool.length > authored.length) {
-        ordered[9] = pool[authored.length];
-      }
+      const rank = look => look.style === 'dark' && look.note ? -1 : look.priority;
+      for (const q of groups) q.sort((a,b)=>rank(a)-rank(b));
+      while (groups.some(q=>q.length)) for (const q of groups) if(q.length) pool.push(q.shift());
+      const start = pool.length ? Math.max(0, Math.floor(offset)||0) % pool.length : 0;
+      const ordered = pool.slice(start).concat(pool.slice(0,start));
       return {gender, degrees, styles, weather, pool: ordered.slice(0,10)};
     }
 
     function styleContext(selection) {
       const {gender,degrees,styles} = selection;
-      return 'Подбор: '+gender+', '+degrees+' °C. Стили: '+styles.map(key => styleLabels[key]).join(', ')+
+      return 'Подбор: '+(gender || 'из своего гардероба')+', '+degrees+' °C. Стили: '+styles.map(key => styleLabels[key]).join(', ')+
         '. Учитывай вещи на фото, не определяй пол по внешности.';
     }
 
@@ -607,8 +607,8 @@
         available.splice(available.indexOf(look),1);
         result.push({
           locked: capsule.locked,
-          title: styleLabels[look.style]+' · '+selection.degrees+' °C',
-          summary: exact ? capsule.summary : '',
+          title: (selection.gender==='men'?'Мужской':'Женский')+' · '+styleLabels[look.style]+' · '+selection.degrees+' °C',
+          summary: look.note || '',
           items: look.items.map((entry, index) => {
             const answer = exact ? capsule.items?.[index]?.item : '';
             return resolveItem(entry, typeof answer === 'string' ? answer : '');
@@ -629,7 +629,7 @@
         '55+':'Можно обыграть цветную рубашку, мягкие слои, прямой деним или удобные лоферы.'
       };
       const parts = [currentOccasion, styleContext(selection),
-        'Выбери из списка разные комплекты по фото и поводу. В title каждой капсулы запиши код AT1 и т.д. В summary объясни сочетание. В items повтори вещи по порядку. В скобках с «или» выбери один вариант под палитру. Без ссылок и артикулов. Не придумывай бренды.',
+        'Выбери разные комплекты из списка. Сначала сопоставь крой, ширину брюк, обувь и палитру с фото и поводом. Рекомендуй только перечисленные модели. Не добавляй вещи вне списка. Не выдавай рекомендации за распознанные на фото товары. Не утверждай, что узнал бренд на фото. Назови в комментарии одну конкретную модель комплекта и объясни её сочетание с другой вещью. В title каждой капсулы запиши код AT1 и т.д. В summary объясни сочетание. В items повтори вещи по порядку. В скобках с «или» выбери один вариант под палитру. Без ссылок и артикулов. В рекомендациях используй только полные названия моделей из списка. Описывай сочетание цветов и пропорций без перечисления поисковых фраз.',
         ...selection.pool.map((look,i) => 'AT'+(i+1)+' '+look.style+': '+look.items.map(entry => typeof entry === 'string' ? entry : entry.name).join(' / '))];
       if (age) parts.push('Выбранная возрастная группа: '+age+'. '+inspiration[age]);
       parts.push('Ориентируйся на фото, выбранный повод и температуру. Не угадывай возраст по внешности, не называй его, не шути про возраст или тело. В поиске опиши вещь, фасон и цвет без возрастных ярлыков. Не обещай наличие и цены.');
@@ -694,6 +694,13 @@
     }
 
     async function runAnalysis() {
+      if (!['men','women'].includes(collectionField.value)) {
+        const warning = document.getElementById('errorBanner');
+        warning.textContent='Выбери мужскую или женскую подборку.';
+        warning.classList.remove('hidden');
+        collectionField.focus();
+        return;
+      }
       var errBanner = document.getElementById('errorBanner');
       errBanner.classList.add('hidden');
 
@@ -733,8 +740,9 @@
 
       try {
         const analysisDegrees = Number(document.getElementById('tempSlider').value);
+        const offsetKey = [prefKey, collectionField.value, styleSelect.value || currentOccasion, getSelection(analysisDegrees).weather].join(':');
         let offset = 0;
-        try { offset = Number(localStorage.getItem('atelierLookOffset')) || 0; } catch {}
+        try { offset = Number(localStorage.getItem(offsetKey)) || 0; } catch {}
         const selection = getSelection(analysisDegrees, offset);
         if (!selection.pool.length) throw new Error('Нет комплектов для этого стиля и температуры. Попробуй «Авто по поводу».');
         var resp = await fetch('/api/analyze', {
@@ -781,7 +789,7 @@
         };
         data.capsules = catalogueCapsules(data.capsules, selection);
         renderResult(data, analysisMode, analysisDegrees);
-        try { localStorage.setItem('atelierLookOffset', String(offset + 1)); } catch {}
+        try { localStorage.setItem(offsetKey, String(offset + 1)); } catch {}
       } catch (err) {
         errBanner.innerText = "Ошибка: " + err.message;
         errBanner.classList.remove('hidden');
@@ -792,12 +800,323 @@
     }
 
     const shoppingTerms = {
-      'Nike Air Force 1 Low White': 'Белые кожаные кроссовки на толстой подошве',
-      'adidas Stan Smith White': 'Белые кожаные кеды с перфорацией',
-      'New Balance 574 Grey': 'Серые замшевые ретро-кроссовки',
-      'ASICS GEL-KAYANO 14': 'Сетчатые беговые кроссовки с серебристыми вставками',
-      'adidas Samba OG Black': 'Чёрные низкие кеды с замшевым мысом и белыми полосами'
-    };
+      "SELECTED Half Zip Sweatshirt Cream": "Молочный свитшот на молнии с тёмно-синими вставками",
+      "Bershka Super Baggy Tailored Trousers": "Чёрные брюки-трубы",
+      "adidas Stan Smith White": "Белые кожаные кеды с перфорацией",
+      "Moncler Maya Hooded Short Down Jacket Red": "Красный глянцевый пуховик с капюшоном",
+      "Polo Ralph Lauren Waffle-Knit Henley Grey": "Серый хенли в рубчик",
+      "Fear of God Essentials Fleece Relaxed Sweatpant Heather Grey": "Серые свободные джоггеры",
+      "New Balance 530 White Silver": "Бело-серые кроссовки",
+      "Topman Faux Leather Bomber with Detachable Faux Fur Collar Chocolate": "Коричневый бомбер с отстёгивающимся меховым воротником",
+      "Polo Ralph Lauren Classic Fit Striped Oxford Shirt": "Чёрная рубашка в тонкую полоску",
+      "COS Pleated Cotton Relaxed-Fit Wide-Leg Trousers Beige": "Бежевые брюки с двойными защипами",
+      "Timberland Premium 6-Inch Waterproof Boot Wheat": "Ботинки в стиле Timberland 6 Inch рыжие",
+      "Threadbare Bershy Aviator Jacket Black": "Чёрный авиатор с контрастным воротником",
+      "Polo Ralph Lauren Cable-Knit Cotton Sweater Andover Cream": "Кремовый свитер с косами",
+      "Levi's 501 Original Dark Indigo": "Прямые джинсы индиго",
+      "Blundstone 550 Walnut Brown": "Тёмно-коричневые замшевые челси",
+      "Jack & Jones Padded PU Leather Bomber Dark Brown": "Шоколадный утеплённый бомбер",
+      "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Beige": "Бежевый джемпер на короткой молнии",
+      "Levi's 550 Relaxed Fit Black": "Графитовые свободные джинсы",
+      "Common Projects Original Achilles Low White": "Белые кожаные кеды",
+      "Moncler Maya Hooded Short Down Jacket Black": "Глянцевый чёрный пуховик с капюшоном",
+      "UNIQLO Merino Turtleneck Jumper Black": "Чёрная водолазка в рубчик",
+      "COS Pleated Relaxed-Fit Wide-Leg Trousers Dark Grey": "Графитовые брюки с защипами",
+      "Dr. Martens 2976 Quad Black": "Кожаные челси на массивной подошве",
+      "Trapstar Hyperdrive Hooded Puffer Jacket Black Blue": "Чёрно-синий пуховик с капюшоном Trapstar",
+      "Denim Tears × Levi's Cotton Wreath Jean Black": "Чёрные багги с цветочной вышивкой",
+      "The North Face Chilkat V 400 Waterproof Black": "Высокие чёрные зимние ботинки",
+      "Polo Ralph Lauren Gorham Down Jacket Black": "Чёрный пуховик с горизонтальной стёжкой",
+      "Polar Skate Co. Big Boy Jeans Washed Black": "Чёрные багги с белой графикой",
+      "Nike Air Max Plus Black White": "Массивные чёрно-белые кроссовки",
+      "Polo Ralph Lauren Faux-Fur-Trim Down Jacket Black": "Чёрный пуховик с меховой отделкой капюшона Polo Ralph Lauren",
+      "Carhartt WIP Regular Cargo Pant Camo Laurel": "Широкие камуфляжные карго с цепочкой",
+      "Nike Air Force 1 Low '07 White": "Белые кожаные кроссовки",
+      "Nike Woven Tracksuit White Black — Track Jacket": "Белая ветровка с чёрными вставками",
+      "Nike Woven Tracksuit White Black — Track Pants": "Белые спортивные брюки с чёрным кантом",
+      "Nike Air Force 1 Low '07 White Black Pebbled Leather": "Белые кроссовки с чёрной галочкой",
+      "Trapstar Hyperdrive Technical Puffer Jacket Light Grey": "Серый пуховик с фактурным рисунком",
+      "Jaded London Washed Grey Colossus Jeans": "Серые багги с вышивкой дракона и цветов",
+      "Nike Air Force 1 '07 White": "Белые кроссовки",
+      "Trapstar Irongate Detachable Hooded Puffer Jacket Ice Blue": "Голубой пуховик с капюшоном",
+      "Polo Ralph Lauren Double-Knit Full-Zip Hoodie White": "Белая зипка",
+      "Polar Skate Co. Big Boy Jeans Light Blue": "Голубые багги",
+      "Nike Heritage Backpack Black": "Спортивный рюкзак",
+      "The North Face McMurdo Parka Black": "Чёрная парка с опушкой на капюшоне",
+      "Carhartt WIP Brandon Pant Black": "Плотные широкие чёрные брюки",
+      "Timberland Premium 6-Inch Waterproof Boot Black": "Ботинки в стиле Timberland 6 Inch чёрные",
+      "Topman Faux Shearling Jacket Black": "Чёрная куртка с серой меховой отделкой",
+      "UNIQLO U Crew Neck T-Shirt White": "Белая футболка",
+      "Carhartt WIP Newel Pant Corduroy Black": "Чёрные прямые вельветовые брюки",
+      "B.B. Simon Classic Big JetHem Crystal Black": "Ремень с крупной пряжкой",
+      "Converse Chuck 70 High Black": "Чёрные кеды с белым мысом",
+      "The North Face 1996 Retro Nuptse Jacket TNF Black": "Чёрный короткий пуховик со стойкой",
+      "Nike Air Force 1 Low '07 Black": "Чёрные кроссовки",
+      "Burberry Hooded Puffer Jacket Black": "Чёрный пуховик с клетчатым капюшоном",
+      "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black": "Чёрная зипка",
+      "Chrome Hearts Cross Patch Flare Jeans Black": "Чёрные джинсы клёш с нашитыми крестами",
+      "Nike Air Force 1 Low World Tour Black": "Чёрные низкие кожаные кроссовки",
+      "Carhartt WIP Danville Jacket Black": "Матовый чёрный пуховик с капюшоном",
+      "Polo Ralph Lauren Custom Slim Fit Jersey T-Shirt Black": "Чёрная футболка",
+      "Acne Studios 2023M Super Baggy Fit Jeans Dark Blue": "Широкие джинсы из плотного сырого денима",
+      "Louis Vuitton Monogram Jacquard Sweater Black": "Чёрный жаккардовый джемпер с монограммой",
+      "Acne Studios 2023M Super Baggy Fit Jeans Grey": "Графитовые багги с потёртостями",
+      "Dior B30 Black White": "Чёрно-белые кроссовки",
+      "Gucci Cut GG Marmont Belt Black": "Ремень",
+      "Polo Ralph Lauren Big Pony Windbreaker Black": "Чёрная ветровка с жёлтой вышивкой",
+      "UNIQLO U Crew Neck T-Shirt Black": "Чёрная футболка",
+      "Bershka Super Baggy Jeans Black": "Чёрные джинсы super baggy",
+      "Polo Ralph Lauren Cable-Knit Cotton Sweater Navy": "Тёмно-синий свитер с косами",
+      "Polo Ralph Lauren Classic Fit Oxford Shirt Blue": "Голубая рубашка оксфорд",
+      "Levi's 501 Original Light Blue": "Прямые светлые джинсы",
+      "adidas Handball Spezial Collegiate Navy / Clear Sky / Gum": "Тёмно-синие замшевые кеды",
+      "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Navy": "Тёмно-синий джемпер на короткой молнии",
+      "Levi's 501 Original Grey": "Прямые серые джинсы",
+      "New Balance 550 White Grey": "Белые кроссовки",
+      "COS Crew-Neck Wool Sweater Moss Green": "Оливковый джемпер с круглым воротом",
+      "Acne Studios 1996 Straight Jeans Grey": "Прямые графитовые джинсы",
+      "Golden Goose Super-Star Olive Suede": "Оливковые замшевые кеды со звездой",
+      "Barbour Lowerdale Gilet Olive": "Оливковый стёганый жилет с накладным карманом",
+      "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Cream": "Бежевый джемпер на короткой молнии",
+      "adidas Handball Spezial Green": "Зелёные замшевые кеды",
+      "Polo Ralph Lauren Cotton Crewneck Sweater Grey": "Серый меланжевый джемпер",
+      "Levi's 501 Original Blue": "Прямые синие джинсы",
+      "Onitsuka Tiger Mexico 66 Birch Peacoat": "Молочные кроссовки с синими полосками",
+      "Patagonia Classic Retro-X Vest Natural": "Молочный флисовый жилет",
+      "Golden Goose Ball Star White Navy": "Белые кожаные кеды с тёмными вставками",
+      "Farah Gateacre Long Sleeve Knitted Polo Dark Green": "Тёмно-оливковое вязаное поло",
+      "The North Face Quantum RDS Down Nuptse Jacket Silver Grey": "Серебристый пуховик Nuptse",
+      "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey": "Серая зипка",
+      "Polo Ralph Lauren Double-Knit Jogger Grey": "Серые широкие спортивные брюки",
+      "Maison Margiela Paint Replica Sneakers Black": "Чёрно-белые кеды с брызгами краски",
+      "Burberry Detachable Sleeve Puffer Jacket Olive": "Тёмно-оливковый глянцевый пуховик",
+      "Maison Margiela Replica Black Gum": "Чёрные замшевые кеды на каучуковой подошве",
+      "Tommy Hilfiger Shiny Down Hooded Puffer Jacket Black": "Чёрный глянцевый пуховик с флажком",
+      "Dime Classic Baggy Denim Pants Washed Black": "Чёрные прямые джинсы",
+      "Air Jordan 3 Retro Black Cat 2025": "Чёрные кроссовки с рельефным задником",
+      "Louis Vuitton Keepall Bandoulière 45 Monogram Eclipse": "Чёрная сумка-боулинг с монограммой",
+      "MERTRA Heat Reactive Puffer Coal": "Чёрный пуховик с фигурной стёжкой в стиле MERTRA",
+      "Corteiz 4Starz Alcatraz Sweatpants Grey": "Светло-серые спортивные брюки с боковой надписью",
+      "Nike NOCTA Hot Step Air Terra Triple Black": "Чёрные обтекаемые кроссовки",
+      "Chrome Hearts Horseshoe Pocket Floral Cross Sleeve Long Sleeve Black": "Чёрный лонгслив с белой графикой на рукавах",
+      "Chrome Hearts Floral Cross Gradient Logo Sweatpants Black": "Чёрные джоггеры с орнаментом",
+      "Air Jordan 3 Retro OG Black Cement 2024": "Чёрно-серые кроссовки с красными деталями",
+      "Polo Ralph Lauren Estate-Rib Quarter-Zip Wine": "Бордовый джемпер в рубчик на короткой молнии",
+      "Nike Court Vision Low White": "Белые кожаные кеды",
+      "The North Face 1996 Retro Nuptse Vest Black": "Матовый чёрный дутый жилет",
+      "Polo Ralph Lauren Cable-Knit Cotton Sweater Black": "Чёрный свитер с косами",
+      "adidas Samba OG Black Gum": "Чёрные кеды",
+      "Aritzia The Super Puff Shorty cliMATTE Black": "Объёмный графитовый пуховик с высокой стойкой",
+      "UNIQLO HEATTECH Crew Neck Long Sleeve Black": "Чёрный лонгслив",
+      "Jaded London Woodland Camo Colossus Baggy Jeans": "Широкие джинсы камуфляж Woodland",
+      "Timberland Women's Premium 6-Inch Boot Black": "Ботинки в стиле Timberland 6 Inch чёрные",
+      "Mango Faux Leather Bomber Jacket Brown": "Шоколадный кожаный бомбер",
+      "Acne Studios Mohair Checked Scarf Chestnut Brown Yellow Green": "Шарф в крупную клетку",
+      "VILA Freya High Waist Wide Leg Jeans White": "Белые широкие джинсы",
+      "UGG Classic Ultra Mini Platform Chestnut": "Рыжие ботинки на платформе",
+      "COS Swing Crossbody Suede Brown": "Коричневая замшевая сумка-хобо",
+      "Celine Triomphe 01 Black": "Очки в тёмной оправе",
+      "Zara Faux Fur Short Coat Ecru": "Молочный полушубок с широким воротником",
+      "Commando One Shoulder Bodysuit Black": "Чёрное боди на одно плечо",
+      "Levi's Ribcage Straight Ankle Blue": "Синие прямые джинсы на высокой посадке",
+      "Miu Miu Bow Slingback Pumps Black": "Чёрные слингбэки с бантиками",
+      "Saint Laurent Le 5 à 7 Black": "Чёрная сумка с застёжкой",
+      "Bottega Veneta Drop Earrings Gold": "Золотистые серьги-кольца",
+      "Celine Triomphe Belt 18 Black": "Чёрный ремень с золотистой пряжкой",
+      "The North Face Women's 1996 Retro Nuptse Jacket Black": "Чёрный короткий пуховик",
+      "Acne Studios Fringe Wool Scarf Narrow Warm White": "Белый объёмный шарф с бахромой",
+      "AGOLDE Luna High Rise Pieced Taper Rinse": "Серо-голубые джинсы barrel",
+      "Wales Bonner x adidas Samba Leopard": "Леопардовые кеды с откидным язычком",
+      "Miu Miu Aventure Brown": "Коричневая сумка-хобо",
+      "Ray-Ban Aviator Classic": "Очки-авиаторы",
+      "JJXX Double Pocket Leather Bomber Jacket Chocolate": "Шоколадная кожаная куртка с клапанами",
+      "SKIMS Cotton Rib Tank Soot": "Чёрный топ без рукавов",
+      "Zara Mini Skirt Black": "Чёрная мини-юбка",
+      "Toteme The Riding Boot Brown": "Высокие коричневые сапоги",
+      "Leg Avenue Hailey Stirrup Leg Warmers": "Молочные гетры",
+      "Chanel Coco Handle Small White Caviar": "Белая стёганая сумка с эмблемой",
+      "Mejuri Bold Huggie Hoops": "Золотистые серьги",
+      "Stand Studio Camille Cocoon Coat Brown": "Шоколадная шуба с объёмным ворсом",
+      "Zara Faux Leather Shorts Black": "Чёрные кожаные мини-шорты",
+      "Carvela Spirit Slouch Knee Boots Brown Suede": "Тёмно-коричневые сапоги-трубы",
+      "Miu Miu Aventure Burgundy": "Бордовая сумка с короткими ручками",
+      "ASOS DESIGN Oversized Faux Fur Hooded Jacket Brown": "Коричневая объёмная шуба с капюшоном",
+      "Nike Sportswear Phoenix Fleece Wide-Leg Grey": "Светло-серые широкие спортивные брюки",
+      "adidas Yeezy 500 Blush": "Бежевые массивные кроссовки",
+      "Louis Vuitton Papillon 30 Monogram": "Цилиндрическая сумка с монограммой",
+      "Zara Double-Faced Faux Leather Jacket Brown": "Шоколадная дублёнка-авиатор с молочной отделкой",
+      "UNIQLO Women's Merino Turtleneck Jumper Black": "Чёрная водолазка в рубчик",
+      "Levi's Ribcage Wide Leg Dark Indigo": "Широкие джинсы индиго",
+      "Dr. Martens 2976 Sub Black": "Чёрные ботинки на толстой подошве",
+      "ASOS DESIGN Fluffy Crew Neck Jumper Grey": "Серый пушистый джемпер до пояса",
+      "UNIQLO Women's Crew Neck T-Shirt White": "Белая футболка",
+      "Levi's Women's 501 Original Light Wash": "Прямые светлые джинсы",
+      "adidas Campus 00s Grey White": "Серые кеды с белыми шнурками",
+      "COS Oversized Quilted Crossbody Bag Black": "Чёрный шопер",
+      "Apple AirPods Max 2 Midnight": "Чёрные накладные наушники",
+      "Acne Studios Wool Fringe Scarf White": "Молочный пушистый шарф",
+      "COS Pleated Wide-Leg Trousers Black": "Чёрные широкие брюки",
+      "UGG Classic Ultra Mini Chestnut": "Короткие рыжие ботинки",
+      "COS Cropped Wool Cardigan Pink": "Розовый кардиган с круглым воротом",
+      "UNIQLO Ribbed Tank Top White": "Белый топ",
+      "AGOLDE Big Cuff Jean Rinse": "Широкие джинсы индиго с отворотами",
+      "ARKET Alpaca Blend Cardigan Grey": "Серый кардиган на кнопках",
+      "adidas Samba OG White Halo Blue": "Белые кеды с голубыми деталями",
+      "Fear of God Essentials Hoodie Heather Grey": "Светло-серое худи оверсайз",
+      "Acne Studios Vally Scarf Taupe Green Black": "Шарф в оливковую клетку",
+      "Bershka Low-Rise Baggy Barrel Jeans Light Blue": "Светло-голубые багги",
+      "UGG Tasman Chestnut": "Рыжие замшевые тапочки",
+      "COS Swing Crossbody Black": "Чёрная сумка-хобо",
+      "Mango Double Breasted Wool Coat Black": "Тёмное двубортное полупальто",
+      "UNIQLO Extra Fine Merino Turtleneck White": "Белый свитер с высоким горлом",
+      "Acne Studios Mohair Checked Scarf White Grey Royal Blue": "Голубой клетчатый шарф",
+      "Levi's Women's 501 Original Medium Wash": "Прямые синие джинсы",
+      "UGG Classic Ultra Mini Dark Brown": "Короткие коричневые ботинки",
+      "Coach Brooklyn 28 Maple": "Коричневая сумка на плечо",
+      "Acne Studios Leather Biker Jacket Black": "Чёрная косуха из состаренной кожи",
+      "UNIQLO Sweat Pullover Hoodie Grey": "Серое худи",
+      "Levi's Baggy Dad Dark Wash": "Широкие синие джинсы",
+      "Nike Dri-FIT Swoosh Headband 2.0": "Серая трикотажная повязка",
+      "Miu Miu Pocket Bag Black": "Сумка с пряжками",
+      "Dr. Martens Jadon Black": "Чёрные кожаные ботинки",
+      "adidas Originals Firebird Track Top Red": "Красная олимпийка с белыми полосами",
+      "ARKET Mist Low Rise Baggy Jeans Washed Grey": "Серые багги с вышивкой дракона и цветов",
+      "Puma Speedcat OG For All Time Red White": "Красные низкие кеды",
+      "Zara ZW Collection Peplum Top Ecru": "Молочный топ с баской",
+      "Mango Flared Trousers Black": "Чёрные брюки с лёгким клёшем",
+      "Aeyde Uma Black": "Чёрные балетки с узким мысом",
+      "COS Oversized V-Neck Wool Jumper Cream": "Молочный свитер оверсайз",
+      "Miu Miu Pleated Mini Skirt Black": "Чёрная мини-юбка плиссе",
+      "Toteme The Wide Shaft Boot Black": "Чёрные кожаные сапоги-трубы",
+      "ASOS DESIGN Oversized Roma Graphic T-Shirt White": "Белая свободная футболка с принтом ROMA",
+      "Object Tailored Mini Skirt Navy": "Тёмно-синяя прямая мини-юбка",
+      "adidas Samba OG White Black": "Белые кеды",
+      "Nike Everyday Cushioned Crew White": "Белые носки",
+      "Coach Tabby 20 Black": "Чёрная сумка",
+      "Celine Triomphe 01": "Тёмные очки",
+      "ONLY Tie Front Ribbed Cardigan White": "Белый кардиган в рубчик на завязках",
+      "Levi's Baggy Dad Light Blue": "Светло-голубые широкие джинсы",
+      "Nike Women's Air Force 1 '07 White": "Белые кроссовки",
+      "Coach Soft Tabby Shoulder Bag 20 Ballet Pink": "Розовая мини-сумка",
+      "H&M Fine-Knit Cardigan Lilac": "Сиреневый кардиган свободной вязки",
+      "Brandy Melville Blair Top White": "Белый топ-бюстье с шитьём",
+      "VILA High Waist Wide Leg Turnup Jeans Medium Blue": "Синие прямые джинсы с отворотами",
+      "Longchamp Le Pliage Original L Cognac": "Рыже-коричневый шопер",
+      "Acne Studios Oversized Knit Sweater Pink": "Розовый свитер крупной вязки",
+      "Aritzia Cozy Fleece Boyfriend 5 Inch Sweatshort Cream": "Молочные шорты под длинный свитер",
+      "Mango Short Wool-Blend Jacket with Patch Pockets Ecru": "Молочное шерстяное полупальто",
+      "Levi's 726 High Rise Flare Dark Blue": "Тёмно-синие джинсы клёш",
+      "Zara Belted Peplum Jacket Ecru": "Молочная куртка с поясом",
+      "Levi's 726 High Rise Flare Light Blue": "Голубые джинсы клёш",
+      "Alo Airlift Headband White": "Молочная повязка",
+      "Burberry Check Mini Bowling Bag": "Сумка в клетку",
+      "UGG Classic Ultra Mini Sand": "UGG Classic Ultra Mini песочные",
+      "Blumarine Faux Fur Trim Cardigan Pink": "Розовый короткий кардиган с меховой отделкой",
+      "Miu Miu Pleated Mini Skirt Beige": "Бежевая мини-юбка плиссе",
+      "Mango Suede Knee High Boots Beige": "Бежевые замшевые сапоги-трубы",
+      "Miu Miu Wander Beige": "Бежевая сумка",
+      "COS Cropped Wool Jumper Cream": "Молочный укороченный джемпер",
+      "New Look Check Pleated Mini Skirt Brown": "Мини-юбка в коричневую клетку",
+      "Polo Ralph Lauren Skinny Fit Mesh Polo Shirt Black": "Чёрное трикотажное поло",
+      "Levi's 501 Original White": "Белые прямые джинсы",
+      "Hermès H Belt Black Gold": "Чёрный ремень с золотистой пряжкой",
+      "G.H.Bass Whitney Weejuns Black": "Чёрные лоферы",
+      "Mango Polo Collar Wool Sweater Black": "Чёрное поло с коротким рукавом",
+      "Zara High Waist Palazzo Trousers Ecru": "Молочные палаццо",
+      "Saint Laurent Uptown Pouch Black": "Чёрный клатч",
+      "COS Sleeveless Knitted Top Brown": "Шоколадный топ без рукавов",
+      "Zara Tie-Belt Bermuda Shorts White": "Белые костюмные шорты",
+      "Hermès Picotin Lock 18 Gold": "Коричневая сумка-ведро",
+      "Hermès Oran Gold": "Коричневые сандалии",
+      "Zara Contrast Trim Knit Mini Dress Ecru Black": "Молочное мини-платье с чёрным кантом",
+      "Chanel Slingbacks Beige Black": "Двухцветные слингбэки",
+      "Jacquemus Le Chiquito White": "Белая мини-сумка",
+      "Mango Cropped Trench Coat Beige": "Бежевый укороченный тренч",
+      "Longchamp Le Pliage Original Pouch": "Мини-сумка",
+      "Zara Tweed Jacket Gold Buttons Ecru": "Молочный твидовый жакет с золотистыми пуговицами",
+      "Levi's Ribcage Wide Leg Grey": "Графитовые широкие джинсы",
+      "Miu Miu Wander Ivory": "Мягкая молочная сумка",
+      "Chanel Ballet Flats Beige Black": "Молочные балетки",
+      "Zara ZW Collection Cropped Short Sleeve Blazer Ecru": "Укороченный белый жакет с коротким рукавом",
+      "SKIMS Cotton Rib Tank Marble": "Белый топ",
+      "Mango Double-Breasted Virgin Wool Coat Ecru": "Длинное молочное шерстяное пальто",
+      "SKIMS Cotton Jersey Long Sleeve T-Shirt Marble": "Белый лонгслив",
+      "Miss Selfridge Flare Jeans Grey Wash": "Серые варёные джинсы клёш",
+      "SKIMS Cotton Jersey Long Sleeve T-Shirt Merlot": "Винный облегающий лонгслив",
+      "SKIMS Cotton Jersey Long Sleeve T-Shirt Soot": "Чёрный приталенный лонгслив",
+      "UGG Tasman Slippers White": "Светлые замшевые тапочки",
+      "SKIMS Fits Everybody Square Neck Bodysuit Sand": "Молочный лонгслив с квадратным вырезом",
+      "Coach Tabby 20 Chalk": "Светлая мини-сумка",
+      "Brandy Melville Christy Hoodie White": "Белая укороченная зипка",
+      "COLLUSION Double Lined Bandeau Top White": "Белый топ-бандо",
+      "Zara Striped Wide Leg Pants Blue": "Свободные брюки в голубую полоску",
+      "SKIMS Cotton Jersey Long Sleeve T-Shirt Cherry Blossom": "Нежно-розовый приталенный лонгслив",
+      "Aritzia Cozy Sweatfleece Mega Straight Sweatpant White": "Молочные прямые спортивные брюки",
+      "COS Brushed Alpaca Cardigan Taupe": "Пушистый кардиган цвета тауп",
+      "Aritzia Cozy Sweatfleece Mega Straight Sweatpant Cream": "Молочные широкие брюки на шнурке",
+      "I.AM.GIA Blare Bodycon Cropped Zip-Up Hoodie Charcoal": "Графитовая укороченная зипка по фигуре",
+      "Weekday Missy Low Waist Baggy Jeans Black Wash": "Вытертые сине-чёрные багги",
+      "Diesel B-1DR Belt Black": "Ремень с овальной пряжкой",
+      "Vans Old Skool Black White": "Чёрные низкие кеды",
+      "Luxandluxy Brown Oversized 96 Jersey T-Shirt": "Коричневое джерси оверсайз с номером 96",
+      "Weekday Astro Low Rise Baggy Jeans Faded Blue": "Потёртые серо-голубые багги",
+      "Timberland Women's Premium 6-Inch Waterproof Boot Wheat": "Ботинки в стиле Timberland 6 Inch рыжие",
+      "Brandy Melville Hailie Top Black": "Чёрная футболка baby tee",
+      "Jaded London Colossus Jeans Light Wash": "Голубые багги на низкой посадке",
+      "Urban Outfitters Double Prong Grommet Belt": "Ремень с люверсами",
+      "Vans Knu Skool Black White": "Чёрные скейтерские кеды",
+      "Acne Studios 2023F Super Baggy Fit Jeans Light Blue": "Широкие джинсы с винтажной варкой",
+      "Sandro Striped Knit Top Pink": "Облегающий трикотажный топ в тонкую разноцветную полоску",
+      "Levi's Ribcage Wide Leg White": "Белые широкие джинсы",
+      "Dior Mini Lady Dior Powder Pink Cannage": "Розовая стёганая мини-сумка",
+      "Van Cleef & Arpels Vintage Alhambra Bracelet 5 Motifs Carnelian": "Браслет с красным клевером",
+      "Zara Satin Shirt Sky Blue": "Голубая приталенная атласная рубашка",
+      "AGOLDE Low Slung Baggy Light Blue": "Светлые широкие джинсы",
+      "Saint Laurent Anja Pumps Black": "Чёрные остроносые туфли",
+      "Hermès Mini Kelly Black": "Чёрная микросумка с замком",
+      "House of CB The Balconette Woven Corset Top Ivory": "Бежевый топ-бюстье с фигурным вырезом",
+      "Massimo Dutti Wide Leg Jeans White": "Белые широкие джинсы",
+      "Hermès Oran Blanc": "Светлые босоножки",
+      "ASOS DESIGN Ruched Front Long Sleeve Mini Dress Black": "Чёрное облегающее мини-платье с длинным рукавом",
+      "Calzedonia 20 DEN Black": "Чёрные полупрозрачные колготки",
+      "Hermès Kelly 20 Black": "Чёрная мини-сумка с короткой ручкой",
+      "ASOS DESIGN Turn Up Wide Leg Jeans Grey Wash": "Свободные серые джинсы с отворотами",
+      "adidas Campus 00s Grey": "Низкие серые кеды",
+      "H&M Rib-Knit Jumper Dark Grey": "Тёмно-серый свитер в рубчик",
+      "Levi's Ribcage Wide Leg Black": "Чёрные широкие джинсы",
+      "Brandy Melville Christy Hoodie Grey": "Серая зипка свободного кроя",
+      "Brandy Melville Rosa Sweatpants Grey": "Серые широкие спортивные брюки",
+      "adidas Originals Firebird Track Pants Black": "Чёрные брюки с тремя полосками",
+      "Burberry Cropped Mayfair Heritage Trench Jacket Honey": "Укороченный бежевый тренч с поясом",
+      "Zara Textured Pleated Tailored Bermuda Shorts Black": "Чёрные мини-шорты",
+      "Cartier Tank Must": "Часы на металлическом браслете",
+      "H&M Relaxed Fit Zip-Top Rib-Knit Jumper Dark Dusty Blue": "Синий джемпер поло на молнии в рубчик",
+      "Bershka Super Baggy Tailored Trousers Black": "Чёрные брюки-трубы",
+      "Novesta Star Master 10 White": "Белые кеды",
+      "REIZI Зип-худи укороченное на молнии графит": "Зип худи укороченное графит REIZI",
+      "River Island Hades Balloon Leg Trousers Black": "Чёрные брюки-баллоны",
+      "Dr. Martens 1461 Plain Welt Black": "Чёрные дерби на толстой подошве",
+      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt": "Утеплённый термолонгслив",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black": "Мужские термокальсоны чёрные",
+      "The North Face Chilkat V 400 Waterproof": "Высокие чёрные утеплённые ботинки на шнуровке",
+      "Sorel Caribou Black": "Чёрные зимние ботинки с резиновой галошей",
+      "Canada Goose Langford Parka Black": "Чёрная утеплённая парка прямого кроя",
+      "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt": "Утеплённый термолонгслив",
+      "UNIQLO HEATTECH Ultra Warm Leggings": "Тёплый базовый слой под джинсы",
+      "Aritzia The Super Puff Long cliMATTE Black": "Чёрный длинный пуховик с капюшоном",
+      "Sorel Women's Caribou Black Stone": "Чёрные зимние ботинки с резиновой галошей",
+      "The North Face Arctic Parka Black": "Длинная чёрная парка с капюшоном",
+      "UGG Adirondack Boot III Chestnut": "Рыжие зимние ботинки на шерстяной подкладке",
+      "Canada Goose Shelburne Parka Black": "Чёрная приталенная зимняя парка",
+      "Carhartt WIP S/S Chase T-Shirt Black": "Плотная чёрная футболка свободного кроя",
+      "Levi's 468 Loose Shorts Black": "Широкие чёрные джинсовые шорты",
+      "Nike Dri-FIT DNA Basketball Shorts Black": "Чёрные баскетбольные шорты",
+      "Polo Ralph Lauren Classic Fit Mesh Polo Navy": "Тёмно-синее хлопковое поло",
+      "UNIQLO Linen Blend Relaxed Pants Beige": "Бежевые свободные льняные брюки",
+      "Polo Ralph Lauren Classic Fit Mesh Polo Shirt Black": "Мужское чёрное поло прямого кроя",
+      "Nike Pro 3″ Shorts Black": "Чёрные женские облегающие спортивные шорты Nike Pro",
+      "Levi's 501 Mid Thigh Shorts Medium Wash": "Синие джинсовые женские шорты до середины бедра"
+};
 
     function similarTerms(name) {
       if (shoppingTerms[name]) return shoppingTerms[name];
@@ -830,7 +1149,7 @@
       button.resetLabel = setTimeout(() => { button.textContent = original; }, 2200);
     }
 
-    function addShopping(box, name, model, append) {
+    function addShopping(box, name, model, append, search) {
       const actions = append(box,'div','shop-actions');
       const panel = append(box,'div','shop-panel');
       panel.hidden = true;
@@ -853,7 +1172,7 @@
       const label = append(panel,'label','shop-label','Поиск похожих вещей');
       const query = append(label,'input','shop-query');
       query.type = 'search';
-      query.value = similarTerms(name);
+      query.value = search || similarTerms(name);
       const markets = append(panel,'div','shop-actions');
       function link(parent, text, base, key) {
         const anchor = append(parent,'a','shop-button',text+' ↗');
@@ -861,7 +1180,7 @@
         anchor.rel = 'noopener noreferrer';
         function update() {
           const url = new URL(base);
-          if (key) url.searchParams.set(key, query.value.trim() || similarTerms(name));
+          if (key) url.searchParams.set(key, query.value.trim() || search || similarTerms(name));
           anchor.href = url.href;
         }
         update();
@@ -918,14 +1237,18 @@
           append(card,'button','text-xs font-semibold text-[#1e40af]','Открыть в Клубе →').onclick=()=>switchTab('sub');
           return;
         }
+        append(card,'div','text-base font-bold','Так можно собрать образ');
+        append(card,'p','text-xs text-[#475569]','Модели для повторения образа. Цвет указан как ориентир и может отличаться от магазинного.');
         if (c.summary) append(card,'p','text-xs text-[#475569]',c.summary);
         for(var item of (c.items || [])){
           const name = (typeof item === 'string' ? item : item?.item || item?.search_query || '').toString().replace(/(?:https?:\/\/|www\.)\S+/gi, '').trim();
           if (!name) continue;
           var itemBox = append(card, 'div', 'p-3 rounded-2xl bg-white/80 border border-white space-y-2');
-          append(itemBox, 'div', 'text-xs font-semibold text-[#0f172a] break-words', name);
-          if (item.like) append(itemBox, 'div', 'text-xs text-[#475569] break-words', 'Ориентир — ' + item.like);
-          addShopping(itemBox, name, item.like, append);
+          const modelName = item.like || name;
+          append(itemBox, 'div', 'text-sm font-semibold text-[#0f172a] break-words', modelName);
+
+
+          addShopping(itemBox, modelName, modelName, append, item.search || (item.like ? name : ''));
         }
       });
       animateScore(posterResult.score, accentColor);
