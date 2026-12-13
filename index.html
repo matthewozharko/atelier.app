@@ -84,6 +84,21 @@
     .shop-actions + .shop-label,.shop-note {margin-top:14px}
     .shop-model {font-weight:600;color:#17233c;margin:5px 0}
     .shop-query,.copy-fallback {display:block;width:100%;margin-top:6px;background:white;color:#17233c;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;padding:9px;user-select:text;-webkit-user-select:text}
+    .closet-filters {display:flex;flex-wrap:wrap;gap:6px}
+    .closet-filters button,.item-menu {background:white;color:#334155;border-radius:20px;min-height:40px;padding:8px 12px;font-size:12px;font-weight:600}
+    .closet-filters [aria-pressed=true],#garmentMenu [data-action=today],#itemEditor button {background:#1e40af;color:white}
+    .item-menu {min-width:42px;font-size:19px;line-height:1;margin-left:auto}
+    .garment-card {min-width:0;overflow-wrap:anywhere}
+    .garment-card[hidden],#garmentMenu [hidden] {display:none!important}
+    .item-meta {display:flex;align-items:center;color:#1e40af;font-size:12px;font-weight:600;margin-bottom:8px}
+    #garmentMenu {margin:auto auto 0;width:min(100%,460px);max-width:100%;max-height:90dvh;border:0;border-radius:24px 24px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));background:#f5f7fc;color:#17233c;font-size:14px}
+    #garmentMenu::backdrop {background:#0f172a66}
+    #menuHeading {font-size:18px;font-weight:700;overflow-wrap:anywhere;margin-bottom:12px}
+    #garmentMenu button {display:block;width:100%;border-radius:14px;background:white;padding:13px;font-weight:600;margin-top:6px}
+    #garmentMenu button:disabled {opacity:.55}
+    #garmentMenu [data-action=remove],#garmentMenu [data-action=delete],#menuError {color:#b42338}
+    #itemEditor label {display:block;margin:14px 0}
+    #editName,#editPhoto {width:100%;margin-top:5px;padding:10px;border-radius:12px;background:white;font-size:16px}
 </style>
 </head>
 <body>
@@ -247,9 +262,9 @@
             </div>
           </div>
           <p class="text-xs text-[#52637a] leading-relaxed mb-4">
-            В шкафу <span id="wardrobeCountText" class="text-[#0f172a] font-bold">0 вещей</span>. ИИ подберёт комплект строго под выбранную температуру.
+            Всего в шкафу · <span id="wardrobeCountText" class="text-[#0f172a] font-bold">0 вещей</span>.
           </p>
-          <button disabled id="wardrobeBtn" onclick="assembleLook()" class="w-full py-3.5 rounded-2xl bg-[#1e40af] text-white font-semibold text-xs tracking-wide shadow-[0_8px_22px_rgba(30,64,175,0.22)] active:scale-[0.98] transition">
+          <p id="todayChoice" class="text-sm break-words font-semibold text-blue-800 mb-2"></p><button disabled id="wardrobeBtn" onclick="assembleLook()" class="w-full py-3.5 rounded-2xl bg-[#1e40af] text-white font-semibold text-xs tracking-wide shadow-[0_8px_22px_rgba(30,64,175,0.22)] active:scale-[0.98] transition">
             Подобрать образ под погоду
           </button>
         </div>
@@ -267,7 +282,38 @@
           <button type="submit" id="saveGarment" disabled class="w-full rounded-xl bg-[#1e40af] py-3 text-xs font-semibold text-white disabled:opacity-50">Добавить в шкаф</button>
           <p id="wardrobeStatus" role="status" class="text-xs text-slate-600"></p>
         </form>
+                <div class="closet-filters" id="closetFilters" aria-label="Фильтры гардероба">
+          <button data-filter="all" aria-pressed="true">Все</button>
+          <button data-filter="favorite">♥ Избранное</button>
+          <button data-filter="wash">В стирке</button>
+          <button data-filter="paused">Исключены</button>
+        </div>
         <div id="wardrobeGrid" class="grid grid-cols-2 gap-3"></div>
+        <p id="closetEmpty" class="text-xs text-slate-600"></p>
+        <dialog id="garmentMenu" aria-labelledby="menuHeading">
+          <h3 id="menuHeading"></h3>
+          <div id="itemControls">
+            <button data-action="today"></button>
+            <button data-action="favorite"></button>
+            <button data-action="edit">Редактировать</button>
+            <button data-action="wash"></button>
+            <button data-action="paused"></button>
+            <button data-action="remove">Удалить из гардероба</button>
+          </div>
+          <form id="itemEditor" hidden>
+            <label>Название<input id="editName" maxlength="160" required></label>
+            <label>Заменить фото<input type="file" id="editPhoto" accept="image/*"></label>
+            <label><input id="clearPhoto" type="checkbox"> Убрать фото</label>
+            <button type="submit">Сохранить</button>
+          </form>
+          <div id="confirmRemoval" hidden>
+            <p>Вещь и её фото будут удалены с этого устройства.</p>
+            <button data-action="delete">Да, удалить</button>
+          </div>
+          <p role="status" id="menuError"></p>
+          <button data-action="close">Закрыть</button>
+        </dialog>
+
       </main>
 
       <!-- ПОДПИСКА -->
@@ -442,6 +488,7 @@
       else if (t <= 22) desc = 'Комфортно';
       else desc = 'Жара';
       var label = (t > 0 ? '+' + t : t) + '°C · ' + desc;
+      if (currentWeather !== label && typeof wardrobeGrid !== 'undefined' && wardrobeGrid) clearSelection();
       currentWeather = label;
       document.getElementById('tempLabel').innerText = label;
       document.getElementById('wardrobeTempTitle').innerText = 'Погода · ' + label;
@@ -937,17 +984,21 @@
       }
     }
 
-    function basicWardrobeLook(names, degrees) {
+    function basicWardrobeLook(names, degrees, anchor) {
       var categories = {
-        coat: /куртк|пуховик|пальто|парка|дубленк|ветровк|плащ/,
+        coat: /куртк|пуховик|пальто|парка|дубленк|ветровк|плащ|бомбер|шуба|puffer|jacket/,
         layer: /зипк|худи|толстовк|джемпер|свитер|кардиган|свитшот|жакет|пиджак/,
         top: /футб|рубашк|блуз|лонгслив|майк|водолазк|топ/,
         bottom: /брюк|штан|(?:^|[^а-яё])джинс(?:ы|ов|ам|ами|ах)?(?=$|[^а-яё])|юбк|шорт|леггин|лосин|джоггер/,
         dress: /плать|сарафан|комбинезон/,
-        shoes: /ботин|сапог|кед|кроссов|туфл|сандал|лофер|челси/
+        shoes: /ботин|сапог|кед|кроссов|туфл|сандал|лофер|челси|угги|samba|air force|jordan|asics|timberland|new balance/
       };
-      var selected = [];
+      const selected = anchor >= 0 ? [anchor] : [];
+      const anchorName = anchor >= 0 ? names[anchor].toLowerCase().replace(/ё/g,'е') : '';
       function pick(group) {
+        if (categories[group].test(anchorName)) return true;
+        if (group === 'dress' && (categories.top.test(anchorName) || categories.bottom.test(anchorName))) return false;
+
         var index = names.findIndex(function(name, index) {
           var text = name.toLowerCase().replace(/ё/g, 'е');
           if (degrees <= 5 && /шорт|сандал|босонож|сарафан/.test(text)) return false;
@@ -969,9 +1020,18 @@
 
     async function assembleLook() {
       var btn = document.getElementById('wardrobeBtn');
-      var cards = Array.from(document.querySelectorAll('.garment-card'));
-      if (!cards.length || btn.disabled) return;
-      var names = cards.map(card => card.dataset.name);
+      checkDate();
+      const items = availableItems();
+      if (!items.length || btn.disabled || requestInFlight) return;
+      applyFilter('all');
+      clearSelection();
+      const version = revision;
+      requestInFlight = true;
+      const cards = items.map(item => wardrobeGrid.querySelector('[data-key="' + item.key + '"]'));
+      const names = items.map(item => item.name);
+      const anchor = items.findIndex(item => item.day === dayKey());
+      const instruction = anchor < 0 ? '' : ' Обязательно включи в selected_indices индекс ' + anchor +
+        ' (отсчёт с нуля). Собери образ вокруг этой вещи. Если она не подходит по погоде, прямо скажи об этом.';
       var weather = currentWeather;
       var degrees = Number(document.getElementById('tempSlider').value);
       var controller = new AbortController();
@@ -982,22 +1042,25 @@
         var response = await fetch('/api/analyze', {
           method: 'POST', signal: controller.signal,
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'wardrobe', items: names, weather: weather + '. Повод: ' + currentOccasion + '. ' + styleContext(getSelection(Number(document.getElementById('tempSlider').value))) + ' Выбирай исключительно из переданного списка, сохраняй индексы. В комментарии называй реальные выбранные вещи.' })
+          body: JSON.stringify({ action: 'wardrobe', items: names, weather: weather + '. Повод: ' + currentOccasion + '. ' + styleContext(getSelection(Number(document.getElementById('tempSlider').value))) + ' Выбирай исключительно из переданного списка, сохраняй индексы. В комментарии называй реальные выбранные вещи.' + instruction })
         });
         if (!response.ok) throw new Error('unavailable');
         result = await response.json();
         if (!Array.isArray(result.selected_indices) || !result.selected_indices.length ||
             !result.selected_indices.every(i => Number.isInteger(i) && i >= 0 && i < cards.length) ||
-            typeof result.comment !== 'string') throw new Error('invalid outfit');
+            typeof result.comment !== 'string' ||
+            (anchor >= 0 && !result.selected_indices.includes(anchor))) throw new Error('invalid outfit');
         title = 'Образ дня · ' + weather;
         if (Number.isFinite(result.score)) title += ' · ' + result.score + ' из 10';
       } catch {
-        result = basicWardrobeLook(names, degrees);
+        result = basicWardrobeLook(names, degrees, anchor);
         title = 'Базовый подбор · ' + weather;
       } finally {
         clearTimeout(timeout);
-        btn.disabled = false; btn.innerText = 'Подобрать образ под погоду';
+        requestInFlight = false;
+        btn.disabled = !availableItems().length; btn.innerText = 'Подобрать образ под погоду';
       }
+      if (revision !== version || weather !== currentWeather) return;
       cards.forEach(function(card, index) {
         var picked = result.selected_indices.includes(index);
         card.classList.toggle('garment-picked', picked);
@@ -1032,31 +1095,197 @@
     var wardrobeStatus = document.getElementById('wardrobeStatus');
     var wardrobeGrid = document.getElementById('wardrobeGrid');
 
-    function appendGarment(item) {
-      var card = document.createElement('div');
-      card.className = 'garment-card rounded-[20px] glass-card p-3.5';
-      card.dataset.name = item.name;
-      if (item.photo) {
-        var photo = document.createElement('img');
-        photo.src = item.photo; photo.alt = '';
-        photo.className = 'w-full h-24 object-cover rounded-xl mb-2';
-        card.appendChild(photo);
+    const menu = document.getElementById('garmentMenu');
+    const editor = document.getElementById('itemEditor');
+    const menuError = document.getElementById('menuError');
+    const filters = document.getElementById('closetFilters');
+    const assembleButton = document.getElementById('wardrobeBtn');
+    let garments = [];
+    let activeFilter = 'all';
+    let selectedKey;
+    let saving = false;
+    let revision = 0;
+    let requestInFlight = false;
+    const dayKey = () => new Date().toDateString();
+    const availableItems = () => garments.filter(item => !item.state);
+    const menuButton = action => menu.querySelector('[data-action="' + action + '"]');
+
+    function clearSelection() {
+      revision++;
+      document.getElementById('assembledLookBox').classList.add('hidden');
+      for (const card of wardrobeGrid.children) {
+        card.classList.remove('garment-picked');
+        card.style.opacity = '';
       }
-      var name = document.createElement('div');
-      name.className = 'text-sm font-semibold break-words';
-      name.textContent = item.name;
-      card.appendChild(name);
-      wardrobeGrid.appendChild(card);
-      var n = wardrobeGrid.childElementCount;
-      var last = n % 10, tens = n % 100;
-      var noun = 'вещей';
-      if (tens < 11 || tens > 14) {
-        if (last === 1) noun = 'вещь';
-        else if (last >= 2 && last <= 4) noun = 'вещи';
-      }
-      document.getElementById('wardrobeCountText').textContent = n + ' ' + noun;
     }
 
+    function showItems() {
+      clearSelection();
+      wardrobeGrid.replaceChildren();
+      const available = availableItems();
+      const today = available.find(item => item.day === dayKey());
+      const info = document.getElementById('wardrobeCountText');
+      info.textContent = garments.length + ' · доступно для подбора ' + available.length;
+      document.getElementById('todayChoice').textContent = today ? 'Сегодня в образе · ' + today.name : '';
+      assembleButton.disabled = requestInFlight || !available.length;
+      for (const item of garments) {
+        const card = document.createElement('div');
+        card.className = 'garment-card rounded-[20px] glass-card p-3.5';
+        card.dataset.key = item.key;
+        const meta = document.createElement('div');
+        meta.className = 'item-meta';
+        meta.textContent = [item.favorite ? '♥' : '', item === today ? 'Сегодня' : '',
+          item.state === 'wash' ? 'В стирке' : item.state === 'paused' ? 'Исключено' : ''].filter(Boolean).join(' ');
+        const more = document.createElement('button');
+        more.className = 'item-menu';
+        more.textContent = '⋯';
+        more.setAttribute('aria-label','Действия · ' + item.name);
+        more.onclick = () => openItem(item);
+        meta.appendChild(more);
+        card.appendChild(meta);
+        if (item.photo) {
+          const image = new Image();
+          image.src = item.photo;
+          image.alt = '';
+          image.className = 'w-full h-24 object-cover rounded-xl mb-2';
+          card.appendChild(image);
+        }
+        const label = document.createElement('div');
+        label.className = 'text-sm font-semibold';
+        label.textContent = item.name;
+        card.appendChild(label);
+        wardrobeGrid.appendChild(card);
+      }
+      applyFilter(activeFilter);
+    }
+
+    function applyFilter(filter) {
+      activeFilter = filter;
+      for (const button of filters.children) button.setAttribute('aria-pressed',String(button.dataset.filter === filter));
+      garments.forEach((item,i) => {
+        wardrobeGrid.children[i].hidden = filter === 'favorite' ? !item.favorite : filter !== 'all' && item.state !== filter;
+      });
+      document.getElementById('closetEmpty').textContent = !garments.length ? 'Добавь первую вещь в шкаф.' :
+        wardrobeGrid.querySelector(':scope > :not([hidden])') ? '' : 'Здесь пока нет вещей.';
+    }
+    filters.onclick = event => {
+      if (event.target.dataset.filter) applyFilter(event.target.dataset.filter);
+    };
+
+    function openItem(item) {
+      selectedKey = item.key;
+      menuError.textContent = '';
+      editor.hidden = true;
+      document.getElementById('confirmRemoval').hidden = true;
+      document.getElementById('itemControls').hidden = false;
+      document.getElementById('menuHeading').textContent = item.name;
+      menuButton('today').hidden = !!item.state;
+      menuButton('today').textContent = item.day === dayKey() ? 'Снять выбор на сегодня' : 'Хочу надеть сегодня';
+      menuButton('favorite').textContent = item.favorite ? 'Убрать из избранного' : 'Добавить в избранное';
+      menuButton('wash').textContent = item.state === 'wash' ? 'Вернуть из стирки' : 'В стирке';
+      menuButton('paused').textContent = item.state === 'paused' ? 'Вернуть в подбор' : 'Временно исключить из подбора';
+      menu.showModal();
+    }
+
+    // Ключи старых записей хранятся отдельно от объектов в IndexedDB.
+    function transact(action, key, changes) {
+      return new Promise((resolve,reject) => {
+        const tx = wardrobeDb.transaction('items', action === 'load' ? 'readonly' : 'readwrite');
+        const store = tx.objectStore('items');
+        const snapshot = [];
+        const date = dayKey();
+        let found = false;
+        const cursorRequest = store.openCursor();
+        cursorRequest.onsuccess = () => {
+          const cursor = cursorRequest.result;
+          if (!cursor) {
+            if (action === 'add') {
+              const add = store.add(changes);
+              add.onsuccess = () => snapshot.push({...changes,key:add.result});
+            } else if (action !== 'load' && !found) tx.abort();
+            return;
+          }
+          const value = cursor.value;
+          const current = cursor.key === key;
+          if (current) found = true;
+          if (current && action === 'delete') cursor.delete();
+          else {
+            if (current && action === 'edit') Object.assign(value,changes);
+            if (current && action === 'favorite') value.favorite = !value.favorite;
+            if (current && ['wash','paused'].includes(action)) {
+              value.state = value.state === action ? '' : action;
+              delete value.day;
+            }
+            if (action === 'today') {
+              if (current && value.state) { tx.abort(); return; }
+              if (current && value.day !== date) value.day = date;
+              else delete value.day;
+            }
+            if (current || action === 'today') cursor.update(value);
+            snapshot.push({...value,key:cursor.key});
+          }
+          cursor.continue();
+        };
+        tx.oncomplete = () => { garments = snapshot; showItems(); resolve(); };
+        tx.onabort = () => reject(tx.error);
+      });
+    }
+
+    async function changeItem(action) {
+      if (saving) return;
+      saving = true;
+      menuError.textContent = '';
+      for (const button of menu.querySelectorAll('button')) button.disabled = true;
+      try {
+        const changes = {};
+        if (action === 'edit') {
+          changes.name = document.getElementById('editName').value.trim();
+          if (!changes.name) { menuError.textContent = 'Введи название вещи.'; return; }
+          const file = document.getElementById('editPhoto').files[0];
+          if (file) changes.photo = await garmentThumbnail(file);
+          else if (document.getElementById('clearPhoto').checked) changes.photo = null;
+        }
+        await transact(action,selectedKey,changes);
+        menu.close();
+        wardrobeStatus.textContent = action === 'delete' ? 'Вещь удалена.' : 'Изменения сохранены.';
+      } catch {
+        menuError.textContent = 'Не удалось сохранить изменения. Попробуй ещё раз.';
+      } finally {
+        saving = false;
+        for (const button of menu.querySelectorAll('button')) button.disabled = false;
+      }
+    }
+    menu.oncancel = event => { if (saving) event.preventDefault(); };
+    menu.onclick = event => {
+      const action = event.target.dataset.action;
+      if (!action || saving) return;
+      if (action === 'close') return menu.close();
+      if (action === 'edit' || action === 'remove') {
+        document.getElementById('itemControls').hidden = true;
+        if (action === 'remove') document.getElementById('confirmRemoval').hidden = false;
+        else {
+          editor.reset();
+          editor.hidden = false;
+          const name = document.getElementById('editName');
+          name.value = garments.find(item => item.key === selectedKey).name;
+          name.focus();
+        }
+      } else changeItem(action);
+    };
+    editor.onsubmit = event => { event.preventDefault(); changeItem('edit'); };
+    document.getElementById('clearPhoto').onchange = event => {
+      if (event.target.checked) document.getElementById('editPhoto').value = '';
+    };
+    document.getElementById('editPhoto').onchange = () => { document.getElementById('clearPhoto').checked = false; };
+    let displayedDay = dayKey();
+    function checkDate() {
+      if (displayedDay !== dayKey()) {
+        displayedDay = dayKey();
+        showItems();
+      }
+    }
+    document.addEventListener('visibilitychange', checkDate);
+    setInterval(checkDate,60000);
     async function garmentThumbnail(file) {
       var url = URL.createObjectURL(file);
       try {
@@ -1083,14 +1312,8 @@
       try {
         var photo = fileInput.files[0] ? await garmentThumbnail(fileInput.files[0]) : null;
         var item = { name: name, photo: photo };
-        await new Promise(function(resolve, reject) {
-          var tx = wardrobeDb.transaction('items', 'readwrite');
-          tx.oncomplete = resolve; tx.onabort = function() { reject(tx.error); };
-          tx.objectStore('items').add(item);
-        });
-        var firstItem = !wardrobeGrid.childElementCount;
-        appendGarment(item);
-        if (firstItem) document.getElementById('wardrobeBtn').disabled = false;
+        await transact('add', null, item);
+        applyFilter('all');
         wardrobeForm.reset();
         wardrobeStatus.textContent = 'Вещь сохранена.';
       } catch (error) {
@@ -1106,13 +1329,9 @@
         request.onerror = failed;
         request.onsuccess = function() {
           wardrobeDb = request.result;
-          var read = wardrobeDb.transaction('items').objectStore('items').getAll();
-          read.onerror = failed;
-          read.onsuccess = function() {
-            read.result.forEach(appendGarment);
-            document.getElementById('wardrobeBtn').disabled = !read.result.length;
+          transact('load').then(() => {
             document.getElementById('saveGarment').disabled = false;
-          };
+          }).catch(failed);
         };
       } catch (error) { failed(); }
     }
