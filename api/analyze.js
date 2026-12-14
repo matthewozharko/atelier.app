@@ -89,19 +89,19 @@ module.exports = async function (req, res) {
     } else {
       if (!imageBase64) return res.status(400).json({ error: "No image" });
       const modePrompt = mode === "roast"
-        ? "РЕЖИМ ПРОЖАРКА: Пиши как дерзкий остроумный стендап-комик. Шути метко про одежду, обувь и вайб при погоде " + weather + " (никогда про лицо/тело и НИКОГДА не упоминай конкретные города вроде Питера или Москвы)."
-        : "РЕЖИМ ТОП-СТИЛИСТ: Пиши как дорогой стилист. Спокойно разбери пропорции, цвета и соответствие погоде " + weather + " (без упоминания городов).";
+        ? "РЕЖИМ ПРОЖАРКА: Пиши как дерзкий остроумный стендап-комик. Шути доброжелательно только про сочетание вещей. Для рекомендаций учти погоду " + weather + " (никогда про лицо/тело и НИКОГДА не упоминай конкретные города вроде Питера или Москвы)."
+        : "РЕЖИМ ТОП-СТИЛИСТ: Пиши как дорогой стилист. Спокойно разбери пропорции и цвета на фото. Для рекомендаций учти погоду " + weather + " (без упоминания городов).";
 
       const context = String(occasion)
         .replace(/В title каждой капсулы.*?Без ссылок и артикулов\./s,"Без ссылок и артикулов.")
         .replace(/В поиске опиши вещь.*?ярлыков\./s,"");
       const promptText = [
-        "Ты стилист Atelier. Пиши по-русски. Не оценивай внешность или возраст. Учитывай одежду, пропорции и погоду " + weather,
+        "Ты стилист Atelier. Пиши по-русски. Оценивай одежду на фото, без оценок внешности, тела, возраста, достатка или стоимости бренда. Для новых комплектов задана погода " + weather,
         modePrompt, context,
         codes.length ? "Выбери три разных кода из списка в порядке убывания соответствия. В capsules верни только title с кодом. Вещи уже сохранены в приложении. Не пиши items, summary, search_query или названия новых вещей." :
           "Предложи три разных комплекта. В каждом верни title, summary и массив items с полями item и why.",
-        "Верни один JSON-объект без Markdown. Оценка от 0 до 10. main_comment до 4 предложений, по два коротких плюса и минуса, 4 цвета #RRGGBB.",
-        JSON.stringify({score:7.8,vibe_tag:"Вайб",headline:"Заголовок",main_comment:"Разбор",good_points:["Плюс"],bad_points:["Минус"],palette_hex:["#1e293b"],
+        "Верни один JSON-объект без Markdown. Сначала определи фактический стиль фото. Оцени только его. Не штрафуй за несовпадение с желаемым стилем, поводом или температурой. Режим юмора меняет только тон. В criteria верни 4 числа от 0 до 10 по порядку: силуэт и пропорции, палитра, согласованность вещей, детали и обувь. Для невидимого критерия верни null. 5 — нейтральное сочетание, 7 — удачное, 9 — цельное и выразительное. Обоснуй оценку видимыми признаками. Отдельно в конце main_comment объясни переход к запрошенному стилю на примере первого выбранного AT, сравни крой или палитру с фото и предложи одно изменение без покупок. AT не печатай в комментарии. Не выдумывай скрытые вещи. main_comment до 4 предложений, по два коротких плюса и минуса, 4 цвета #RRGGBB.",
+        JSON.stringify({criteria:[8,7,8,null],vibe_tag:"Вайб",headline:"Заголовок",main_comment:"Разбор",good_points:["Плюс"],bad_points:["Минус"],palette_hex:["#1e293b"],
           capsules:codes.length ? codes.slice(0,3).map(title=>({title})) : [{title:"Образ",summary:"Идея",items:[{item:"Бренд и модель",why:"Причина"}]}]})
       ].join("\n");
       promptParts = [{ text: promptText }, { inline_data: { mime_type: "image/jpeg", data: imageBase64 } }];
@@ -116,6 +116,11 @@ module.exports = async function (req, res) {
     }
     const nonempty = s => typeof s === "string" && s.trim().length > 0;
     function validated(d) {
+      if(!wardrobe && Array.isArray(d?.criteria) && d.criteria.length===4 && d.criteria.every(v=>v===null||(Number.isFinite(v)&&v>=0&&v<=10))){
+        const nums=d.criteria.filter(Number.isFinite);
+        if(nums.length<2)return null;
+        d.score=Math.round(10*nums.reduce((a,b)=>a+b,0)/nums.length)/10;
+      }else if(!wardrobe)return null;
       if (!d || !Number.isFinite(d.score) || d.score < 0 || d.score > 10) return null;
       if (wardrobe) {
         const ids = d.selected_indices;
@@ -133,7 +138,7 @@ module.exports = async function (req, res) {
         if (!selected.length) return null;
         capsules=[...new Set([...selected,...codes])].slice(0,3).map(title=>({title}));
       } else if (!capsules.length || !capsules.every(c=>nonempty(c?.title)&&Array.isArray(c.items)&&c.items.length&&c.items.every(v=>nonempty(v?.item)))) return null;
-      return {score:d.score,headline:d.headline,vibe_tag:nonempty(d.vibe_tag)?d.vibe_tag:"",
+      return {score:d.score,criteria:d.criteria,headline:d.headline,vibe_tag:nonempty(d.vibe_tag)?d.vibe_tag:"",
         main_comment:d.main_comment,good_points:d.good_points,bad_points:d.bad_points,
         palette_hex:d.palette_hex.filter(c=>typeof c==="string"&&/^#[a-f0-9]{6}$/i.test(c)).slice(0,6),capsules};
     }
