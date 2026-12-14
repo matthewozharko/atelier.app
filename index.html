@@ -99,7 +99,79 @@
     #garmentMenu [data-action=remove],#garmentMenu [data-action=delete],#menuError {color:#b42338}
     #itemEditor label {display:block;margin:14px 0}
     #editName,#editPhoto {width:100%;margin-top:5px;padding:10px;border-radius:12px;background:white;font-size:16px}
-[data-vote][aria-pressed=true]{color:white;background:#243f90}</style>
+[data-vote][aria-pressed=true]{color:white;background:#243f90}
+/* Atelier mobile */
+html {scroll-padding:68px 0 calc(100px + env(safe-area-inset-bottom))}
+body .app-shell {padding-bottom:calc(106px + env(safe-area-inset-bottom))}
+.app-shell header {padding-block:6px;background:#f4f8fff5}
+.app-shell nav {background:#fff;bottom:calc(10px + env(safe-area-inset-bottom));box-shadow:0 6px 24px #15376520}
+.app-shell nav button span{font-size:11px}
+.app-shell button,.app-shell select,summary {min-height:44px;touch-action:manipulation;cursor:pointer}
+.app-shell button:disabled{cursor:default}
+.app-shell button:enabled:active,.shop-button:active{filter:brightness(.93)}
+.app-shell :focus-visible,#tempSlider:focus-visible {outline:3px solid #3666cc;outline-offset:2px}
+#heroHeader{position:relative;padding-block:10px 4px}
+#heroHeader h1{font-size:clamp(26px,7.6vw,32px)}
+#modeTrack button span,#tab-sub button,#garmentForm button,#wardrobeBtn{font-size:13px}
+#dropZone:not(.flex){height:100px;border:1.5px dashed #99b4d7;border-radius:18px}
+#uploadPrompt:not(.hidden){display:grid;grid-template-columns:auto auto;gap:3px 14px;align-content:center;justify-content:center;text-align:left;padding:8px}
+#uploadPrompt>div:first-child{grid-row:span 2;margin:0}
+#uploadPrompt>div:last-child{margin:0;color:#52637a}
+#uploadTitle{color:#1e40af}
+#tab-scan select{min-width:0;font-size:14px;padding:8px;border:1px solid #dfe9f6;color:#17233c}
+#tab-scan label{min-width:0}
+#tempSlider{display:block;height:40px;background-size:100% 6px;background-repeat:no-repeat;background-position:center;margin:0}
+#tempSlider+div{margin-top:-4px}
+#weatherHint:empty{display:none}
+#mainActionBtn{font-size:15px;min-height:50px}
+#tab-scan>details{padding:0 14px}
+#tab-scan>details[open]{padding-bottom:12px}
+#tab-scan summary{display:flex;align-items:center;gap:6px;list-style:none;overflow-wrap:anywhere}
+summary::-webkit-details-marker{display:none}
+#tab-scan summary:after{content:'';margin-left:auto;width:8px;height:8px;border:solid #52637a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);flex:none}
+#tab-scan details[open]>summary:after{transform:rotate(225deg)}
+#eraseShelf{width:100%;color:#93223e}
+#resultContainer,#pastLooks{overflow-wrap:anywhere}
+.app-shell .shop-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.app-shell .shop-actions:has(>:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.app-shell .shop-button{padding:5px 3px;min-width:0}
+#closetFilters{display:grid;grid-template-columns:repeat(4,auto)}
+#closetFilters button{padding:5px 2px}
+ 
+.photo-pick{min-width:0}
+.photo-pick .photo-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+:is(#garmentForm,#itemEditor) .photo-pick button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;margin:0;padding:7px 3px;border-radius:13px;font-size:13px;line-height:1.2;font-weight:600;background:#eaf1fc;color:#1c4099;border:1px solid #dce8f9}
+.photo-pick svg{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.photo-pick button:disabled{opacity:.55}
+.photo-pick .photo-preview:not([hidden]){display:flex;align-items:center;gap:10px;margin-bottom:10px;border:1px solid #dce8f9;background:white;border-radius:15px;padding:7px}
+.photo-preview img{width:66px;height:66px;object-fit:contain;background:#f3f6fb;border-radius:10px}
+.photo-preview span{flex:1;font-size:13px;font-weight:600;color:#334155}
+:is(#garmentForm,#itemEditor) .photo-preview button{width:44px;background:white;border:0;color:#9b3044;flex:none}
+.photo-pick [role=status]:not(:empty){margin-top:7px;font-size:12px;color:#52637a}
+#wardrobeStatus:empty{display:none}
+@media(max-width:355px){:is(#garmentForm,#itemEditor) .photo-buttons button{font-size:12px;gap:4px}}
+@media(max-width:365px){
+.app-shell .tab-stage,#heroHeader,.app-shell header{padding-inline:13px}
+#tab-scan select{font-size:13px;padding:5px}
+#closetFilters{grid-template-columns:1fr 1fr}
+#capsulesWrapper>div,#pastLooks>details{padding:10px}
+.app-shell .shop-actions{gap:4px}
+#tab-scan .shop-button{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.app-shell *{animation:none!important;transition:none!important}}
+#tab-scan>summary:after,#tab-scan details>summary:after{margin-right:4px}
+#tab-scan>div,#tab-scan>button,#tab-scan>details{margin-top:10px}
+#tab-scan #modeTrack{margin-top:0}
+#dropZone:not(.flex){height:86px}
+#tab-scan .glass-card:has(#tempSlider){padding-block:10px}
+#tab-scan #weatherHint{line-height:1.35}
+
+#historyJump{margin-left:auto;margin-right:6px;min-width:44px;color:#234883}
+#historyJump:not([hidden]){display:grid;place-items:center}
+#tab-scan #collection[aria-invalid=true]{border-color:#b42338}
+.shop-query{line-height:1.35;resize:vertical;max-height:160px}
+#tab-scan .shop-actions a:after{content:'';margin-left:6px;width:10px;height:10px;background:linear-gradient(currentColor,currentColor) right top/9px 1.5px no-repeat,linear-gradient(currentColor,currentColor) right top/1.5px 9px no-repeat,linear-gradient(135deg,transparent 44%,currentColor 45% 55%,transparent 56%)}
+</style>
 </head>
 <body>
   <div class="app-shell">
@@ -113,7 +185,9 @@
         </div>
         <span class="font-editorial text-2xl font-bold tracking-tight text-[#0f172a]">Atelier</span>
       </div>
-      <button onclick="switchTab('sub')" class="px-3.5 py-1.5 rounded-full bg-white/90 shadow-sm border border-white text-xs font-semibold text-[#0f172a] active:scale-95 transition flex items-center gap-1.5">
+      <button type="button" id="historyJump" aria-label="История подборок" onclick="const h=document.getElementById('historyList');h.open=true;h.querySelector('summary').focus({preventScroll:true});h.scrollIntoView({block:'start'})">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v5l3 2"/></svg></button>
+      <button onclick="switchTab('sub')"  class="px-3.5 py-1.5 rounded-full bg-white/90 shadow-sm border border-white text-xs font-semibold text-[#0f172a] active:scale-95 transition flex items-center gap-1.5">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         <span id="scansLeftBadge">3 разбора</span>
       </button>
@@ -121,19 +195,13 @@
 
     <section id="heroHeader" class="px-5 pt-3.5 pb-2">
       <h1 class="font-editorial text-[30px] leading-[1.04] text-[#0f172a] font-bold">
-        Ваш образ, <span id="heroHighlight" class="italic font-semibold text-[#7f1d32] transition-colors duration-500">без прикрас.</span>
+        Твой образ <span id="heroHighlight" class="italic font-semibold text-[#7f1d32] transition-colors duration-500">без прикрас</span>
       </h1>
-      <p id="heroSub" class="text-xs text-[#52637a] mt-1 leading-relaxed">Тонкая ирония и честный взгляд на ваш стиль.</p>
+      <p id="heroSub" class="text-xs text-[#52637a] mt-1 leading-relaxed">Честный разбор с долей иронии.</p>
     </section>
 
     <div class="tab-stage px-5 pt-1.5">
       <main id="tab-scan" class="tab-pane tab-active space-y-3">
-        <details class="rounded-2xl bg-white/80 p-4 space-y-3">
-          <summary class="font-semibold text-sm">История подборок · <span id="pastCount">0</span></summary>
-          <p id="historyHint" class="text-xs">Последние 50 образов на этом устройстве, без фото. Оценки влияют на следующие рекомендации.</p>
-          <div id="pastLooks" class="space-y-2"></div>
-          <button id="eraseShelf" class="shop-button">Очистить историю и оценки</button>
-        </details>
         <div id="modeTrack" class="mode-track" data-mode="roast">
           <div class="mode-pill"></div>
           <button onclick="setMode('roast')" class="mode-btn py-2 px-3 flex items-center justify-center gap-2">
@@ -146,53 +214,8 @@
           </button>
         </div>
 
-        <div class="rounded-2xl p-3 glass-card space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold text-[#52637a]">Погода на улице</span>
-            <span id="tempLabel" class="text-xs font-bold text-[#0f172a]">-2°C · Прохладно</span>
-          </div>
-          <input id="tempSlider" type="range" aria-label="Температура на улице в градусах Цельсия" min="-30" max="35" step="1" value="-2" class="temp-slider" oninput="updateTemp(this.value)" onchange="updateTemp(this.value)">
-          <div class="flex justify-between text-[11px] text-slate-500"><span>−30 °C</span><span>+35 °C</span></div>
-          <label class="block text-xs font-semibold">Время на улице
-<select id="exposure" onchange="updateTemp(sliderEl.value);clearSelection()" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm"><option value="city">Обычный день в городе</option><option value="long">Долго на улице или сильный ветер</option></select></label>
-<p id="weatherHint" class="text-xs text-slate-600" aria-live="polite"></p>
-        </div>
-
-        <div class="flex items-center gap-1.5 overflow-x-auto hide-scroll">
-          <button onclick="selectOccasion(this, 'На каждый день')" class="occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#0f172a] text-white shadow-sm transition-all">Повседневный</button>
-          <button onclick="selectOccasion(this, 'Повседневный спортивный стиль. Оцени сочетание вещей в спортивной эстетике для города и подбери соответствующие капсулы с учётом погоды.')" class="occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/70 text-[#475569] border border-white transition-all">Спортивный</button>
-          <button onclick="selectOccasion(this, 'Свидание')" class="occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/70 text-[#475569] border border-white transition-all">Свидание</button>
-          <button onclick="selectOccasion(this, 'Учёба или офис')" class="occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/70 text-[#475569] border border-white transition-all">Учёба / Офис</button>
-          <button onclick="selectOccasion(this, 'Вечерний выход')" class="occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/70 text-[#475569] border border-white transition-all">Вечер</button>
-        </div>
-
-        <details class="glass-card rounded-2xl p-3">
-          <summary class="text-xs font-semibold cursor-pointer">Настроить подбор</summary>
-          <div class="mt-3">
-            <label class="block text-xs font-semibold">Возраст
-              <select id="ageBand" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm">
-                <option value="">Не указывать</option><option value="До 15">До 15</option>
-                <option value="15–17">15–17</option><option value="18–25">18–25</option>
-                <option value="26–39">26–39</option><option value="40–54">40–54</option><option value="55+">55+</option>
-              </select>
-            </label>
-          </div>
-        </details>
-        <div class="grid grid-cols-2 gap-2">
-          <label class="block min-w-0 text-xs font-semibold">Подбор одежды
-            <select id="collection" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm">
-              <option value="" disabled selected>Выбери</option><option value="men">Мужской</option><option value="women">Женский</option>
-            </select>
-          </label>
-          <label class="block min-w-0 text-xs font-semibold">Стиль
-            <select id="lookStyle" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm">
-              <option value="">Авто по поводу</option>
-            </select>
-          </label>
-        </div>
-
         <input type="file" id="photoInput" accept="image/*" class="hidden" onchange="handlePhoto(event)">
-        <div id="dropZone" onclick="document.getElementById('photoInput').click()" class="relative h-[200px] rounded-[22px] glass-card cursor-pointer overflow-hidden group transition-all">
+        <div id="dropZone" role="button" aria-label="Выбрать фото образа" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}" onclick="document.getElementById('photoInput').click()" class="relative h-[200px] rounded-[22px] glass-card cursor-pointer overflow-hidden group transition-all">
           <img id="previewImage" class="hidden w-full max-h-[380px] object-contain mx-auto block" />
           <div id="scanOverlay" class="hidden absolute inset-0 bg-[#eef5ff]/60 backdrop-blur-[3px] z-20">
             <div class="clean-scanner"></div>
@@ -208,13 +231,53 @@
             <div class="text-[11px] text-[#64748b] mt-0.5">Кадр в зеркало или в полный рост</div>
           </div>
         </div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block min-w-0 text-xs font-semibold">Подборка
+            <select id="collection" required onchange="this.removeAttribute('aria-invalid');document.getElementById('errorBanner').classList.add('hidden')" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm">
+              <option value="" disabled selected>Выбери</option><option value="men">Мужской</option><option value="women">Женский</option>
+            </select>
+          </label>
+          <label class="block min-w-0 text-xs font-semibold">Стиль
+            <select id="lookStyle" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm">
+              <option value="">Авто</option>
+            </select>
+          </label>
+<label class="block text-xs font-semibold">Повод
+<select id="occasion" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm" onchange="selectOccasion(this.value)">
+<option value="На каждый день">Каждый день</option><option value="Повседневный спортивный стиль. Оцени сочетание вещей в спортивной эстетике для города и подбери соответствующие капсулы с учётом погоды.">Спорт</option><option>Свидание</option><option value="Учёба или офис">Учёба / офис</option><option value="Вечерний выход">Вечер</option>
+</select></label>            <label class="block text-xs font-semibold">Возраст
+              <select id="ageBand" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm">
+                <option value="">Не указывать</option><option value="До 15">До 15</option>
+                <option value="15–17">15–17</option><option value="18–25">18–25</option>
+                <option value="26–39">26–39</option><option value="40–54">40–54</option><option value="55+">55+</option>
+              </select>
+            </label>
+</div>
+        <div class="rounded-2xl p-3 glass-card space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#52637a]">На улице</span>
+            <span id="tempLabel" class="text-xs font-bold text-[#0f172a]">-2°C · Прохладно</span>
+          </div>
+          <input id="tempSlider" type="range" aria-label="Температура на улице в градусах Цельсия" min="-30" max="35" step="1" value="-2" class="temp-slider" oninput="updateTemp(this.value)" onchange="updateTemp(this.value)">
+          <div class="flex justify-between text-[11px] text-slate-500"><span>−30 °C</span><span>+35 °C</span></div>
+          <label class="block text-xs font-semibold">Время на улице
+<select id="exposure" onchange="updateTemp(sliderEl.value);clearSelection()" class="block w-full mt-1 rounded-xl bg-white p-2 text-sm"><option value="city">Обычный день в городе</option><option value="long">Долгая прогулка или ветер</option></select></label>
+<p id="weatherHint" class="text-xs text-slate-600" aria-live="polite"></p>
+        </div>
+
 
         <button id="mainActionBtn" onclick="runAnalysis()" class="w-full py-3.5 rounded-2xl font-semibold text-[13px] tracking-wide transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2 bg-[#7f1d32] text-[#fff8f9] shadow-[0_10px_26px_rgba(127,29,50,0.24)]">
           <span>Разобрать с юмором</span>
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
 
-        <div id="errorBanner" class="hidden rounded-2xl p-3.5 bg-[#7f1d32]/10 border border-[#7f1d32]/25 text-xs text-[#7f1d32] font-medium"></div>
+        <details id="historyList" class="rounded-2xl bg-white/80 p-4 space-y-3">
+          <summary class="font-semibold text-sm">История подборок · <span id="pastCount">0</span></summary>
+          <p id="historyHint" class="text-xs">Последние 50 образов на этом устройстве, без фото. Оценки влияют на следующие рекомендации.</p>
+          <div id="pastLooks" class="space-y-2"></div>
+          <button id="eraseShelf" class="shop-button">Очистить историю и оценки</button>
+        </details>
+        <div id="errorBanner" role="alert" class="hidden rounded-2xl p-3.5 bg-[#7f1d32]/10 border border-[#7f1d32]/25 text-xs text-[#7f1d32] font-medium"></div>
 
         <section id="resultContainer" class="hidden space-y-3.5 pt-1">
           <div class="rounded-[24px] p-5 glass-card">
@@ -289,8 +352,7 @@
         <form id="garmentForm" class="rounded-[22px] glass-card p-4 space-y-3">
           <label for="garmentName" class="block text-sm font-bold">Добавить вещь</label>
           <input id="garmentName" required maxlength="160" placeholder="Например, серый свитер" class="w-full rounded-xl border border-slate-200 bg-white p-3 text-base">
-          <label for="garmentPhoto" class="block text-xs text-slate-600">Фото по желанию</label>
-          <input id="garmentPhoto" type="file" accept="image/*" class="block w-full text-xs">
+          <div class="photo-pick" id="addPicker"></div>
           <button type="submit" id="saveGarment" disabled class="w-full rounded-xl bg-[#1e40af] py-3 text-xs font-semibold text-white disabled:opacity-50">Добавить в шкаф</button>
           <p id="wardrobeStatus" role="status" class="text-xs text-slate-600"></p>
         </form>
@@ -314,8 +376,7 @@
           </div>
           <form id="itemEditor" hidden>
             <label>Название<input id="editName" maxlength="160" required></label>
-            <label>Заменить фото<input type="file" id="editPhoto" accept="image/*"></label>
-            <label><input id="clearPhoto" type="checkbox"> Убрать фото</label>
+            <div class="photo-pick" id="editPicker"></div>
             <button type="submit">Сохранить</button>
           </form>
           <div id="confirmRemoval" hidden>
@@ -334,12 +395,12 @@
           <div class="text-xs font-semibold text-[#1e40af] mb-1">Клуб Atelier</div>
           <h2 class="font-editorial text-3xl font-bold text-[#0f172a] leading-tight">Полный доступ к стилю</h2>
           <p class="text-xs text-[#52637a] mt-2 leading-relaxed">
-            У вас осталось: <span id="subScansText" class="font-bold text-[#0f172a]">3 бесплатных разбора</span>.
+            Доступно · <span id="subScansText" class="font-bold text-[#0f172a]">3 бесплатных разбора</span>.
           </p>
         </div>
 
         <div class="space-y-2 text-xs text-[#334155]">
-          <div class="p-3.5 rounded-2xl glass-card flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span><span>Открыты <b>все 3 варианта капсул</b> с прямыми ссылками под каждое фото</span></div>
+          <div class="p-3.5 rounded-2xl glass-card flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span><span><b>Три образа</b> к каждому фото и поиск вещей на маркетплейсах</span></div>
           <div class="p-3.5 rounded-2xl glass-card flex items-center gap-3"><span class="w-2 h-2 rounded-full bg-[#1e40af] shrink-0"></span><span><b>Безлимитные</b> прожарки, оценки стиля и умный гардероб</span></div>
         </div>
 
@@ -349,7 +410,7 @@
             <div class="font-editorial text-2xl font-bold text-[#1e40af]">150 ★</div>
           </div>
           <button id="btnBuyMonth" onclick="buyPlan('month')" class="w-full py-3.5 rounded-2xl bg-[#1e40af] text-white font-semibold text-xs shadow-[0_8px_22px_rgba(30,64,175,0.25)] active:scale-[0.98] transition">
-            Оформить за 150 ★ (~299 ₽)
+            Оформить за 150 ★
           </button>
         </div>
 
@@ -359,7 +420,7 @@
             <div class="font-editorial text-xl font-bold text-[#0f172a]">50 ★</div>
           </div>
           <button id="btnBuyPack" onclick="buyPlan('pack')" class="w-full py-3 rounded-2xl bg-white border border-[#dbe7f6] text-[#0f172a] font-semibold text-xs active:scale-[0.98] transition">
-            Купить 10 разборов за 50 ★ (~99 ₽)
+            Купить 10 разборов за 50 ★
           </button>
         </div>
 
@@ -369,8 +430,8 @@
       </main>
     </div>
 
-    <nav class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] rounded-[22px] bg-white/88 backdrop-blur-2xl border border-white p-1.5 flex items-center justify-around z-40 shadow-[0_12px_36px_rgba(15,35,70,0.12)]">
-      <button id="nav-scan" onclick="switchTab('scan')" class="flex-1 py-2 rounded-2xl bg-[#eaf2fc] text-[#1e40af] flex flex-col items-center gap-1 transition-all duration-300">
+    <nav aria-label="Разделы Atelier" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-[398px] rounded-[22px] bg-white/88 backdrop-blur-2xl border border-white p-1.5 flex items-center justify-around z-40 shadow-[0_12px_36px_rgba(15,35,70,0.12)]">
+      <button id="nav-scan" aria-current="page" onclick="switchTab('scan')" class="flex-1 py-2 rounded-2xl bg-[#eaf2fc] text-[#1e40af] flex flex-col items-center gap-1 transition-all duration-300">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg>
         <span class="text-[10px] font-bold">Разбор</span>
       </button>
@@ -488,7 +549,7 @@
       }
       var forms = pluralScans(freeScans + referralBalance);
       if (b) b.innerText = freeScans + referralBalance <= 0 ? 'Доступ (0)' : forms[0];
-      if (subTxt) subTxt.innerText = forms[1];
+      if (subTxt) subTxt.innerText = forms[0];
     }
     updateScansBadge();
 
@@ -563,16 +624,16 @@
         glow.style.background = 'rgba(230, 200, 208, 0.55)';
         lblR.className = "text-xs font-bold text-[#0f172a]"; lblP.className = "text-xs font-semibold text-[#64748b]";
         icoR.setAttribute('stroke', '#7f1d32'); icoP.setAttribute('stroke', '#64748b');
-        heroHi.innerText = "без прикрас."; heroHi.style.color = "#7f1d32";
-        heroSub.innerText = "Тонкая ирония и честный взгляд на ваш стиль.";
+        heroHi.innerText = "без прикрас"; heroHi.style.color = "#7f1d32";
+        heroSub.innerText = "Честный разбор с долей иронии.";
         btn.className = "w-full py-3.5 rounded-2xl font-semibold text-[13px] tracking-wide transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2 bg-[#7f1d32] text-[#fff8f9] shadow-[0_10px_26px_rgba(127,29,50,0.24)]";
         btn.querySelector('span').innerText = "Разобрать с юмором";
       } else {
         glow.style.background = 'rgba(155, 195, 240, 0.55)';
         lblP.className = "text-xs font-bold text-[#0f172a]"; lblR.className = "text-xs font-semibold text-[#64748b]";
         icoP.setAttribute('stroke', '#1e40af'); icoR.setAttribute('stroke', '#64748b');
-        heroHi.innerText = "доведённый до идеала."; heroHi.style.color = "#1e40af";
-        heroSub.innerText = "Спокойный разбор пропорций, оттенков и рекомендации по вещам.";
+        heroHi.innerText = "в деталях"; heroHi.style.color = "#1e40af";
+        heroSub.innerText = "Посадка, палитра и идеи для нового образа.";
         btn.className = "w-full py-3.5 rounded-2xl font-semibold text-[13px] tracking-wide transition-all duration-300 active:scale-[0.98] flex items-center justify-center gap-2 bg-[#1e40af] text-white shadow-[0_10px_26px_rgba(30,64,175,0.24)]";
         btn.querySelector('span').innerText = "Оценить стиль";
       }
@@ -771,18 +832,16 @@
       return parts.join(' ');
     }
 
-    function selectOccasion(el, name) {
-      currentOccasion = name;
+    function selectOccasion(name) {
+      currentOccasion=name;
       if(name.includes('спортивный')) styleSelect.value='sport';
       else if(styleSelect.value==='sport') styleSelect.value='';
-      document.querySelectorAll('.occ-chip').forEach(function(c) {
-        c.className = "occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-medium bg-white/70 text-[#475569] border border-white transition-all";
-      });
-      el.className = "occ-chip shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-[#0f172a] text-white shadow-sm transition-all";
     }
-
     styleSelect.addEventListener('change',()=>{
-      if(styleSelect.value !== 'sport' && currentOccasion.includes('спортивный')) document.querySelector('.occ-chip').click();
+      if(styleSelect.value!=='sport' && currentOccasion.includes('спортивный')){
+        document.getElementById('occasion').selectedIndex=0;
+        selectOccasion('На каждый день');
+      }
     });
     function handlePhoto(e) {
       var file = e.target.files[0];
@@ -838,7 +897,7 @@
         const warning = document.getElementById('errorBanner');
         warning.textContent='Выбери мужскую или женскую подборку.';
         warning.classList.remove('hidden');
-        collectionField.focus();
+        collectionField.setAttribute('aria-invalid','true');collectionField.focus();
         return;
       }
       var errBanner = document.getElementById('errorBanner');
@@ -863,7 +922,7 @@
       }
       if (!compressedBase64) {
         var dz = document.getElementById('dropZone');
-        dz.classList.remove('shake-box'); void dz.offsetWidth; dz.classList.add('shake-box');
+        dz.scrollIntoView({block:'center'});dz.classList.remove('shake-box'); void dz.offsetWidth; dz.classList.add('shake-box');
         document.getElementById('uploadTitle').innerText = "Сначала выберите фото!";
         return;
       }
@@ -884,7 +943,7 @@
         let offset = 0;
         try { offset = Number(localStorage.getItem(offsetKey)) || 0; } catch {}
         const selection = getSelection(analysisDegrees, offset);
-        if (!selection.pool.length) throw new Error('Нет комплектов для этого стиля и температуры. Попробуй «Авто по поводу».');
+        if (!selection.pool.length) throw new Error('Нет комплектов для этого стиля и температуры. Попробуй «Авто».');
         var resp = await fetch('/api/analyze', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -1357,7 +1416,7 @@
         control.onclick = handler;
         return control;
       }
-      button(actions,'Скопировать название',event => {
+      button(actions,'Скопировать',event => {
         box.querySelector('.copy-fallback')?.remove();
         copyLabel(event.currentTarget, name, box);
       });
@@ -1369,10 +1428,15 @@
       toggle.setAttribute('aria-expanded','false');
       const tabs=append(panel,'div','shop-actions');
       const label = append(panel,'label','shop-label','Запрос можно изменить');
-      const query = append(label,'input','shop-query');
-      query.type = 'search';
-      for(const [title,value] of [['Модель',name],['Короче',shortName(name)],['Похожие',search||similarTerms(name)]]){
-        if(title==='Короче' && value===name)continue;
+      const query = append(label,'textarea','shop-query');
+      query.rows=2;
+      function fitQuery(){
+        if(query.offsetWidth){query.style.height='auto';query.style.height=(query.scrollHeight+2)+'px'}
+      }
+      query.addEventListener('input',fitQuery);
+      toggle.addEventListener('click',fitQuery);
+      for(const [title,value] of [['Модель',name],['Кратко',shortName(name)],['Похожие',search||similarTerms(name)]]){
+        if(title==='Кратко' && value===name)continue;
         const pick=button(tabs,title,()=>{
           query.value=value;query.dispatchEvent(new Event('input'));
           for(const x of tabs.children)x.style.background=x===pick?'#cadbff':'';
@@ -1381,7 +1445,7 @@
       }
       const markets = append(panel,'div','shop-actions');
       function link(parent, text, base, key) {
-        const anchor = append(parent,'a','shop-button',text+' ↗');
+        const anchor = append(parent,'a','shop-button',text);
         anchor.target = '_blank';
         anchor.rel = 'noopener noreferrer';
         function update() {
@@ -1446,7 +1510,7 @@
         }
         remember(c);voteBox(card,c);
         append(card,'div','text-base font-bold','Так можно собрать образ');
-        append(card,'p','text-xs text-[#475569]','Модели для ориентира. Температура относится к подбору, у вещей могут быть разные пределы комфорта.');
+        append(card,'p','text-xs text-[#475569]','Модели для ориентира. Уточни у бренда, на какую погоду рассчитаны вещи.');
         if(degrees<=-8) append(card,'p','text-xs text-slate-600',weatherInfo(degrees));
         if (c.summary) append(card,'p','text-xs text-[#475569]',c.summary);
         for(var item of (c.items || [])){
@@ -1610,11 +1674,11 @@
     function switchTab(tab) {
       var tabs = ['scan', 'wardrobe', 'sub'];
       var hero = document.getElementById('heroHeader');
-      hero.style.display = (tab === 'scan') ? 'block' : 'none';
+      document.getElementById('historyJump').hidden=tab!=='scan';hero.style.display = (tab === 'scan') ? 'block' : 'none';
       tabs.forEach(function(t) {
         var pane = document.getElementById('tab-' + t);
         var navBtn = document.getElementById('nav-' + t);
-        if (t === tab) {
+        navBtn.setAttribute('aria-current',t===tab?'page':'false');if (t === tab) {
           pane.className = "tab-pane tab-active space-y-3" + (t !== 'scan' ? ' pt-2' : '');
           navBtn.className = "flex-1 py-2 rounded-2xl bg-[#eaf2fc] text-[#1e40af] flex flex-col items-center gap-1 transition-all duration-300";
         } else {
@@ -1768,7 +1832,7 @@
     }
 
     async function changeItem(action) {
-      if (saving) return;
+      if (saving || (action === "edit" && editPicker.busy)) return;
       saving = true;
       menuError.textContent = '';
       for (const button of menu.querySelectorAll('button')) button.disabled = true;
@@ -1777,9 +1841,7 @@
         if (action === 'edit') {
           changes.name = document.getElementById('editName').value.trim();
           if (!changes.name) { menuError.textContent = 'Введи название вещи.'; return; }
-          const file = document.getElementById('editPhoto').files[0];
-          if (file) changes.photo = await garmentThumbnail(file);
-          else if (document.getElementById('clearPhoto').checked) changes.photo = null;
+          changes.photo = editPicker.value;
         }
         await transact(action,selectedKey,changes);
         menu.close();
@@ -1803,16 +1865,77 @@
           editor.reset();
           editor.hidden = false;
           const name = document.getElementById('editName');
-          name.value = garments.find(item => item.key === selectedKey).name;
+          const garment = garments.find(item => item.key === selectedKey);
+          name.value = garment.name;
+          editPicker.set(garment.photo);
           name.focus();
         }
       } else changeItem(action);
     };
     editor.onsubmit = event => { event.preventDefault(); changeItem('edit'); };
-    document.getElementById('clearPhoto').onchange = event => {
-      if (event.target.checked) document.getElementById('editPhoto').value = '';
-    };
-    document.getElementById('editPhoto').onchange = () => { document.getElementById('clearPhoto').checked = false; };
+    // Each form keeps its own draft. Only a successful save changes the wardrobe.
+    function photoPicker(id, fileId) {
+      const root = document.getElementById(id);
+      root.innerHTML = `
+        <div class="photo-preview" hidden>
+          <img alt="Фото вещи"><span>Фото вещи</span>
+          <button type="button" aria-label="Убрать фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="photo-buttons" role="group" aria-label="Фото вещи по желанию">
+          <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h3L9 4h6l2 2.5h3a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.5a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>Камера</button>
+          <button type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="1.6"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>Выбрать файл</button>
+        </div>
+        <input hidden type="file" accept="image/*" capture="environment">
+        <input hidden type="file" accept="image/*">
+        <p role="status"></p>`;
+      const preview=root.querySelector('.photo-preview'), img=preview.querySelector('img');
+      const status=root.querySelector('[role=status]');
+      const [remove,camera,files]=root.querySelectorAll('button');
+      const [shot,file]=root.querySelectorAll('input');
+      file.id=fileId;
+      shot.id=fileId+'Camera';
+      let version=0;
+      const picker={
+        value:null,busy:false,
+        lock(locked){for(const b of [camera,files,remove])b.disabled=locked},
+        set(photo){
+          version++;
+          picker.value=photo||null;
+          picker.busy=false;
+          picker.lock(false);
+          status.textContent='';
+          preview.hidden=!photo;
+          if(photo) img.src=photo;
+          else img.removeAttribute('src');
+        }
+      };
+      remove.onclick=()=>{picker.set(null);camera.focus()};
+      for(const [button,input] of [[camera,shot],[files,file]]){
+        button.onclick=()=>input.click();
+        input.onchange=async()=>{
+          const selected=input.files[0];
+          if(!selected)return;
+          input.value='';
+          const token=++version;
+          picker.busy=true;
+          picker.lock(true);
+          status.textContent='Готовим фото…';
+          try{
+            const photo=await garmentThumbnail(selected);
+            if(version===token)picker.set(photo);
+          }catch{
+            if(version!==token)return;
+            picker.busy=false;
+            picker.lock(false);
+            status.textContent='Не удалось открыть фото. Попробуй JPG или PNG.';
+          }
+        };
+      }
+      return picker;
+    }
+    const addPicker=photoPicker('addPicker','garmentPhoto');
+    const editPicker=photoPicker('editPicker','editPhoto');
+    menu.addEventListener('close',()=>editPicker.set(null));
     let displayedDay = dayKey();
     function checkDate() {
       if (displayedDay !== dayKey()) {
@@ -1838,23 +1961,23 @@
     wardrobeForm.addEventListener('submit', async function(event) {
       event.preventDefault();
       var save = document.getElementById('saveGarment');
-      if (save.disabled) return;
+      if (save.disabled || addPicker.busy) return;
       var input = document.getElementById('garmentName');
       var name = input.value.trim();
       if (!name) { wardrobeStatus.textContent = 'Введи название вещи.'; input.focus(); return; }
       save.disabled = true;
-      var fileInput = document.getElementById('garmentPhoto');
-      input.disabled = fileInput.disabled = true;
+      input.disabled = true;
+      addPicker.lock(true);
       try {
-        var photo = fileInput.files[0] ? await garmentThumbnail(fileInput.files[0]) : null;
+        var photo = addPicker.value;
         var item = { name: name, photo: photo };
         await transact('add', null, item);
         applyFilter('all');
-        wardrobeForm.reset();
+        wardrobeForm.reset();addPicker.set(null);
         wardrobeStatus.textContent = 'Вещь сохранена.';
       } catch (error) {
         wardrobeStatus.textContent = 'Не удалось сохранить вещь. Попробуй без фото.';
-      } finally { input.disabled = fileInput.disabled = save.disabled = false; }
+      } finally { input.disabled = save.disabled = false; addPicker.lock(false); }
     });
 
     function loadWardrobe() {
