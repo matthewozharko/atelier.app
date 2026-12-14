@@ -99,7 +99,7 @@
     #garmentMenu [data-action=remove],#garmentMenu [data-action=delete],#menuError {color:#b42338}
     #itemEditor label {display:block;margin:14px 0}
     #editName,#editPhoto {width:100%;margin-top:5px;padding:10px;border-radius:12px;background:white;font-size:16px}
-</style>
+[data-vote][aria-pressed=true]{color:white;background:#243f90}</style>
 </head>
 <body>
   <div class="app-shell">
@@ -128,6 +128,12 @@
 
     <div class="tab-stage px-5 pt-1.5">
       <main id="tab-scan" class="tab-pane tab-active space-y-3">
+        <details class="rounded-2xl bg-white/80 p-4 space-y-3">
+          <summary class="font-semibold text-sm">История подборок · <span id="pastCount">0</span></summary>
+          <p id="historyHint" class="text-xs">Последние 50 образов на этом устройстве, без фото. Оценки влияют на следующие рекомендации.</p>
+          <div id="pastLooks" class="space-y-2"></div>
+          <button id="eraseShelf" class="shop-button">Очистить историю и оценки</button>
+        </details>
         <div id="modeTrack" class="mode-track" data-mode="roast">
           <div class="mode-pill"></div>
           <button onclick="setMode('roast')" class="mode-btn py-2 px-3 flex items-center justify-center gap-2">
@@ -413,7 +419,7 @@
 
     var ADMIN_TG_ID = 5249180032;
     var BOT_URL = 'https://t.me/atelier_style_ai_bot';
-    var currentMode = 'roast';
+    var currentMode = 'pro';
     var currentOccasion = 'На каждый день';
     var currentWeather = '-2°C, Прохладно';
     var compressedBase64 = null;
@@ -438,7 +444,7 @@
     try {
       var saved = localStorage.getItem('atelier_scans');
       if (saved !== null) freeScans = parseInt(saved, 10);
-      if (localStorage.getItem('atelier_dev') === '1') isDev = true;
+      
     } catch (e) {}
 
     if (tgApp && tgApp.initDataUnsafe && tgApp.initDataUnsafe.user && tgApp.initDataUnsafe.user.id === ADMIN_TG_ID) {
@@ -446,6 +452,7 @@
     }
 
     function handleLogoTap() {
+      if(tgApp?.initDataUnsafe?.user?.id!==ADMIN_TG_ID)return;
       logoTapCount++;
       clearTimeout(logoTapTimer);
       logoTapTimer = setTimeout(function() { logoTapCount = 0; }, 1500);
@@ -569,6 +576,70 @@
       return { item: item.trim(), search: typeof entry.search === 'string' ? entry.search.trim() : '', like: typeof entry.like === 'string' ? entry.like : '' };
     }
 
+    const shelfKey='atelier:shelf:3:'+(tgApp?.initDataUnsafe?.user?.id||'local');
+    let shelf={rows:[],votes:{}};
+    try {const x=JSON.parse(localStorage.getItem(shelfKey));if(Array.isArray(x?.rows)&&x.votes)shelf=x}catch{}
+    function saveShelf(){
+      try{localStorage.setItem(shelfKey,JSON.stringify(shelf))}
+      catch{document.getElementById('historyHint').textContent='Память недоступна. История только до закрытия страницы.'}
+      showShelf()
+    }
+    function el(parent,t,c,s){const e=document.createElement(t);e.className=c;e.textContent=s||'';parent.append(e);return e}
+    function remember(c){
+      shelf.rows.unshift({title:c.title,items:c.items.map(x=>({item:x.item,search:x.search,like:x.like})),key:c.key,style:c.style,gender:c.gender,date:Date.now()});
+      shelf.rows.length=Math.min(shelf.rows.length,50);saveShelf()
+    }
+    function voteBox(parent,c){
+      if(!c.key)return;
+      const box=el(parent,'div','shop-actions');
+      for(const v of [1,-1]){
+        const b=el(box,'button','shop-button',v===1?'♡ Нравится':'Не моё');
+        b.dataset.vote=c.key;b.dataset.sign=v;
+        b.onclick=()=>{
+          if(shelf.votes[c.key]?.v===v)delete shelf.votes[c.key];
+          else shelf.votes[c.key]={v,style:c.style,gender:c.gender};
+          saveShelf()
+        }
+      }
+      paintVotes()
+    }
+    function paintVotes(){for(const b of document.querySelectorAll('[data-vote]'))b.setAttribute('aria-pressed',String(shelf.votes[b.dataset.vote]?.v===Number(b.dataset.sign)))}
+    function showShelf(){
+      const list=document.getElementById('pastLooks');list.replaceChildren();
+      document.getElementById('pastCount').textContent=shelf.rows.length;
+      if(!shelf.rows.length)el(list,'p','text-sm','Здесь появятся образы после первого подбора.');
+      for(const c of shelf.rows){
+        const d=el(list,'details','rounded-2xl bg-white p-3 space-y-3');
+        el(d,'summary','text-sm font-bold',c.title+' · '+new Date(c.date).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}));
+        d.ontoggle=()=>{
+          if(!d.open||d.children.length>1)return;
+          voteBox(d,c);
+          for(const item of c.items){
+            const name=item.like||item.item;
+            el(d,'p','text-sm font-semibold',name);
+            if(c.key)addShopping(el(d,'div','space-y-2'),name,name,el,item.search)
+          }
+          el(d,'button','shop-button','Удалить подборку').onclick=()=>{shelf.rows=shelf.rows.filter(x=>x!==c);saveShelf()}
+        }
+      }
+      paintVotes()
+    }
+    function personalize(pool,gender){
+      const recent=shelf.rows.slice(0,10).map(c=>c.key);
+      const scores={};
+      for(const x of Object.values(shelf.votes))if(x.gender===gender)scores[x.style]=(scores[x.style]||0)+x.v;
+      const score=x=>Math.max(-3,Math.min(3,scores[x.style]||0))-(recent.includes(x.key)?10-recent.indexOf(x.key)*.5:0);
+      const ok=pool.filter(x=>shelf.votes[x.key]?.v!==-1);
+      const out=ok.sort((a,b)=>score(b)-score(a));
+      if(out.length<3)out.push(...pool.filter(x=>shelf.votes[x.key]?.v===-1).slice(0,3-out.length));
+      return out
+    }
+    showShelf();setMode("pro");
+    document.getElementById('eraseShelf').onclick=()=>{if(confirm('Удалить историю и все оценки на этом устройстве?')){shelf={rows:[],votes:{}};saveShelf()}};
+    function shortName(n){
+      for(const [re,s] of [[/Trapstar Irongate/i,'Trapstar Irongate'],[/Polar Skate Co. Big Boy/i,'Polar Big Boy'],[/Ralph Lauren Double-Knit/i,'Polo Ralph Lauren зип худи'],[/Nike Lunar Force/i,'Nike Lunar Force 1 Duckboot']])if(re.test(n))return s;
+      const words=n.split(' '); return words.slice(0,Math.min(5,Math.max(2,words.length-1))).join(' ')
+    }
     const collectionField = document.getElementById('collection');
     const prefKey = 'atelier:collection:' + (tgApp?.initDataUnsafe?.user?.id || 'local');
     try {
@@ -593,7 +664,7 @@
         const matching = asList(look.style).filter(style => styles.includes(style));
         if (!matching.length) continue;
         const style = matching[0];
-        groups[styles.indexOf(style)].push({...look, style, priority: asList(look.style).indexOf(style)});
+        groups[styles.indexOf(style)].push({...look, key:gender+'-'+JSON.stringify(look.items), style, priority: asList(look.style).indexOf(style)});
       }
       const pool = [];
       const rank = look => look.note && (look.style==='dark' || look.style==='streetwear') ? -1 : look.priority;
@@ -601,7 +672,7 @@
       while (groups.some(q=>q.length)) for (const q of groups) if(q.length) pool.push(q.shift());
       const start = pool.length ? Math.max(0, Math.floor(offset)||0) % pool.length : 0;
       const ordered = pool.slice(start).concat(pool.slice(0,start));
-      return {gender, degrees, styles, weather, pool: ordered.slice(0,10)};
+      return {gender, degrees, styles, weather, pool: personalize(ordered,gender).slice(0,10)};
     }
 
     function styleContext(selection) {
@@ -621,7 +692,7 @@
         const look = exact ? chosen : available[0];
         available.splice(available.indexOf(look),1);
         result.push({
-          locked: capsule.locked,
+          locked: capsule.locked, key:look.key, style:look.style, gender:selection.gender,
           title: (selection.gender==='men'?'Мужской':'Женский')+' · '+styleLabels[look.style]+' · '+selection.degrees+' °C',
           summary: look.note || '',
           items: look.items.map((entry, index) => {
@@ -820,7 +891,7 @@
     }
 
     const shoppingTerms = {
-      "Nike Lunar Force 1 Duckboot Winter White": "Белые зимние Nike Lunar Force 1 Duckboot высокие",
+      "Nike Lunar Force 1 Duckboot Winter White": "Кроссовки зимние белые высокие массивные",
       "Nike Lunar Force 1 Duckboot 18 Triple Black": "Чёрные зимние Nike Lunar Force 1 Duckboot",
       "Blundstone Thermal 566 Black": "Зимние челси Blundstone 566 чёрные",
       "Columbia Moritza Shield Omni-Heat": "Зимние ботинки Columbia Moritza Shield светлые",
@@ -882,9 +953,9 @@
       "Trapstar Hyperdrive Technical Puffer Jacket Light Grey": "Серый пуховик с фактурным рисунком",
       "Jaded London Washed Grey Colossus Jeans": "Серые багги с вышивкой дракона и цветов",
       "Nike Air Force 1 '07 White": "Белые кроссовки",
-      "Trapstar Irongate Detachable Hooded Puffer Jacket Ice Blue": "Голубой пуховик с капюшоном",
-      "Polo Ralph Lauren Double-Knit Full-Zip Hoodie White": "Белая зипка",
-      "Polar Skate Co. Big Boy Jeans Light Blue": "Голубые багги",
+      "Trapstar Irongate Detachable Hooded Puffer Jacket Ice Blue": "Пуховик мужской голубой короткий объёмный с капюшоном",
+      "Polo Ralph Lauren Double-Knit Full-Zip Hoodie White": "Худи белое на молнии с капюшоном",
+      "Polar Skate Co. Big Boy Jeans Light Blue": "Джинсы baggy светло-голубые широкие",
       "Nike Heritage Backpack Black": "Спортивный рюкзак",
       "The North Face McMurdo Parka Black": "Чёрная парка с опушкой на капюшоне",
       "Carhartt WIP Brandon Pant Black": "Плотные широкие чёрные брюки",
@@ -1207,16 +1278,24 @@
         box.querySelector('.copy-fallback')?.remove();
         copyLabel(event.currentTarget, name, box);
       });
-      const toggle = button(actions,'Найти дешевле',() => {
+      const toggle = button(actions,'Где найти',() => {
         panel.hidden = !panel.hidden;
         toggle.setAttribute('aria-expanded',String(!panel.hidden));
-        toggle.textContent = panel.hidden ? 'Найти дешевле' : 'Свернуть ↑';
+        toggle.textContent = panel.hidden ? 'Где найти' : 'Свернуть ↑';
       });
       toggle.setAttribute('aria-expanded','false');
-      const label = append(panel,'label','shop-label','Поиск похожих вещей');
+      const tabs=append(panel,'div','shop-actions');
+      const label = append(panel,'label','shop-label','Запрос можно изменить');
       const query = append(label,'input','shop-query');
       query.type = 'search';
-      query.value = search || similarTerms(name);
+      for(const [title,value] of [['Модель',name],['Короче',shortName(name)],['Похожие',search||similarTerms(name)]]){
+        if(title==='Короче' && value===name)continue;
+        const pick=button(tabs,title,()=>{
+          query.value=value;query.dispatchEvent(new Event('input'));
+          for(const x of tabs.children)x.style.background=x===pick?'#cadbff':'';
+        });
+        if(title==='Модель')pick.click()
+      }
       const markets = append(panel,'div','shop-actions');
       function link(parent, text, base, key) {
         const anchor = append(parent,'a','shop-button',text+' ↗');
@@ -1281,6 +1360,7 @@
           append(card,'button','text-xs font-semibold text-[#1e40af]','Открыть в Клубе →').onclick=()=>switchTab('sub');
           return;
         }
+        remember(c);voteBox(card,c);
         append(card,'div','text-base font-bold','Так можно собрать образ');
         append(card,'p','text-xs text-[#475569]','Модели для ориентира. Температура относится к подбору, у вещей могут быть разные пределы комфорта.');
         if(degrees<=-15) append(card,'p','text-xs text-slate-600',weatherInfo(degrees));
@@ -1437,6 +1517,7 @@
         card.classList.toggle('garment-picked', picked);
         card.style.opacity = picked || !result.selected_indices.length ? '1' : '0.45';
       });
+      if(result.selected_indices.length)remember({title:'Гардероб · '+degrees+' °C',items:result.selected_indices.map(i=>({item:names[i]}))});
       document.getElementById('assembledScore').innerText = title;
       document.getElementById('assembledComment').innerText = result.comment;
       document.getElementById('assembledLookBox').classList.remove('hidden');
