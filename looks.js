@@ -1,2796 +1,4485 @@
-// ATELIER · Мужские и женские образы. items — названия для отображения.
-// Интервалы подбора, не температурные гарантии отдельных вещей.
-// extreme −30…−26 | severe −25…−21 | deepFrost −20…−15 | frost −14…−10 | ice −9…−5
-// cold −4…+4 | cool +5…+9 | fresh +10…+12 | mild +13…+18 | warm +19…+22 | hot +23…+27 | heat +28…+35
+// Atelier 6 · shoe — индекс обуви в items, начиная с нуля. Диапазоны служат для стилизации.
 window.referenceLooks = [
-  // 1
   {
-    gender: "men",
-    weather: ["mild"],
-    style: ["streetwear", "y2k", "casual", "stockholm"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "casual",
+      "stockholm"
+    ],
+    "items": [
       "SELECTED Half Zip Sweatshirt Cream",
       "Bershka Super Baggy Tailored Trousers",
-      "adidas Stan Smith White",
+      "adidas Stan Smith White"
     ],
+    "shoe": 2
   },
-  // 2
   {
-    gender: "men",
-    weather: ["cool"],
-    style: ["sport", "streetwear", "casual", "luxury"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual",
+      "luxury"
+    ],
+    "items": [
       "Moncler Maya Hooded Short Down Jacket Red",
       "Polo Ralph Lauren Waffle-Knit Henley Grey",
       "Fear of God Essentials Fleece Relaxed Sweatpant Heather Grey",
-      "New Balance 530 White Silver",
+      "New Balance 530 White Silver"
     ],
+    "shoe": 3
   },
-  // 3
   {
-    gender: "men",
-    weather: ["fresh", "cool"],
-    style: ["oldmoney", "casual", "clean", "stockholm"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "cool"
+    ],
+    "style": [
+      "oldmoney",
+      "casual",
+      "clean",
+      "stockholm"
+    ],
+    "items": [
       "Topman Faux Leather Bomber with Detachable Faux Fur Collar Chocolate",
       "Polo Ralph Lauren Classic Fit Striped Oxford Shirt",
       "COS Pleated Cotton Relaxed-Fit Wide-Leg Trousers Beige",
-      "Timberland Premium 6-Inch Waterproof Boot Wheat",
+      "Timberland Premium 6-Inch Waterproof Boot Wheat"
     ],
+    "shoe": 3
   },
-  // 4
   {
-    gender: "men",
-    weather: ["cold"],
-    style: ["oldmoney", "casual", "clean", "stockholm"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold"
+    ],
+    "style": [
+      "oldmoney",
+      "casual",
+      "clean",
+      "stockholm"
+    ],
+    "items": [
       "Threadbare Bershy Aviator Jacket Black",
       "Polo Ralph Lauren Cable-Knit Cotton Sweater Andover Cream",
       "Levi's 501 Original Dark Indigo",
-      "Blundstone Thermal 566 Black",
+      "Blundstone Thermal 566 Black"
     ],
+    "shoe": 3
   },
-  // 5
   {
-    gender: "men",
-    weather: ["fresh", "cool"],
-    style: ["clean", "casual", "stockholm", "oldmoney"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "cool"
+    ],
+    "style": [
+      "clean",
+      "casual",
+      "stockholm",
+      "oldmoney"
+    ],
+    "items": [
       "Jack & Jones Padded PU Leather Bomber Dark Brown",
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Beige",
       "Levi's 550 Relaxed Fit Black",
-      "Common Projects Original Achilles Low White",
+      "Common Projects Original Achilles Low White"
     ],
+    "shoe": 3
   },
-  // 6
   {
-    gender: "men",
-    weather: ["cold"],
-    style: ["oldmoney", "clean", "luxury", "stockholm", "dark"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "luxury",
+      "stockholm",
+      "dark"
+    ],
+    "items": [
       "Moncler Maya Hooded Short Down Jacket Black",
       "UNIQLO Merino Turtleneck Jumper Black",
       "COS Pleated Relaxed-Fit Wide-Leg Trousers Dark Grey",
-      "Blundstone Thermal 566 Black",
+      "Blundstone Thermal 566 Black"
     ],
+    "shoe": 3
   },
-  // 7
   {
-    gender: "men",
-    weather: ["cold"],
-    style: ["streetwear", "dark", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "y2k"
+    ],
+    "items": [
       "Trapstar Hyperdrive Hooded Puffer Jacket Black Blue",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black",
       "Denim Tears × Levi's Cotton Wreath Jean Black",
-      "Nike Lunar Force 1 Duckboot 18 Triple Black",
+      "Nike Lunar Force 1 Duckboot 18 Triple Black"
     ],
+    "shoe": 3
   },
-  // 8
   {
-    gender: "men",
-    weather: ["cool"],
-    style: ["streetwear", "y2k", "dark"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "dark"
+    ],
+    "items": [
       "Polo Ralph Lauren Gorham Down Jacket Black",
       "UNIQLO U Crew Neck T-Shirt White",
       "Polar Skate Co. Big Boy Jeans Washed Black",
-      "Nike Air Max Plus Black White",
+      "Nike ACG Zoom Gaiadome GORE-TEX Black"
     ],
+    "note": "Высокий чёрный ботинок поддерживает объём пуховика. Пусть край Big Boy прикрывает шнуровку.",
+    "shoe": 3
   },
-  // 9
   {
-    gender: "men",
-    weather: ["cool"],
-    style: ["streetwear", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "Polo Ralph Lauren Faux-Fur-Trim Down Jacket Black",
       "UNIQLO U Crew Neck T-Shirt Black",
       "Carhartt WIP Regular Cargo Pant Camo Laurel",
-      "Nike Air Force 1 Low '07 White",
+      "Nike Air Force 1 Low '07 White"
     ],
+    "shoe": 3
   },
-  // 10
   {
-    gender: "men",
-    weather: ["fresh", "mild"],
-    style: ["sport", "streetwear", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "Nike Woven Tracksuit White Black — Track Jacket",
       "Nike Woven Tracksuit White Black — Track Pants",
-      "Nike Air Force 1 Low '07 White Black Pebbled Leather",
+      "Nike Air Force 1 Low '07 White Black Pebbled Leather"
     ],
+    "shoe": 2
   },
-  // 11
   {
-    gender: "men",
-    weather: ["cool"],
-    style: ["streetwear", "y2k", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "casual"
+    ],
+    "items": [
       "Trapstar Hyperdrive Technical Puffer Jacket Light Grey",
       "UNIQLO U Crew Neck T-Shirt White",
       "Jaded London Washed Grey Colossus Jeans",
-      "Nike Air Force 1 '07 White",
+      "New Balance 2002RX GORE-TEX Grey Black"
     ],
+    "note": "Серо-чёрная пара повторяет выцветший деним. Белый край футболки отделяет его от куртки.",
+    "shoe": 3
   },
-  // 12
   {
-    gender: "men",
-    weather: ["cool"],
-    style: ["streetwear", "y2k"],
-    note: "Белые Air Force 1 повторяют зипку. Лёд и светлый деним оставляют верх и низ в одной гамме.",
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "streetwear",
+      "y2k"
+    ],
+    "note": "Белые Air Force 1 повторяют зипку. Лёд и светлый деним оставляют верх и низ в одной гамме.",
+    "items": [
       "Trapstar Irongate Detachable Hooded Puffer Jacket Ice Blue",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie White",
       "Polar Skate Co. Big Boy Jeans Light Blue",
       "Nike Air Force 1 Low '07 White",
-      "Nike Heritage Backpack Black",
+      "Nike Heritage Backpack Black"
     ],
+    "shoe": 3
   },
-  // 13
   {
-    gender: "men",
-    weather: ["cold"],
-    style: ["streetwear", "dark", "casual", "stockholm"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "casual",
+      "stockholm"
+    ],
+    "items": [
       "The North Face McMurdo Parka Black",
       "UNIQLO Merino Turtleneck Jumper Black",
       "Carhartt WIP Brandon Pant Black",
-      "Timberland Premium 6-Inch Waterproof Boot Black",
+      "Timberland Premium 6-Inch Waterproof Boot Black"
     ],
+    "shoe": 3
   },
-  // 14
   {
-    gender: "men",
-    weather: ["fresh", "cool"],
-    style: ["streetwear", "dark", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "cool"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "y2k"
+    ],
+    "items": [
       "Topman Faux Shearling Jacket Black",
       "UNIQLO U Crew Neck T-Shirt White",
       "Carhartt WIP Newel Pant Corduroy Black",
       "B.B. Simon Classic Big JetHem Crystal Black",
-      "Converse Chuck 70 High Black",
+      "Converse Chuck 70 High Black"
     ],
+    "shoe": 4
   },
-  // 15
   {
-    gender: "men",
-    weather: ["cool"],
-    style: ["streetwear", "dark", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "casual"
+    ],
+    "items": [
       "The North Face 1996 Retro Nuptse Jacket TNF Black",
       "UNIQLO U Crew Neck T-Shirt Black",
       "Polar Skate Co. Big Boy Jeans Washed Black",
-      "Nike Air Force 1 Low '07 Black",
+      "Salomon X Ultra 360 Mid GORE-TEX Black"
     ],
+    "note": "Собери тёмную вертикаль от широких джинсов до ботинок. Не заправляй штанины внутрь.",
+    "shoe": 3
   },
-  // 16
   {
-    gender: "men",
-    weather: ["cool"],
-    style: ["dark", "streetwear", "luxury", "y2k"],
-    note: "Клетка внутри капюшона, чёрная зипка и кресты на дениме. Белая футболка даёт тонкую светлую полоску под зипкой.",
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "dark",
+      "streetwear",
+      "luxury",
+      "y2k"
+    ],
+    "note": "Клетка внутри капюшона, чёрная зипка и кресты на дениме. Белая футболка даёт тонкую светлую полоску под зипкой.",
+    "items": [
       "Burberry Hooded Puffer Jacket Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black",
       "UNIQLO U Crew Neck T-Shirt White",
       "Chrome Hearts Cross Patch Flare Jeans Black",
-      "Nike Air Force 1 Low World Tour Black",
+      "Nike Air Force 1 Low World Tour Black"
     ],
+    "shoe": 4
   },
-  // 17
   {
-    gender: "men",
-    weather: ["cold"],
-    style: ["streetwear", "casual", "dark"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold"
+    ],
+    "style": [
+      "streetwear",
+      "casual",
+      "dark"
+    ],
+    "items": [
       "Carhartt WIP Danville Jacket Black",
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Navy",
       "Polo Ralph Lauren Custom Slim Fit Jersey T-Shirt Black",
       "Acne Studios 2023M Super Baggy Fit Jeans Dark Blue",
-      "Timberland Premium 6-Inch Waterproof Boot Wheat",
+      "Timberland Premium 6-Inch Waterproof Boot Wheat"
     ],
+    "shoe": 4
   },
-  // 18
   {
-    gender: "men",
-    weather: ["cool"],
-    style: ["streetwear", "dark", "luxury", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "luxury",
+      "y2k"
+    ],
+    "items": [
       "Polo Ralph Lauren Gorham Down Jacket Black",
       "Louis Vuitton Monogram Jacquard Sweater Black",
       "Acne Studios 2023M Super Baggy Fit Jeans Grey",
       "Dior B30 Black White",
       "Gucci Cut GG Marmont Belt Black",
-      "Nike Heritage Backpack Black",
+      "Nike Heritage Backpack Black"
     ],
+    "shoe": 3
   },
-  // 19
   {
-    gender: "men",
-    weather: ["fresh", "mild"],
-    style: ["streetwear", "y2k", "casual", "dark"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "casual",
+      "dark"
+    ],
+    "items": [
       "Polo Ralph Lauren Big Pony Windbreaker Black",
       "UNIQLO U Crew Neck T-Shirt Black",
       "Bershka Super Baggy Jeans Black",
-      "Nike Air Force 1 '07 White",
+      "Nike Air Force 1 '07 White"
     ],
+    "shoe": 3
   },
-  // 20
   {
-    gender: "men",
-    weather: ["mild"],
-    style: ["oldmoney", "clean", "casual", "stockholm"],
-    note: "Светло-голубой воротник и манжеты рубашки повторяют оттенок полосок на кедах.",
-    items: [
+    "gender": "men",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "casual",
+      "stockholm"
+    ],
+    "note": "Светло-голубой воротник и манжеты рубашки повторяют оттенок полосок на кедах.",
+    "items": [
       "Polo Ralph Lauren Cable-Knit Cotton Sweater Navy",
       "Polo Ralph Lauren Classic Fit Oxford Shirt Blue",
       "Levi's 501 Original Light Blue",
-      "adidas Handball Spezial Collegiate Navy / Clear Sky / Gum",
+      "adidas Handball Spezial Collegiate Navy / Clear Sky / Gum"
     ],
+    "shoe": 3
   },
-  // 21
   {
-    gender: "men",
-    weather: ["mild"],
-    style: ["oldmoney", "clean", "casual", "stockholm"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "casual",
+      "stockholm"
+    ],
+    "items": [
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Navy",
       "UNIQLO U Crew Neck T-Shirt White",
       "Levi's 501 Original Grey",
-      "New Balance 550 White Grey",
+      "New Balance 550 White Grey"
     ],
+    "shoe": 3
   },
-  // 22
   {
-    gender: "men",
-    weather: ["mild"],
-    style: ["clean", "stockholm", "casual", "oldmoney"],
-    note: "Поддержи оливковый трикотаж замшей кед, а джинсы оставь графитовыми.",
-    items: [
+    "gender": "men",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "clean",
+      "stockholm",
+      "casual",
+      "oldmoney"
+    ],
+    "note": "Поддержи оливковый трикотаж замшей кед, а джинсы оставь графитовыми.",
+    "items": [
       "COS Crew-Neck Wool Sweater Moss Green",
       "Acne Studios 1996 Straight Jeans Grey",
-      "Golden Goose Super-Star Olive Suede",
+      "Golden Goose Super-Star Olive Suede"
     ],
+    "shoe": 2
   },
-  // 23
   {
-    gender: "men",
-    weather: ["fresh", "cool"],
-    style: ["oldmoney", "casual", "clean", "stockholm"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "cool"
+    ],
+    "style": [
+      "oldmoney",
+      "casual",
+      "clean",
+      "stockholm"
+    ],
+    "items": [
       "Barbour Lowerdale Gilet Olive",
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Cream",
       "Polo Ralph Lauren Classic Fit Oxford Shirt Blue",
       "Levi's 501 Original Light Blue",
-      "adidas Handball Spezial Green",
+      "adidas Handball Spezial Green"
     ],
+    "shoe": 4
   },
-  // 24
   {
-    gender: "men",
-    weather: ["mild"],
-    style: ["oldmoney", "clean", "casual", "stockholm"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "casual",
+      "stockholm"
+    ],
+    "items": [
       "Polo Ralph Lauren Cotton Crewneck Sweater Grey",
       "Levi's 501 Original Blue",
-      "Onitsuka Tiger Mexico 66 Birch Peacoat",
+      "Onitsuka Tiger Mexico 66 Birch Peacoat"
     ],
+    "shoe": 2
   },
-  // 25
   {
-    gender: "men",
-    weather: ["mild"],
-    style: ["oldmoney", "casual", "clean"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "oldmoney",
+      "casual",
+      "clean"
+    ],
+    "items": [
       "Patagonia Classic Retro-X Vest Natural",
       "Polo Ralph Lauren Classic Fit Oxford Shirt Blue",
       "Levi's 501 Original Blue",
-      "Golden Goose Ball Star White Navy",
+      "Golden Goose Ball Star White Navy"
     ],
+    "shoe": 3
   },
-  // 26
   {
-    gender: "men",
-    weather: ["mild"],
-    style: ["clean", "stockholm", "oldmoney", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "clean",
+      "stockholm",
+      "oldmoney",
+      "casual"
+    ],
+    "items": [
       "Farah Gateacre Long Sleeve Knitted Polo Dark Green",
       "Levi's 501 Original Dark Indigo",
-      "adidas Handball Spezial Collegiate Navy / Clear Sky / Gum",
+      "adidas Handball Spezial Collegiate Navy / Clear Sky / Gum"
     ],
+    "shoe": 2
   },
-  // 27
   {
-    gender: "men",
-    weather: ["cool"],
-    style: ["sport", "streetwear", "casual", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual",
+      "y2k"
+    ],
+    "items": [
       "The North Face Quantum RDS Down Nuptse Jacket Silver Grey",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
       "Polo Ralph Lauren Double-Knit Jogger Grey",
-      "New Balance 530 White Silver",
+      "Nike ACG Mountain Fly 2 Low GORE-TEX Light Orewood Brown Medium Ash"
     ],
+    "note": "Светлая подошва продолжает серые джоггеры и перекликается с серебристым верхом.",
+    "shoe": 3
   },
-  // 28
   {
-    gender: "men",
-    weather: ["cool"],
-    style: ["oldmoney", "luxury", "stockholm", "clean", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "stockholm",
+      "clean",
+      "casual"
+    ],
+    "items": [
       "Burberry Detachable Sleeve Puffer Jacket Olive",
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Cream",
       "COS Pleated Relaxed-Fit Wide-Leg Trousers Dark Grey",
-      "Maison Margiela Replica Black Gum",
+      "Maison Margiela Replica Black Gum"
     ],
+    "shoe": 3
   },
-  // 29
   {
-    gender: "men",
-    weather: ["cool"],
-    style: ["streetwear", "dark", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "y2k"
+    ],
+    "items": [
       "Tommy Hilfiger Shiny Down Hooded Puffer Jacket Black",
       "UNIQLO U Crew Neck T-Shirt White",
       "Dime Classic Baggy Denim Pants Washed Black",
       "Air Jordan 3 Retro Black Cat 2025",
-      "Louis Vuitton Keepall Bandoulière 45 Monogram Eclipse",
+      "Louis Vuitton Keepall Bandoulière 45 Monogram Eclipse"
     ],
+    "shoe": 3
   },
-  // 30
   {
-    gender: "men",
-    weather: ["cool"],
-    style: ["sport", "streetwear", "dark", "y2k"],
-    note: "Фигурная стёжка на пуховике и объёмные серые штаны задают силуэт. Чёрные NOCTA перекликаются с верхом.",
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "dark",
+      "y2k"
+    ],
+    "note": "Фигурная стёжка на пуховике и объёмные серые штаны задают силуэт. Чёрные NOCTA перекликаются с верхом.",
+    "items": [
       "MERTRA Heat Reactive Puffer Coal",
       "UNIQLO U Crew Neck T-Shirt Black",
       "Corteiz 4Starz Alcatraz Sweatpants Grey",
-      "Nike NOCTA Hot Step Air Terra Triple Black",
+      "Nike NOCTA Hot Step Air Terra Triple Black"
     ],
+    "shoe": 3
   },
-  // 31
   {
-    gender: "men",
-    weather: ["fresh", "mild"],
-    style: ["streetwear", "dark", "luxury", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "luxury",
+      "y2k"
+    ],
+    "items": [
       "Chrome Hearts Horseshoe Pocket Floral Cross Sleeve Long Sleeve Black",
       "Chrome Hearts Floral Cross Gradient Logo Sweatpants Black",
-      "Air Jordan 3 Retro OG Black Cement 2024",
+      "Air Jordan 3 Retro OG Black Cement 2024"
     ],
+    "shoe": 2
   },
-  // 32
   {
-    gender: "men",
-    weather: ["mild"],
-    style: ["clean", "stockholm", "oldmoney", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "clean",
+      "stockholm",
+      "oldmoney",
+      "casual"
+    ],
+    "items": [
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Wine",
       "UNIQLO U Crew Neck T-Shirt White",
       "Levi's 501 Original Grey",
-      "Nike Court Vision Low White",
+      "Nike Court Vision Low White"
     ],
+    "shoe": 3
   },
-  // 33
   {
-    gender: "men",
-    weather: ["fresh", "cool"],
-    style: ["casual", "clean", "stockholm", "oldmoney"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "cool"
+    ],
+    "style": [
+      "casual",
+      "clean",
+      "stockholm",
+      "oldmoney"
+    ],
+    "items": [
       "The North Face 1996 Retro Nuptse Vest Black",
       "Polo Ralph Lauren Cable-Knit Cotton Sweater Black",
       "UNIQLO U Crew Neck T-Shirt White",
       "Levi's 501 Original Grey",
-      "adidas Samba OG Black Gum",
+      "adidas Samba OG Black Gum"
     ],
+    "shoe": 4
   },
-  // 34
   {
-    gender: "men",
-    weather: ["mild"],
-    style: ["oldmoney", "clean", "stockholm", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "casual"
+    ],
+    "items": [
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Navy",
       "UNIQLO U Crew Neck T-Shirt White",
       "Levi's 501 Original Light Blue",
-      "Common Projects Original Achilles Low White",
+      "Common Projects Original Achilles Low White"
     ],
+    "shoe": 3
   },
-  // 35
   {
-    gender: "women",
-    weather: ["cold"],
-    style: ["streetwear", "y2k", "dark", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cold"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "dark",
+      "casual"
+    ],
+    "items": [
       "Aritzia The Super Puff Shorty cliMATTE Black",
       "H&M Rib-Knit Jumper Dark Grey",
-      "Timberland Women's Premium 6-Inch Boot Black",
+      "Timberland Women's Premium 6-Inch Boot Black"
     ],
+    "shoe": 2
   },
-  // 36
   {
-    gender: "women",
-    weather: ["fresh", "cool"],
-    style: ["stockholm", "clean", "casual", "oldmoney"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "cool"
+    ],
+    "style": [
+      "stockholm",
+      "clean",
+      "casual",
+      "oldmoney"
+    ],
+    "items": [
       "Mango Faux Leather Bomber Jacket Brown",
       "UNIQLO Extra Fine Merino Turtleneck White",
       "Acne Studios Mohair Checked Scarf Chestnut Brown Yellow Green",
       "VILA Freya High Waist Wide Leg Jeans White",
-      "UGG Classic Ultra Mini Platform Chestnut",
+      "The North Face Glenclyffe Urban Boots Beige",
       "COS Swing Crossbody Suede Brown",
-      "Celine Triomphe 01 Black",
+      "Celine Triomphe 01 Black"
     ],
+    "note": "Бежевый верх ботинок связывает коричневую куртку со светлым денимом.",
+    "shoe": 4
   },
-  // 37
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["oldmoney", "luxury", "clean"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "clean"
+    ],
+    "items": [
       "Zara Faux Fur Short Coat Ecru",
       "Commando One Shoulder Bodysuit Black",
       "Levi's Ribcage Straight Ankle Blue",
       "Miu Miu Bow Slingback Pumps Black",
       "Saint Laurent Le 5 à 7 Black",
       "Bottega Veneta Drop Earrings Gold",
-      "Celine Triomphe Belt 18 Black",
+      "Celine Triomphe Belt 18 Black"
     ],
+    "shoe": 3,
+    "note": "Для сухого дня и коротких переходов. В дождь пригодится закрытая сменная обувь."
   },
-  // 38
   {
-    gender: "women",
-    weather: ["cool"],
-    style: ["streetwear", "stockholm", "casual", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "streetwear",
+      "stockholm",
+      "casual",
+      "y2k"
+    ],
+    "items": [
       "The North Face Women's 1996 Retro Nuptse Jacket Black",
       "UNIQLO Extra Fine Merino Turtleneck White",
       "Acne Studios Fringe Wool Scarf Narrow Warm White",
       "AGOLDE Luna High Rise Pieced Taper Rinse",
       "Wales Bonner x adidas Samba Leopard",
       "Miu Miu Aventure Brown",
-      "Ray-Ban Aviator Classic",
+      "Ray-Ban Aviator Classic"
     ],
+    "shoe": 4
   },
-  // 39
   {
-    gender: "women",
-    weather: ["fresh", "mild"],
-    style: ["oldmoney", "luxury", "clean", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "clean",
+      "casual"
+    ],
+    "items": [
       "JJXX Double Pocket Leather Bomber Jacket Chocolate",
       "SKIMS Cotton Rib Tank Soot",
       "Zara Mini Skirt Black",
       "Toteme The Riding Boot Brown",
       "Leg Avenue Hailey Stirrup Leg Warmers",
       "Chanel Coco Handle Small White Caviar",
-      "Mejuri Bold Huggie Hoops",
+      "Mejuri Bold Huggie Hoops"
     ],
+    "shoe": 3,
+    "note": "В прохладу добавь плотные колготки. Для сухого дня и коротких переходов."
   },
-  // 40
   {
-    gender: "women",
-    weather: ["fresh", "mild"],
-    style: ["oldmoney", "luxury", "stockholm", "dark"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "stockholm",
+      "dark"
+    ],
+    "items": [
       "Stand Studio Camille Cocoon Coat Brown",
       "Zara Faux Leather Shorts Black",
       "Carvela Spirit Slouch Knee Boots Brown Suede",
-      "Miu Miu Aventure Burgundy",
+      "Miu Miu Aventure Burgundy"
     ],
+    "shoe": 2,
+    "note": "В прохладу добавь плотные колготки. Для сухого дня и коротких переходов."
   },
-  // 41
   {
-    gender: "women",
-    weather: ["cool"],
-    style: ["sport", "streetwear", "y2k", "luxury"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k",
+      "luxury"
+    ],
+    "items": [
       "ASOS DESIGN Oversized Faux Fur Hooded Jacket Brown",
       "UNIQLO Extra Fine Merino Turtleneck White",
       "Nike Sportswear Phoenix Fleece Wide-Leg Grey",
       "adidas Yeezy 500 Blush",
-      "Louis Vuitton Papillon 30 Monogram",
+      "Louis Vuitton Papillon 30 Monogram"
     ],
+    "shoe": 3
   },
-  // 42
   {
-    gender: "women",
-    weather: ["cool", "fresh"],
-    style: ["stockholm", "clean", "casual", "oldmoney"],
-    note: "Светлая отделка дублёнки выделяется на чёрной водолазке. Ремень подчёркивает талию над широкими джинсами.",
-    items: [
+    "gender": "women",
+    "weather": [
+      "cool",
+      "fresh"
+    ],
+    "style": [
+      "stockholm",
+      "clean",
+      "casual",
+      "oldmoney"
+    ],
+    "note": "Светлая отделка дублёнки выделяется на чёрной водолазке. Ремень подчёркивает талию над широкими джинсами.",
+    "items": [
       "Zara Double-Faced Faux Leather Jacket Brown",
       "UNIQLO Women's Merino Turtleneck Jumper Black",
       "Levi's Ribcage Wide Leg Dark Indigo",
       "Celine Triomphe Belt 18 Black",
-      "Dr. Martens 2976 Sub Black",
+      "Dr. Martens 2976 Sub Black"
     ],
+    "shoe": 4
   },
-  // 43
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["stockholm", "clean", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "stockholm",
+      "clean",
+      "casual"
+    ],
+    "items": [
       "ASOS DESIGN Fluffy Crew Neck Jumper Grey",
       "UNIQLO Women's Crew Neck T-Shirt White",
       "Levi's Women's 501 Original Light Wash",
-      "adidas Campus 00s Grey White",
+      "Golden Goose Ball Star White Black Star",
       "COS Oversized Quilted Crossbody Bag Black",
-      "Apple AirPods Max 2 Midnight",
+      "Apple AirPods Max 2 Midnight"
     ],
+    "note": "Чёрная звезда поддерживает графитовый трикотаж, белая кожа повторяет футболку.",
+    "shoe": 3
   },
-  // 44
   {
-    gender: "women",
-    weather: ["cool"],
-    style: ["stockholm", "clean", "casual", "dark"],
-    note: "Короткий пуховик оставляет линию широких брюк открытой, а светлый шарф обрамляет лицо.",
-    items: [
+    "gender": "women",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "stockholm",
+      "clean",
+      "casual",
+      "dark"
+    ],
+    "note": "Короткий пуховик оставляет линию широких брюк открытой, а светлый шарф обрамляет лицо.",
+    "items": [
       "The North Face Women's 1996 Retro Nuptse Jacket Black",
       "H&M Rib-Knit Jumper Dark Grey",
       "Acne Studios Wool Fringe Scarf White",
       "COS Pleated Wide-Leg Trousers Black",
       "UGG Classic Ultra Mini Chestnut",
-      "COS Oversized Quilted Crossbody Bag Black",
+      "COS Oversized Quilted Crossbody Bag Black"
     ],
+    "shoe": 4
   },
-  // 45
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["clean", "casual", "stockholm", "oldmoney"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "clean",
+      "casual",
+      "stockholm",
+      "oldmoney"
+    ],
+    "items": [
       "COS Cropped Wool Cardigan Pink",
       "UNIQLO Ribbed Tank Top White",
       "AGOLDE Big Cuff Jean Rinse",
-      "adidas Stan Smith White",
+      "adidas Stan Smith White"
     ],
+    "shoe": 3
   },
-  // 46
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["stockholm", "clean", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "stockholm",
+      "clean",
+      "casual"
+    ],
+    "items": [
       "ARKET Alpaca Blend Cardigan Grey",
       "UNIQLO Women's Crew Neck T-Shirt White",
       "COS Pleated Wide-Leg Trousers Black",
       "adidas Samba OG White Halo Blue",
-      "COS Oversized Quilted Crossbody Bag Black",
+      "COS Oversized Quilted Crossbody Bag Black"
     ],
+    "shoe": 3
   },
-  // 47
   {
-    gender: "women",
-    weather: ["fresh", "mild"],
-    style: ["streetwear", "stockholm", "casual", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "streetwear",
+      "stockholm",
+      "casual",
+      "y2k"
+    ],
+    "items": [
       "Fear of God Essentials Hoodie Heather Grey",
       "Acne Studios Vally Scarf Taupe Green Black",
       "Bershka Low-Rise Baggy Barrel Jeans Light Blue",
-      "UGG Tasman Chestnut",
-      "COS Swing Crossbody Black",
+      "adidas Bad Bunny BadBo 1.0 Beige",
+      "COS Swing Crossbody Black"
     ],
+    "note": "Песочная замша подхватывает бежевую клетку шарфа. Оставь над кедами одну складку денима.",
+    "shoe": 3
   },
-  // 48
   {
-    gender: "women",
-    weather: ["fresh", "cool"],
-    style: ["stockholm", "clean", "oldmoney", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "cool"
+    ],
+    "style": [
+      "stockholm",
+      "clean",
+      "oldmoney",
+      "casual"
+    ],
+    "items": [
       "Mango Double Breasted Wool Coat Black",
       "UNIQLO Extra Fine Merino Turtleneck White",
       "Acne Studios Mohair Checked Scarf White Grey Royal Blue",
       "Levi's Women's 501 Original Medium Wash",
       "UGG Classic Ultra Mini Dark Brown",
-      "Coach Brooklyn 28 Maple",
+      "Coach Brooklyn 28 Maple"
     ],
+    "shoe": 4
   },
-  // 49
   {
-    gender: "women",
-    weather: ["cool", "fresh", "mild"],
-    style: ["streetwear", "y2k", "casual", "stockholm"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cool",
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "casual",
+      "stockholm"
+    ],
+    "items": [
       "Acne Studios Leather Biker Jacket Black",
       "UNIQLO Sweat Pullover Hoodie Grey",
       "Levi's Baggy Dad Dark Wash",
       "Nike Dri-FIT Swoosh Headband 2.0",
       "Miu Miu Pocket Bag Black",
-      "Dr. Martens Jadon Black",
+      "Dr. Martens Jadon Black"
     ],
+    "shoe": 5
   },
-  // 50
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["streetwear", "y2k", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "casual"
+    ],
+    "items": [
       "adidas Originals Firebird Track Top Red",
       "ARKET Mist Low Rise Baggy Jeans Washed Grey",
-      "Puma Speedcat OG For All Time Red White",
+      "Puma Speedcat OG For All Time Red White"
     ],
+    "shoe": 2
   },
-  // 51
   {
-    gender: "women",
-    weather: ["warm", "hot"],
-    style: ["oldmoney", "clean", "luxury"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "luxury"
+    ],
+    "items": [
       "Zara ZW Collection Peplum Top Ecru",
       "Mango Flared Trousers Black",
       "Saint Laurent Le 5 à 7 Black",
-      "Aeyde Uma Black",
+      "Aeyde Uma Black"
     ],
+    "shoe": 3
   },
-  // 52
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["clean", "stockholm", "casual", "oldmoney"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "clean",
+      "stockholm",
+      "casual",
+      "oldmoney"
+    ],
+    "items": [
       "COS Oversized V-Neck Wool Jumper Cream",
       "Miu Miu Pleated Mini Skirt Black",
-      "Toteme The Wide Shaft Boot Black",
+      "Toteme The Wide Shaft Boot Black"
     ],
+    "shoe": 2,
+    "note": "В прохладу добавь плотные колготки. Для сухого дня и коротких переходов."
   },
-  // 53
   {
-    gender: "women",
-    weather: ["warm", "hot", "heat"],
-    style: ["clean", "casual", "streetwear", "stockholm"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot",
+      "heat"
+    ],
+    "style": [
+      "clean",
+      "casual",
+      "streetwear",
+      "stockholm"
+    ],
+    "items": [
       "ASOS DESIGN Oversized Roma Graphic T-Shirt White",
       "Object Tailored Mini Skirt Navy",
       "adidas Samba OG White Black",
       "Nike Everyday Cushioned Crew White",
       "Coach Tabby 20 Black",
-      "Celine Triomphe 01",
+      "Celine Triomphe 01"
     ],
+    "shoe": 2
   },
-  // 54
   {
-    gender: "women",
-    weather: ["mild", "warm"],
-    style: ["clean", "casual", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild",
+      "warm"
+    ],
+    "style": [
+      "clean",
+      "casual",
+      "y2k"
+    ],
+    "items": [
       "ONLY Tie Front Ribbed Cardigan White",
       "Levi's Baggy Dad Light Blue",
       "Nike Women's Air Force 1 '07 White",
-      "Coach Soft Tabby Shoulder Bag 20 Ballet Pink",
+      "Coach Soft Tabby Shoulder Bag 20 Ballet Pink"
     ],
+    "shoe": 2
   },
-  // 55
   {
-    gender: "women",
-    weather: ["mild", "warm"],
-    style: ["clean", "casual", "oldmoney"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild",
+      "warm"
+    ],
+    "style": [
+      "clean",
+      "casual",
+      "oldmoney"
+    ],
+    "items": [
       "H&M Fine-Knit Cardigan Lilac",
       "Brandy Melville Blair Top White",
       "VILA High Waist Wide Leg Turnup Jeans Medium Blue",
       "Longchamp Le Pliage Original L Cognac",
-      "adidas Stan Smith White",
+      "adidas Stan Smith White"
     ],
+    "shoe": 4
   },
-  // 56
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["clean", "casual", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "clean",
+      "casual",
+      "y2k"
+    ],
+    "items": [
       "Acne Studios Oversized Knit Sweater Pink",
       "Aritzia Cozy Fleece Boyfriend 5 Inch Sweatshort Cream",
       "UGG Classic Ultra Mini Platform Chestnut",
-      "Leg Avenue Hailey Stirrup Leg Warmers",
+      "Leg Avenue Hailey Stirrup Leg Warmers"
     ],
+    "shoe": 2
   },
-  // 57
   {
-    gender: "women",
-    weather: ["fresh", "cool"],
-    style: ["stockholm", "clean", "casual", "oldmoney"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "cool"
+    ],
+    "style": [
+      "stockholm",
+      "clean",
+      "casual",
+      "oldmoney"
+    ],
+    "items": [
       "Mango Short Wool-Blend Jacket with Patch Pockets Ecru",
       "UNIQLO Extra Fine Merino Turtleneck White",
       "Acne Studios Wool Fringe Scarf White",
       "Levi's 726 High Rise Flare Dark Blue",
       "COS Oversized Quilted Crossbody Bag Black",
-      "Dr. Martens 2976 Sub Black",
+      "Dr. Martens 2976 Sub Black"
     ],
+    "shoe": 5
   },
-  // 58
   {
-    gender: "women",
-    weather: ["fresh", "mild"],
-    style: ["stockholm", "clean", "casual", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "stockholm",
+      "clean",
+      "casual",
+      "y2k"
+    ],
+    "items": [
       "Zara Belted Peplum Jacket Ecru",
       "Levi's 726 High Rise Flare Light Blue",
       "Alo Airlift Headband White",
       "Burberry Check Mini Bowling Bag",
-      "UGG Classic Ultra Mini Sand",
+      "UGG Classic Ultra Mini Sand"
     ],
+    "shoe": 4
   },
-  // 59
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["stockholm", "y2k", "clean", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "stockholm",
+      "y2k",
+      "clean",
+      "casual"
+    ],
+    "items": [
       "Blumarine Faux Fur Trim Cardigan Pink",
       "Miu Miu Pleated Mini Skirt Beige",
       "Mango Suede Knee High Boots Beige",
-      "Miu Miu Wander Beige",
+      "Miu Miu Wander Beige"
     ],
+    "shoe": 2,
+    "note": "В прохладу добавь плотные колготки. Для сухого дня и коротких переходов."
   },
-  // 60
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["stockholm", "oldmoney", "clean", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "stockholm",
+      "oldmoney",
+      "clean",
+      "casual"
+    ],
+    "items": [
       "COS Cropped Wool Jumper Cream",
       "New Look Check Pleated Mini Skirt Brown",
       "Mango Suede Knee High Boots Beige",
-      "Leg Avenue Hailey Stirrup Leg Warmers",
+      "Leg Avenue Hailey Stirrup Leg Warmers"
     ],
+    "shoe": 2,
+    "note": "В прохладу добавь плотные колготки. Для сухого дня и коротких переходов."
   },
-  // 61
   {
-    gender: "women",
-    weather: ["warm", "hot"],
-    style: ["oldmoney", "clean", "luxury", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "luxury",
+      "casual"
+    ],
+    "items": [
       "Polo Ralph Lauren Skinny Fit Mesh Polo Shirt Black",
       "Levi's 501 Original White",
       "Hermès H Belt Black Gold",
-      "G.H.Bass Whitney Weejuns Black",
+      "G.H.Bass Whitney Weejuns Black"
     ],
+    "shoe": 3
   },
-  // 62
   {
-    gender: "women",
-    weather: ["mild", "warm"],
-    style: ["oldmoney", "clean", "luxury"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild",
+      "warm"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "luxury"
+    ],
+    "items": [
       "Mango Polo Collar Wool Sweater Black",
       "Zara High Waist Palazzo Trousers Ecru",
       "Saint Laurent Uptown Pouch Black",
-      "Aeyde Uma Black",
+      "Aeyde Uma Black"
     ],
+    "shoe": 3,
+    "note": "Для сухого дня и коротких переходов. В дождь пригодится закрытая сменная обувь."
   },
-  // 63
   {
-    gender: "women",
-    weather: ["warm", "hot", "heat"],
-    style: ["oldmoney", "clean", "luxury"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot",
+      "heat"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "luxury"
+    ],
+    "items": [
       "COS Sleeveless Knitted Top Brown",
       "Zara Tie-Belt Bermuda Shorts White",
       "Hermès Picotin Lock 18 Gold",
-      "Hermès Oran Gold",
+      "Hermès Oran Gold"
     ],
+    "shoe": 3
   },
-  // 64
   {
-    gender: "women",
-    weather: ["warm", "hot"],
-    style: ["oldmoney", "luxury", "clean"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "clean"
+    ],
+    "items": [
       "Zara Contrast Trim Knit Mini Dress Ecru Black",
       "Chanel Slingbacks Beige Black",
       "Jacquemus Le Chiquito White",
-      "Celine Triomphe 01",
+      "Celine Triomphe 01"
     ],
+    "shoe": 1
   },
-  // 65
   {
-    gender: "women",
-    weather: ["fresh", "mild"],
-    style: ["clean", "casual", "stockholm", "oldmoney"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "clean",
+      "casual",
+      "stockholm",
+      "oldmoney"
+    ],
+    "items": [
       "Mango Cropped Trench Coat Beige",
       "UNIQLO Women's Crew Neck T-Shirt White",
       "Levi's Women's 501 Original Medium Wash",
       "Longchamp Le Pliage Original Pouch",
-      "adidas Stan Smith White",
+      "adidas Stan Smith White"
     ],
+    "shoe": 4
   },
-  // 66
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["clean", "oldmoney", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "clean",
+      "oldmoney",
+      "casual"
+    ],
+    "items": [
       "Zara Tweed Jacket Gold Buttons Ecru",
       "UNIQLO Ribbed Tank Top White",
       "Levi's Ribcage Wide Leg Grey",
       "Miu Miu Wander Ivory",
-      "Chanel Ballet Flats Beige Black",
+      "Chanel Ballet Flats Beige Black"
     ],
+    "shoe": 4,
+    "note": "Для сухого дня и коротких переходов. В дождь пригодится закрытая сменная обувь."
   },
-  // 67
   {
-    gender: "women",
-    weather: ["warm", "hot"],
-    style: ["clean", "oldmoney", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot"
+    ],
+    "style": [
+      "clean",
+      "oldmoney",
+      "casual"
+    ],
+    "items": [
       "Zara ZW Collection Cropped Short Sleeve Blazer Ecru",
       "SKIMS Cotton Rib Tank Marble",
       "Levi's Women's 501 Original Light Wash",
-      "adidas Stan Smith White",
+      "adidas Stan Smith White"
     ],
+    "shoe": 3
   },
-  // 68
   {
-    gender: "women",
-    weather: ["fresh", "cool"],
-    style: ["clean", "stockholm", "oldmoney"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "cool"
+    ],
+    "style": [
+      "clean",
+      "stockholm",
+      "oldmoney"
+    ],
+    "items": [
       "Mango Double-Breasted Virgin Wool Coat Ecru",
       "SKIMS Cotton Jersey Long Sleeve T-Shirt Marble",
       "Miss Selfridge Flare Jeans Grey Wash",
-      "Dr. Martens 2976 Sub Black",
+      "Dr. Martens 2976 Sub Black"
     ],
+    "shoe": 3
   },
-  // 69
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["sport", "streetwear", "casual", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual",
+      "y2k"
+    ],
+    "items": [
       "SKIMS Cotton Jersey Long Sleeve T-Shirt Merlot",
       "Nike Sportswear Phoenix Fleece Wide-Leg Grey",
-      "Puma Speedcat OG For All Time Red White",
+      "Puma Speedcat OG For All Time Red White"
     ],
+    "shoe": 2
   },
-  // 70
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["clean", "stockholm", "casual", "streetwear"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "clean",
+      "stockholm",
+      "casual",
+      "streetwear"
+    ],
+    "items": [
       "SKIMS Cotton Jersey Long Sleeve T-Shirt Soot",
       "Bershka Low-Rise Baggy Barrel Jeans Light Blue",
-      "UGG Tasman Slippers White",
+      "UGG Tasman Slippers White"
     ],
+    "shoe": 2
   },
-  // 71
   {
-    gender: "women",
-    weather: ["mild", "warm"],
-    style: ["clean", "stockholm", "casual", "oldmoney"],
-    note: "Квадратный вырез и плотная посадка боди контрастируют с широкими графитовыми джинсами.",
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild",
+      "warm"
+    ],
+    "style": [
+      "clean",
+      "stockholm",
+      "casual",
+      "oldmoney"
+    ],
+    "note": "Квадратный вырез и плотная посадка боди контрастируют с широкими графитовыми джинсами.",
+    "items": [
       "SKIMS Fits Everybody Square Neck Bodysuit Sand",
       "Levi's Ribcage Wide Leg Grey",
       "Nike Women's Air Force 1 '07 White",
-      "Coach Tabby 20 Chalk",
+      "Coach Tabby 20 Chalk"
     ],
+    "shoe": 2
   },
-  // 72
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["clean", "casual", "stockholm"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "clean",
+      "casual",
+      "stockholm"
+    ],
+    "items": [
       "Brandy Melville Christy Hoodie White",
       "COLLUSION Double Lined Bandeau Top White",
       "Zara Striped Wide Leg Pants Blue",
-      "New Balance 530 White Silver",
+      "New Balance 530 White Silver"
     ],
+    "shoe": 3
   },
-  // 73
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["clean", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "clean",
+      "casual"
+    ],
+    "items": [
       "SKIMS Cotton Jersey Long Sleeve T-Shirt Cherry Blossom",
       "Aritzia Cozy Sweatfleece Mega Straight Sweatpant White",
-      "UGG Classic Ultra Mini Sand",
+      "UGG Classic Ultra Mini Sand"
     ],
+    "shoe": 2
   },
-  // 74
   {
-    gender: "women",
-    weather: ["mild", "warm"],
-    style: ["clean", "casual", "stockholm"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild",
+      "warm"
+    ],
+    "style": [
+      "clean",
+      "casual",
+      "stockholm"
+    ],
+    "items": [
       "COS Brushed Alpaca Cardigan Taupe",
       "SKIMS Cotton Rib Tank Marble",
       "Aritzia Cozy Sweatfleece Mega Straight Sweatpant Cream",
-      "adidas Stan Smith White",
+      "adidas Stan Smith White"
     ],
+    "shoe": 3
   },
-  // 75
   {
-    gender: "women",
-    weather: ["mild", "warm"],
-    style: ["streetwear", "y2k", "dark"],
-    note: "Расстегни графитовую зипку сверху, чтобы показать белую майку. Ремень поддержит короткую линию верха.",
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild",
+      "warm"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "dark"
+    ],
+    "note": "Сетчатая пара в тон графитовой зипке оставляет главным акцентом широкие джинсы.",
+    "items": [
       "I.AM.GIA Blare Bodycon Cropped Zip-Up Hoodie Charcoal",
       "SKIMS Cotton Rib Tank Marble",
       "Weekday Missy Low Waist Baggy Jeans Black Wash",
       "Miu Miu Pocket Bag Black",
       "Diesel B-1DR Belt Black",
-      "Vans Old Skool Black White",
+      "ASICS GT-2160 Black Granite"
     ],
+    "shoe": 5
   },
-  // 76
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["streetwear", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "Luxandluxy Brown Oversized 96 Jersey T-Shirt",
       "Weekday Astro Low Rise Baggy Jeans Faded Blue",
-      "Timberland Women's Premium 6-Inch Waterproof Boot Wheat",
+      "Timberland Women's Premium 6-Inch Waterproof Boot Wheat"
     ],
+    "shoe": 2
   },
-  // 77
   {
-    gender: "women",
-    weather: ["hot", "warm"],
-    style: ["streetwear", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "hot",
+      "warm"
+    ],
+    "style": [
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "Brandy Melville Hailie Top Black",
       "Jaded London Colossus Jeans Light Wash",
       "Urban Outfitters Double Prong Grommet Belt",
-      "Vans Knu Skool Black White",
+      "Vans Knu Skool Black White"
     ],
+    "shoe": 3
   },
-  // 78
   {
-    gender: "women",
-    weather: ["hot", "warm"],
-    style: ["streetwear", "y2k", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "hot",
+      "warm"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "casual"
+    ],
+    "items": [
       "SKIMS Cotton Rib Tank Marble",
       "Acne Studios 2023F Super Baggy Fit Jeans Light Blue",
-      "adidas Samba OG White Black",
+      "adidas Bad Bunny BadBo 1.0 Beige"
     ],
+    "note": "Светлые кеды и майка обрамляют винтажную варку джинсов.",
+    "shoe": 2
   },
-  // 79
   {
-    gender: "women",
-    weather: ["warm", "hot"],
-    style: ["oldmoney", "luxury", "clean"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "clean"
+    ],
+    "items": [
       "Sandro Striped Knit Top Pink",
       "Levi's Ribcage Wide Leg White",
       "Dior Mini Lady Dior Powder Pink Cannage",
       "Van Cleef & Arpels Vintage Alhambra Bracelet 5 Motifs Carnelian",
-      "Chanel Ballet Flats Beige Black",
+      "Chanel Ballet Flats Beige Black"
     ],
+    "shoe": 4
   },
-  // 80
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["luxury", "oldmoney", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "luxury",
+      "oldmoney",
+      "y2k"
+    ],
+    "items": [
       "Zara Satin Shirt Sky Blue",
       "AGOLDE Low Slung Baggy Light Blue",
       "Saint Laurent Anja Pumps Black",
-      "Hermès Mini Kelly Black",
+      "Hermès Mini Kelly Black"
     ],
+    "shoe": 2,
+    "note": "Для сухого дня и коротких переходов. В дождь пригодится закрытая сменная обувь."
   },
-  // 81
   {
-    gender: "women",
-    weather: ["hot", "warm"],
-    style: ["oldmoney", "luxury", "clean"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "hot",
+      "warm"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "clean"
+    ],
+    "items": [
       "House of CB The Balconette Woven Corset Top Ivory",
       "Massimo Dutti Wide Leg Jeans White",
       "Chanel Coco Handle Small White Caviar",
       "Celine Triomphe 01",
-      "Hermès Oran Blanc",
+      "Hermès Oran Blanc"
     ],
+    "shoe": 4
   },
-  // 82
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["oldmoney", "luxury", "clean", "dark"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "clean",
+      "dark"
+    ],
+    "items": [
       "ASOS DESIGN Ruched Front Long Sleeve Mini Dress Black",
       "Calzedonia 20 DEN Black",
       "Toteme The Wide Shaft Boot Black",
-      "Hermès Kelly 20 Black",
+      "Hermès Kelly 20 Black"
     ],
+    "shoe": 2,
+    "note": "В прохладу добавь плотные колготки. Для сухого дня и коротких переходов."
   },
-  // 83
   {
-    gender: "women",
-    weather: ["warm", "hot"],
-    style: ["casual", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot"
+    ],
+    "style": [
+      "casual",
+      "y2k"
+    ],
+    "items": [
       "Brandy Melville Hailie Top Black",
       "ASOS DESIGN Turn Up Wide Leg Jeans Grey Wash",
-      "adidas Campus 00s Grey",
+      "adidas Campus 00s Grey"
     ],
+    "shoe": 2
   },
-  // 84
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["stockholm", "dark"],
-    note: "Сохрани одну тёмную палитру и сыграй на фактурах трикотажа, денима и гладкой кожи.",
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "stockholm",
+      "dark"
+    ],
+    "note": "Сохрани одну тёмную палитру и сыграй на фактурах трикотажа, денима и гладкой кожи.",
+    "items": [
       "H&M Rib-Knit Jumper Dark Grey",
       "Levi's Ribcage Wide Leg Black",
-      "Dr. Martens 2976 Sub Black",
+      "Dr. Martens 2976 Sub Black"
     ],
+    "shoe": 2
   },
-  // 85
   {
-    gender: "women",
-    weather: ["fresh", "mild"],
-    style: ["sport", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "sport",
+      "casual"
+    ],
+    "items": [
       "Brandy Melville Christy Hoodie Grey",
       "UNIQLO Women's Crew Neck T-Shirt White",
       "Brandy Melville Rosa Sweatpants Grey",
-      "New Balance 530 White Silver",
+      "New Balance 530 White Silver"
     ],
+    "shoe": 3
   },
-  // 86
   {
-    gender: "women",
-    weather: ["mild", "warm", "hot"],
-    style: ["sport", "streetwear"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild",
+      "warm",
+      "hot"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
       "UNIQLO Women's Crew Neck T-Shirt White",
       "adidas Originals Firebird Track Pants Black",
-      "adidas Stan Smith White",
+      "adidas Stan Smith White"
     ],
+    "shoe": 2
   },
-  // 87
   {
-    gender: "women",
-    weather: ["fresh", "mild"],
-    style: ["oldmoney", "luxury"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury"
+    ],
+    "items": [
       "Burberry Cropped Mayfair Heritage Trench Jacket Honey",
       "Zara Textured Pleated Tailored Bermuda Shorts Black",
       "Calzedonia 20 DEN Black",
       "Toteme The Wide Shaft Boot Black",
       "Saint Laurent Uptown Pouch Black",
-      "Cartier Tank Must",
+      "Cartier Tank Must"
     ],
+    "shoe": 3,
+    "note": "В прохладу добавь плотные колготки. Для сухого дня и коротких переходов."
   },
-  // 88
   {
-    gender: "men",
-    weather: ["mild"],
-    style: ["clean", "stockholm", "casual", "oldmoney"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "clean",
+      "stockholm",
+      "casual",
+      "oldmoney"
+    ],
+    "items": [
       "H&M Relaxed Fit Zip-Top Rib-Knit Jumper Dark Dusty Blue",
       "UNIQLO U Crew Neck T-Shirt White",
       "Bershka Super Baggy Tailored Trousers Black",
-      "Novesta Star Master 10 White",
+      "Novesta Star Master 10 White"
     ],
+    "shoe": 3
   },
-  // 89
   {
-    gender: "men",
-    weather: ["fresh", "mild"],
-    style: ["streetwear", "dark"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "streetwear",
+      "dark"
+    ],
+    "items": [
       "REIZI Зип-худи укороченное на молнии графит",
       "River Island Hades Balloon Leg Trousers Black",
       "Dr. Martens 1461 Plain Welt Black",
-      "UNIQLO U Crew Neck T-Shirt White",
+      "UNIQLO U Crew Neck T-Shirt White"
     ],
+    "shoe": 2
   },
-  // 90
   {
-    gender: "men",
-    weather: ["cold", "ice"],
-    style: ["streetwear", "dark", "luxury", "y2k"],
-    note: "Клетка на капюшоне и кресты на джинсах разбивают чёрный силуэт. Оставь край клёша поверх Timberland.",
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "luxury",
+      "y2k"
+    ],
+    "note": "Клетка на капюшоне и кресты на джинсах разбивают чёрный силуэт. Оставь край клёша поверх Timberland.",
+    "items": [
       "Burberry Hooded Puffer Jacket Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black",
       "Chrome Hearts Cross Patch Flare Jeans Black",
-      "Timberland Premium 6-Inch Waterproof Boot Black",
+      "Timberland Premium 6-Inch Waterproof Boot Black"
     ],
+    "shoe": 3
   },
-  // 91
   {
-    gender: "men",
-    weather: ["deepFrost"],
-    style: ["streetwear", "dark", "luxury", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "luxury",
+      "y2k"
+    ],
+    "items": [
       "Canada Goose Langford Parka Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black",
       "The North Face Freedom Insulated Pants Black",
       "The North Face Chilkat V 400 Waterproof",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 92
   {
-    gender: "men",
-    weather: ["cold", "ice"],
-    style: ["streetwear", "casual", "y2k"],
-    note: "Белые Duckboot подхватывают цвет зипки. Оставь низ Big Boy чуть нависающим над шнуровкой, чтобы не терять широкий силуэт.",
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "streetwear",
+      "casual",
+      "y2k"
+    ],
+    "note": "Белые Duckboot подхватывают цвет зипки. Оставь низ Big Boy чуть нависающим над шнуровкой, чтобы не терять широкий силуэт.",
+    "items": [
       "Trapstar Irongate Detachable Hooded Puffer Jacket Ice Blue",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie White",
       "Polar Skate Co. Big Boy Jeans Light Blue",
-      "Nike Lunar Force 1 Duckboot Winter White",
+      "Nike Lunar Force 1 Duckboot Winter White"
     ],
+    "shoe": 3
   },
-  // 93
   {
-    gender: "men",
-    weather: ["deepFrost"],
-    style: ["streetwear", "casual", "y2k"],
-    items: [
-      "Canada Goose Langford Parka Black",
+    "gender": "men",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "streetwear",
+      "casual",
+      "y2k"
+    ],
+    "items": [
+      "The North Face McMurdo Parka Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie White",
-      "The North Face Freedom Insulated Pants Black",
-      "The North Face Chilkat V 400 Waterproof",
+      "Patagonia Insulated Powder Town Pants Black",
+      "Salomon Toundra Pro CSWP Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 94
   {
-    gender: "men",
-    weather: ["cold", "ice"],
-    style: ["streetwear", "dark", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "casual"
+    ],
+    "items": [
       "The North Face 1996 Retro Nuptse Jacket TNF Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
       "Polar Skate Co. Big Boy Jeans Washed Black",
-      "Nike Lunar Force 1 Duckboot 18 Triple Black",
+      "Nike Lunar Force 1 Duckboot 18 Triple Black"
     ],
+    "shoe": 3
   },
-  // 95
   {
-    gender: "men",
-    weather: ["deepFrost"],
-    style: ["streetwear", "dark", "casual"],
-    items: [
-      "Canada Goose Langford Parka Black",
+    "gender": "men",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Emory Parka Navy",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
-      "The North Face Freedom Insulated Pants Black",
-      "The North Face Chilkat V 400 Waterproof",
+      "Columbia Bugaboo IV Pants Black",
+      "UGG Men's Adirondack Boot XXV Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 96
   {
-    gender: "men",
-    weather: ["cold", "ice"],
-    style: ["streetwear", "luxury", "casual", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "streetwear",
+      "luxury",
+      "casual",
+      "y2k"
+    ],
+    "items": [
       "Moncler Maya Hooded Short Down Jacket Red",
       "Polo Ralph Lauren Cable-Knit Cotton Sweater Navy",
       "Acne Studios 2023M Super Baggy Fit Jeans Dark Blue",
-      "Nike Lunar Force 1 Duckboot Winter White",
+      "Nike Lunar Force 1 Duckboot Winter White"
     ],
+    "shoe": 3
   },
-  // 97
   {
-    gender: "men",
-    weather: ["deepFrost"],
-    style: ["streetwear", "luxury", "casual", "y2k"],
-    items: [
-      "Canada Goose Langford Parka Black",
+    "gender": "men",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "streetwear",
+      "luxury",
+      "casual",
+      "y2k"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Black",
       "Polo Ralph Lauren Cable-Knit Cotton Sweater Navy",
-      "The North Face Freedom Insulated Pants Black",
-      "The North Face Chilkat V 400 Waterproof",
+      "Canada Goose Tundra Pant Black",
+      "Sorel Caribou Buff",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 98
   {
-    gender: "men",
-    weather: ["cold", "ice"],
-    style: ["oldmoney", "clean", "stockholm", "luxury"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
       "Burberry Detachable Sleeve Puffer Jacket Olive",
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Cream",
       "COS Pleated Relaxed-Fit Wide-Leg Trousers Dark Grey",
-      "Blundstone Thermal 566 Black",
+      "Timberland Premium 6-Inch Waterproof Boot Black"
     ],
+    "shoe": 3
   },
-  // 99
   {
-    gender: "men",
-    weather: ["deepFrost"],
-    style: ["oldmoney", "clean", "stockholm", "luxury"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm"
+    ],
+    "items": [
       "Canada Goose Langford Parka Black",
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Cream",
       "The North Face Freedom Insulated Pants Black",
-      "UGG Men's Adirondack Boot XXV Black",
+      "The North Face Chilkat V 400 Waterproof",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 100
   {
-    gender: "men",
-    weather: ["cold", "ice"],
-    style: ["oldmoney", "clean", "dark", "stockholm"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "dark",
+      "stockholm"
+    ],
+    "items": [
       "Moncler Maya Hooded Short Down Jacket Black",
       "UNIQLO Merino Turtleneck Jumper Black",
       "Levi's 501 Original Dark Indigo",
-      "Blundstone Thermal 566 Black",
+      "Blundstone Thermal 566 Black"
     ],
+    "shoe": 3
   },
-  // 101
   {
-    gender: "men",
-    weather: ["deepFrost"],
-    style: ["oldmoney", "clean", "dark", "stockholm"],
-    items: [
-      "Canada Goose Langford Parka Black",
+    "gender": "men",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "dark",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
+      "The North Face McMurdo Parka Black",
       "UNIQLO Merino Turtleneck Jumper Black",
-      "The North Face Freedom Insulated Pants Black",
-      "UGG Men's Adirondack Boot XXV Black",
+      "Patagonia Insulated Powder Town Pants Black",
+      "Salomon Toundra Pro CSWP Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 102
   {
-    gender: "men",
-    weather: ["cold", "ice"],
-    style: ["oldmoney", "clean", "stockholm", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "casual"
+    ],
+    "items": [
       "Polo Ralph Lauren Gorham Down Jacket Black",
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Navy",
       "Levi's 501 Original Grey",
-      "Blundstone Thermal 566 Black",
+      "Timberland Premium 6-Inch Waterproof Boot Wheat"
     ],
+    "shoe": 3
   },
-  // 103
   {
-    gender: "men",
-    weather: ["deepFrost"],
-    style: ["oldmoney", "clean", "stockholm", "casual"],
-    items: [
-      "Canada Goose Langford Parka Black",
+    "gender": "men",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Emory Parka Navy",
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Navy",
-      "The North Face Freedom Insulated Pants Black",
+      "Columbia Bugaboo IV Pants Black",
       "UGG Men's Adirondack Boot XXV Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 104
   {
-    gender: "women",
-    weather: ["cold", "ice"],
-    style: ["streetwear", "y2k", "dark", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "dark",
+      "casual"
+    ],
+    "items": [
       "The North Face Women's 1996 Retro Nuptse Jacket Black",
       "Fear of God Essentials Hoodie Heather Grey",
       "Jaded London Woodland Camo Colossus Baggy Jeans",
-      "Timberland Women's Premium 6-Inch Boot Black",
+      "Timberland Women's Premium 6-Inch Boot Black"
     ],
+    "shoe": 3
   },
-  // 105
   {
-    gender: "women",
-    weather: ["deepFrost"],
-    style: ["streetwear", "y2k", "dark", "casual"],
-    items: [
-      "Aritzia The Super Puff Long cliMATTE Black",
+    "gender": "women",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "dark",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Shelburne Parka Black",
       "Fear of God Essentials Hoodie Heather Grey",
       "The North Face Freedom Insulated Pants Black",
-      "UGG Women's Adirondack Boot III Black",
+      "The North Face Chilkat V 400 Waterproof",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 106
   {
-    gender: "women",
-    weather: ["cold", "ice"],
-    style: ["streetwear", "y2k", "stockholm"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "stockholm"
+    ],
+    "items": [
       "Aritzia The Super Puff Shorty cliMATTE Black",
       "Brandy Melville Christy Hoodie Grey",
       "Bershka Low-Rise Baggy Barrel Jeans Light Blue",
-      "Columbia Moritza Shield Omni-Heat",
+      "Columbia Moritza Shield Omni-Heat"
     ],
+    "shoe": 3
   },
-  // 107
   {
-    gender: "women",
-    weather: ["deepFrost"],
-    style: ["streetwear", "y2k", "stockholm"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "Aritzia The Super Puff Long cliMATTE Black",
       "Brandy Melville Christy Hoodie Grey",
-      "The North Face Freedom Insulated Pants Black",
-      "UGG Women's Adirondack Boot III Black",
+      "Patagonia Insulated Powder Town Pants Black",
+      "Salomon Toundra Pro CSWP Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
   },
-  // 108
   {
-    gender: "women",
-    weather: ["cold", "ice"],
-    style: ["streetwear", "casual", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "streetwear",
+      "casual",
+      "y2k"
+    ],
+    "items": [
       "The North Face Women's 1996 Retro Nuptse Jacket Black",
       "adidas Originals Firebird Track Top Red",
       "ARKET Mist Low Rise Baggy Jeans Washed Grey",
-      "UGG Women's Adirondack Boot III Black",
+      "UGG Women's Adirondack Boot III Black"
     ],
+    "shoe": 3
   },
-  // 109
   {
-    gender: "women",
-    weather: ["deepFrost"],
-    style: ["streetwear", "casual", "y2k"],
-    items: [
-      "Aritzia The Super Puff Long cliMATTE Black",
+    "gender": "women",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "streetwear",
+      "casual",
+      "y2k",
+      "stockholm"
+    ],
+    "items": [
+      "Canada Goose Trillium Parka Navy",
       "adidas Originals Firebird Track Top Red",
-      "The North Face Freedom Insulated Pants Black",
+      "Columbia Bugaboo Omni-Heat Pants Black",
       "UGG Women's Adirondack Boot III Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 110
   {
-    gender: "women",
-    weather: ["cold"],
-    style: ["oldmoney", "stockholm", "clean", "casual"],
-    items: [
-      "Zara Double-Faced Faux Leather Jacket Brown",
+    "gender": "women",
+    "weather": [
+      "cold"
+    ],
+    "style": [
+      "oldmoney",
+      "stockholm",
+      "clean",
+      "casual"
+    ],
+    "items": [
+      "Aritzia The Super Puff Mid cliMATTE Black",
       "ASOS DESIGN Fluffy Crew Neck Jumper Grey",
       "Levi's Ribcage Wide Leg Dark Indigo",
-      "Blundstone Thermal 566 Black",
+      "Blundstone Thermal 566 Black"
     ],
+    "shoe": 3
   },
-  // 111
   {
-    gender: "women",
-    weather: ["ice"],
-    style: ["oldmoney", "stockholm", "clean", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "ice"
+    ],
+    "style": [
+      "oldmoney",
+      "stockholm",
+      "clean",
+      "casual"
+    ],
+    "items": [
       "Aritzia The Super Puff Shorty cliMATTE Black",
       "ASOS DESIGN Fluffy Crew Neck Jumper Grey",
       "Levi's Ribcage Wide Leg Dark Indigo",
-      "UGG Adirondack Boot III Chestnut",
+      "UGG Adirondack Boot III Chestnut"
     ],
+    "shoe": 3
   },
-  // 112
   {
-    gender: "women",
-    weather: ["deepFrost"],
-    style: ["oldmoney", "stockholm", "clean", "casual"],
-    items: [
-      "Aritzia The Super Puff Long cliMATTE Black",
+    "gender": "women",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "oldmoney",
+      "stockholm",
+      "clean",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Black",
       "ASOS DESIGN Fluffy Crew Neck Jumper Grey",
-      "The North Face Freedom Insulated Pants Black",
-      "UGG Adirondack Boot III Chestnut",
+      "Canada Goose Tundra Pant Black",
+      "Sorel Caribou Buff",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 113
   {
-    gender: "women",
-    weather: ["cold", "ice"],
-    style: ["oldmoney", "clean", "stockholm", "luxury"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
       "The North Face Women's 1996 Retro Nuptse Jacket Black",
       "UNIQLO Extra Fine Merino Turtleneck White",
       "Levi's Women's 501 Original Medium Wash",
-      "UGG Adirondack Boot III Chestnut",
+      "Timberland Women's Premium 6-Inch Boot Black"
     ],
+    "shoe": 3
   },
-  // 114
   {
-    gender: "women",
-    weather: ["deepFrost"],
-    style: ["oldmoney", "clean", "stockholm", "luxury"],
-    items: [
-      "Canada Goose Shelburne Parka Black",
+    "gender": "women",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
+      "Aritzia The Super Puff Long cliMATTE Black",
       "UNIQLO Extra Fine Merino Turtleneck White",
-      "The North Face Freedom Insulated Pants Black",
-      "UGG Women's Adirondack Boot III Black",
+      "Patagonia Insulated Powder Town Pants Black",
+      "Salomon Toundra Pro CSWP Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
   },
-  // 115
   {
-    gender: "women",
-    weather: ["cold"],
-    style: ["oldmoney", "luxury", "clean", "dark"],
-    items: [
-      "Zara Double-Faced Faux Leather Jacket Brown",
-      "UNIQLO Women's Merino Turtleneck Jumper Black",
-      "Levi's Ribcage Wide Leg Black",
-      "Blundstone Thermal 566 Black",
+    "gender": "women",
+    "weather": [
+      "cold"
     ],
-  },
-  // 116
-  {
-    gender: "women",
-    weather: ["ice"],
-    style: ["oldmoney", "luxury", "clean", "dark"],
-    items: [
-      "Aritzia The Super Puff Shorty cliMATTE Black",
-      "UNIQLO Women's Merino Turtleneck Jumper Black",
-      "Levi's Ribcage Wide Leg Black",
-      "Blundstone Thermal 566 Black",
+    "style": [
+      "oldmoney",
+      "luxury",
+      "clean",
+      "dark"
     ],
-  },
-  // 117
-  {
-    gender: "women",
-    weather: ["deepFrost"],
-    style: ["oldmoney", "luxury", "clean", "dark"],
-    items: [
+    "items": [
       "Canada Goose Shelburne Parka Black",
       "UNIQLO Women's Merino Turtleneck Jumper Black",
-      "The North Face Freedom Insulated Pants Black",
+      "COS Pleated Wide-Leg Trousers Black",
+      "Blundstone Thermal 566 Black"
+    ],
+    "shoe": 3
+  },
+  {
+    "gender": "women",
+    "weather": [
+      "ice"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "clean",
+      "dark"
+    ],
+    "items": [
+      "Aritzia The Super Puff Shorty cliMATTE Black",
+      "UNIQLO Women's Merino Turtleneck Jumper Black",
+      "Levi's Ribcage Wide Leg Black",
+      "Blundstone Thermal 566 Black"
+    ],
+    "shoe": 3
+  },
+  {
+    "gender": "women",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "clean",
+      "dark"
+    ],
+    "items": [
+      "Canada Goose Trillium Parka Navy",
+      "UNIQLO Women's Merino Turtleneck Jumper Black",
+      "Columbia Bugaboo Omni-Heat Pants Black",
       "UGG Women's Adirondack Boot III Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 118
   {
-    gender: "women",
-    weather: ["cold", "ice", "frost"],
-    style: ["stockholm", "dark", "luxury"],
-    items: [
-      "Aritzia The Super Puff Shorty cliMATTE Black",
-      "H&M Rib-Knit Jumper Dark Grey",
-      "Levi's Ribcage Wide Leg Black",
-      "UGG Women's Adirondack Boot III Black",
+    "gender": "women",
+    "weather": [
+      "cold",
+      "ice",
+      "frost"
     ],
-  },
-  // 119
-  {
-    gender: "women",
-    weather: ["deepFrost"],
-    style: ["stockholm", "dark", "luxury"],
-    items: [
+    "style": [
+      "stockholm",
+      "dark",
+      "luxury"
+    ],
+    "items": [
       "Aritzia The Super Puff Long cliMATTE Black",
       "H&M Rib-Knit Jumper Dark Grey",
-      "The North Face Freedom Insulated Pants Black",
-      "Sorel Women's Caribou Black Stone",
-      "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "Levi's Ribcage Wide Leg Black",
+      "UGG Women's Adirondack Boot III Black"
     ],
+    "shoe": 3
   },
-  // 120
   {
-    gender: "men",
-    weather: ["warm", "hot", "heat"],
-    style: ["streetwear", "y2k", "dark", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "stockholm",
+      "dark",
+      "luxury"
+    ],
+    "items": [
+      "Canada Goose Snow Mantra Parka Black",
+      "H&M Rib-Knit Jumper Dark Grey",
+      "The North Face Freedom Insulated Pants Black",
+      "Baffin Impact Black",
+      "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
+    ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
+  },
+  {
+    "gender": "men",
+    "weather": [
+      "warm",
+      "hot",
+      "heat"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "dark",
+      "casual"
+    ],
+    "items": [
       "Carhartt WIP S/S Chase T-Shirt Black",
       "Levi's 468 Loose Shorts Black",
-      "Air Jordan 3 Retro Black Cat 2025",
+      "Air Jordan 3 Retro Black Cat 2025"
     ],
+    "shoe": 2
   },
-  // 121
   {
-    gender: "men",
-    weather: ["warm", "hot", "heat"],
-    style: ["sport", "streetwear", "y2k", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "warm",
+      "hot",
+      "heat"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k",
+      "casual"
+    ],
+    "items": [
       "UNIQLO U Crew Neck T-Shirt Black",
       "Nike Dri-FIT DNA Basketball Shorts Black",
-      "Nike NOCTA Hot Step Air Terra Triple Black",
+      "Nike NOCTA Hot Step Air Terra Triple Black"
     ],
+    "shoe": 2
   },
-  // 122
   {
-    gender: "men",
-    weather: ["warm", "hot"],
-    style: ["streetwear", "y2k", "dark", "luxury"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "warm",
+      "hot"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "dark",
+      "luxury"
+    ],
+    "items": [
       "Polo Ralph Lauren Custom Slim Fit Jersey T-Shirt Black",
       "Chrome Hearts Cross Patch Flare Jeans Black",
-      "Dior B30 Black White",
+      "Dior B30 Black White"
     ],
+    "shoe": 2
   },
-  // 123
   {
-    gender: "men",
-    weather: ["warm", "hot"],
-    style: ["oldmoney", "clean", "stockholm", "casual", "luxury"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "warm",
+      "hot"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "casual",
+      "luxury"
+    ],
+    "items": [
       "Polo Ralph Lauren Classic Fit Mesh Polo Navy",
       "UNIQLO Linen Blend Relaxed Pants Beige",
-      "adidas Handball Spezial Collegiate Navy / Clear Sky / Gum",
+      "adidas Handball Spezial Collegiate Navy / Clear Sky / Gum"
     ],
+    "shoe": 2
   },
-  // 124
   {
-    gender: "men",
-    weather: ["warm", "hot"],
-    style: ["oldmoney", "clean", "stockholm", "casual", "luxury"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "warm",
+      "hot"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "casual",
+      "luxury"
+    ],
+    "items": [
       "Polo Ralph Lauren Classic Fit Oxford Shirt Blue",
       "UNIQLO Linen Blend Relaxed Pants Beige",
-      "Common Projects Original Achilles Low White",
+      "Common Projects Original Achilles Low White"
     ],
+    "shoe": 2
   },
-  // 125
   {
-    gender: "men",
-    weather: ["warm", "hot"],
-    style: ["oldmoney", "clean", "stockholm"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "warm",
+      "hot"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm"
+    ],
+    "items": [
       "Polo Ralph Lauren Classic Fit Mesh Polo Shirt Black",
       "COS Pleated Cotton Relaxed-Fit Wide-Leg Trousers Beige",
-      "adidas Samba OG Black Gum",
+      "adidas Samba OG Black Gum"
     ],
+    "shoe": 2
   },
-  // 126
   {
-    gender: "women",
-    weather: ["warm", "hot", "heat"],
-    style: ["sport", "streetwear", "y2k", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot",
+      "heat"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k",
+      "casual"
+    ],
+    "items": [
       "SKIMS Cotton Rib Tank Marble",
       "Nike Pro 3″ Shorts Black",
-      "Puma Speedcat OG For All Time Red White",
+      "Puma Speedcat OG For All Time Red White"
     ],
+    "shoe": 2
   },
-  // 127
   {
-    gender: "women",
-    weather: ["warm", "hot", "heat"],
-    style: ["stockholm", "clean"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot",
+      "heat"
+    ],
+    "style": [
+      "stockholm",
+      "clean"
+    ],
+    "items": [
       "ASOS DESIGN Oversized Roma Graphic T-Shirt White",
       "Levi's 501 Mid Thigh Shorts Medium Wash",
-      "adidas Campus 00s Grey White",
+      "adidas Campus 00s Grey White"
     ],
+    "shoe": 2
   },
-  // 128
   {
-    gender: "women",
-    weather: ["warm"],
-    style: ["streetwear", "y2k", "dark"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "dark"
+    ],
+    "items": [
       "Brandy Melville Hailie Top Black",
       "Weekday Missy Low Waist Baggy Jeans Black Wash",
-      "Vans Old Skool Black White",
+      "Vans Old Skool Black White"
     ],
+    "shoe": 2
   },
-  // 129
   {
-    gender: "women",
-    weather: ["warm", "hot"],
-    style: ["stockholm", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot"
+    ],
+    "style": [
+      "stockholm",
+      "casual"
+    ],
+    "items": [
       "Brandy Melville Hailie Top Black",
       "Levi's Ribcage Wide Leg Grey",
-      "adidas Samba OG Black Gum",
+      "adidas Samba OG Black Gum"
     ],
+    "shoe": 2
   },
-  // 130
   {
-    gender: "women",
-    weather: ["mild"],
-    style: ["streetwear", "dark", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "y2k"
+    ],
+    "items": [
       "I.AM.GIA Blare Bodycon Cropped Zip-Up Hoodie Charcoal",
       "SKIMS Cotton Rib Tank Marble",
       "ARKET Mist Low Rise Baggy Jeans Washed Grey",
-      "Puma Speedcat OG For All Time Red White",
+      "Puma Speedcat OG For All Time Red White"
     ],
+    "shoe": 3
   },
-  // 131
   {
-    gender: "women",
-    weather: ["cool", "fresh", "mild"],
-    style: ["streetwear", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cool",
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "streetwear",
+      "casual"
+    ],
+    "items": [
       "Acne Studios Leather Biker Jacket Black",
       "UNIQLO Sweat Pullover Hoodie Grey",
       "Levi's Baggy Dad Dark Wash",
-      "adidas Campus 00s Grey White",
+      "adidas Campus 00s Grey White"
     ],
+    "shoe": 3
   },
-  // 132
   {
-    gender: "women",
-    weather: ["cool", "fresh"],
-    style: ["oldmoney", "clean", "stockholm", "luxury"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cool",
+      "fresh"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
       "Mango Short Wool-Blend Jacket with Patch Pockets Ecru",
       "UNIQLO Extra Fine Merino Turtleneck White",
       "Levi's Ribcage Wide Leg Dark Indigo",
-      "Toteme The Riding Boot Brown",
+      "Toteme The Riding Boot Brown"
     ],
+    "shoe": 3
   },
-  // 133
   {
-    gender: "men",
-    weather: ["fresh", "mild"],
-    style: ["streetwear", "y2k", "dark", "luxury"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "dark",
+      "luxury"
+    ],
+    "items": [
       "Polo Ralph Lauren Big Pony Windbreaker Black",
       "UNIQLO U Crew Neck T-Shirt Black",
       "Chrome Hearts Cross Patch Flare Jeans Black",
-      "Dior B30 Black White",
+      "Dior B30 Black White"
     ],
+    "shoe": 3
   },
-  // 134
   {
-    gender: "men",
-    weather: ["mild"],
-    style: ["oldmoney", "luxury", "clean"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "clean"
+    ],
+    "items": [
       "Polo Ralph Lauren Cable-Knit Cotton Sweater Navy",
       "Polo Ralph Lauren Classic Fit Oxford Shirt Blue",
       "COS Pleated Cotton Relaxed-Fit Wide-Leg Trousers Beige",
-      "Common Projects Original Achilles Low White",
+      "Common Projects Original Achilles Low White"
     ],
+    "shoe": 3
   },
-  // 135
   {
-    gender: "men",
-    weather: ["fresh", "cool"],
-    style: ["oldmoney", "luxury", "clean"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "cool"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "clean"
+    ],
+    "items": [
       "Topman Faux Leather Bomber with Detachable Faux Fur Collar Chocolate",
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Cream",
       "COS Pleated Relaxed-Fit Wide-Leg Trousers Dark Grey",
-      "Blundstone 550 Walnut Brown",
+      "Blundstone 550 Walnut Brown"
     ],
+    "shoe": 3
   },
-  // 136
   {
-    gender: "men",
-    weather: ["mild"],
-    style: ["dark", "luxury", "streetwear"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "mild"
+    ],
+    "style": [
+      "dark",
+      "luxury",
+      "streetwear"
+    ],
+    "items": [
       "Chrome Hearts Horseshoe Pocket Floral Cross Sleeve Long Sleeve Black",
       "Chrome Hearts Cross Patch Flare Jeans Black",
-      "Nike Air Force 1 Low '07 Black",
+      "Nike Air Force 1 Low '07 Black"
     ],
+    "shoe": 2
   },
-  // 137
   {
-    gender: "men",
-    weather: ["hot"],
-    style: ["dark", "streetwear"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "hot"
+    ],
+    "style": [
+      "dark",
+      "streetwear"
+    ],
+    "items": [
       "UNIQLO U Crew Neck T-Shirt Black",
       "Chrome Hearts Cross Patch Flare Jeans Black",
-      "Nike Air Force 1 Low '07 Black",
+      "Nike Air Force 1 Low '07 Black"
     ],
+    "shoe": 2
   },
-  // 138
   {
-    gender: "men",
-    weather: ["cool", "fresh"],
-    style: ["sport", "y2k", "streetwear"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cool",
+      "fresh"
+    ],
+    "style": [
+      "sport",
+      "y2k",
+      "streetwear"
+    ],
+    "items": [
       "Nike Woven Tracksuit White Black — Track Jacket",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
       "Nike Woven Tracksuit White Black — Track Pants",
-      "Nike Air Force 1 '07 White",
+      "Nike Air Force 1 '07 White"
     ],
+    "shoe": 3
   },
-  // 139
   {
-    gender: "women",
-    weather: ["warm", "hot", "heat"],
-    style: ["sport", "dark", "streetwear"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot",
+      "heat"
+    ],
+    "style": [
+      "sport",
+      "dark",
+      "streetwear"
+    ],
+    "items": [
       "SKIMS Cotton Rib Tank Soot",
       "Nike Pro 3″ Shorts Black",
       "adidas Campus 00s Grey White",
-      "COS Oversized Quilted Crossbody Bag Black",
+      "COS Oversized Quilted Crossbody Bag Black"
     ],
+    "shoe": 2
   },
-  // 140
   {
-    gender: "women",
-    weather: ["warm", "hot", "heat"],
-    style: ["streetwear", "y2k", "dark", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot",
+      "heat"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "dark",
+      "casual"
+    ],
+    "items": [
       "Brandy Melville Hailie Top Black",
       "Zara Mini Skirt Black",
       "Urban Outfitters Double Prong Grommet Belt",
-      "Vans Knu Skool Black White",
+      "Vans Knu Skool Black White"
     ],
+    "shoe": 3
   },
-  // 141
   {
-    gender: "women",
-    weather: ["fresh", "mild"],
-    style: ["dark", "streetwear", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "dark",
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "Acne Studios Leather Biker Jacket Black",
       "SKIMS Cotton Jersey Long Sleeve T-Shirt Soot",
       "Levi's Ribcage Wide Leg Black",
       "Dr. Martens Jadon Black",
-      "Miu Miu Pocket Bag Black",
+      "Miu Miu Pocket Bag Black"
     ],
+    "shoe": 3
   },
-  // 142
   {
-    gender: "women",
-    weather: ["fresh", "cool"],
-    style: ["dark", "clean", "stockholm"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "fresh",
+      "cool"
+    ],
+    "style": [
+      "dark",
+      "clean",
+      "stockholm"
+    ],
+    "items": [
       "Mango Double Breasted Wool Coat Black",
       "H&M Rib-Knit Jumper Dark Grey",
       "Levi's Ribcage Wide Leg Black",
       "Dr. Martens 2976 Sub Black",
-      "Saint Laurent Le 5 à 7 Black",
+      "Saint Laurent Le 5 à 7 Black"
     ],
+    "shoe": 3
   },
-  // 143
   {
-    gender: "men",
-    weather: ["frost"],
-    style: ["streetwear", "dark", "luxury", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "luxury",
+      "y2k"
+    ],
+    "items": [
       "Burberry Hooded Puffer Jacket Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black",
       "Chrome Hearts Cross Patch Flare Jeans Black",
-      "The North Face Chilkat V 400 Waterproof",
+      "The North Face Chilkat V 400 Waterproof"
     ],
+    "shoe": 3
   },
-  // 144
   {
-    gender: "men",
-    weather: ["frost"],
-    style: ["streetwear", "casual", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "streetwear",
+      "casual",
+      "y2k"
+    ],
+    "items": [
       "The North Face McMurdo Parka Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie White",
       "Polar Skate Co. Big Boy Jeans Light Blue",
-      "UGG Men's Adirondack Boot XXV Black",
+      "UGG Men's Adirondack Boot XXV Black"
     ],
+    "shoe": 3
   },
-  // 145
   {
-    gender: "men",
-    weather: ["frost"],
-    style: ["streetwear", "dark", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "casual"
+    ],
+    "items": [
       "The North Face McMurdo Parka Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
       "Polar Skate Co. Big Boy Jeans Washed Black",
-      "The North Face Chilkat V 400 Waterproof",
+      "Sorel Caribou Buff"
     ],
+    "shoe": 3
   },
-  // 146
   {
-    gender: "men",
-    weather: ["frost"],
-    style: ["streetwear", "luxury", "casual", "y2k"],
-    items: [
-      "The North Face McMurdo Parka Black",
+    "gender": "men",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "streetwear",
+      "luxury",
+      "casual",
+      "y2k"
+    ],
+    "items": [
+      "The North Face Himalayan Down Parka Red",
       "Polo Ralph Lauren Cable-Knit Cotton Sweater Navy",
       "Acne Studios 2023M Super Baggy Fit Jeans Dark Blue",
-      "The North Face Chilkat V 400 Waterproof",
+      "Salomon Toundra Pro CSWP Black"
     ],
+    "shoe": 3
   },
-  // 147
   {
-    gender: "men",
-    weather: ["frost"],
-    style: ["oldmoney", "clean", "stockholm", "luxury"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
       "The North Face McMurdo Parka Black",
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Cream",
       "COS Pleated Relaxed-Fit Wide-Leg Trousers Dark Grey",
-      "UGG Men's Adirondack Boot XXV Black",
+      "Sorel Caribou Buff"
     ],
+    "shoe": 3
   },
-  // 148
   {
-    gender: "men",
-    weather: ["frost"],
-    style: ["oldmoney", "clean", "dark", "stockholm"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "dark",
+      "stockholm"
+    ],
+    "items": [
       "Moncler Maya Hooded Short Down Jacket Black",
       "UNIQLO Merino Turtleneck Jumper Black",
       "Levi's 501 Original Dark Indigo",
-      "UGG Men's Adirondack Boot XXV Black",
+      "UGG Men's Adirondack Boot XXV Black"
     ],
+    "shoe": 3
   },
-  // 149
   {
-    gender: "men",
-    weather: ["frost"],
-    style: ["oldmoney", "clean", "stockholm", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "casual"
+    ],
+    "items": [
       "Polo Ralph Lauren Gorham Down Jacket Black",
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Navy",
       "Levi's 501 Original Grey",
-      "UGG Men's Adirondack Boot XXV Black",
+      "The North Face Chilkat V 400 Waterproof"
     ],
+    "shoe": 3
   },
-  // 150
   {
-    gender: "women",
-    weather: ["frost"],
-    style: ["streetwear", "y2k", "dark", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "dark",
+      "casual"
+    ],
+    "items": [
       "Aritzia The Super Puff Shorty cliMATTE Black",
       "Fear of God Essentials Hoodie Heather Grey",
       "Jaded London Woodland Camo Colossus Baggy Jeans",
-      "UGG Women's Adirondack Boot III Black",
+      "UGG Women's Adirondack Boot III Black"
     ],
+    "shoe": 3
   },
-  // 151
   {
-    gender: "women",
-    weather: ["frost"],
-    style: ["streetwear", "y2k", "stockholm"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "stockholm"
+    ],
+    "items": [
       "Aritzia The Super Puff Shorty cliMATTE Black",
       "Brandy Melville Christy Hoodie Grey",
       "Bershka Low-Rise Baggy Barrel Jeans Light Blue",
-      "UGG Women's Adirondack Boot III Black",
+      "Salomon Toundra Pro CSWP Black"
     ],
+    "shoe": 3
   },
-  // 152
   {
-    gender: "women",
-    weather: ["frost"],
-    style: ["streetwear", "casual", "y2k"],
-    items: [
-      "Aritzia The Super Puff Shorty cliMATTE Black",
+    "gender": "women",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "streetwear",
+      "casual",
+      "y2k"
+    ],
+    "items": [
+      "The North Face Women's Himalayan Down Parka Black",
       "adidas Originals Firebird Track Top Red",
       "ARKET Mist Low Rise Baggy Jeans Washed Grey",
-      "UGG Women's Adirondack Boot III Black",
+      "UGG Women's Adirondack Boot III Black"
     ],
+    "shoe": 3
   },
-  // 153
   {
-    gender: "women",
-    weather: ["frost"],
-    style: ["oldmoney", "stockholm", "clean", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "oldmoney",
+      "stockholm",
+      "clean",
+      "casual"
+    ],
+    "items": [
       "Canada Goose Shelburne Parka Black",
       "ASOS DESIGN Fluffy Crew Neck Jumper Grey",
       "Levi's Ribcage Wide Leg Dark Indigo",
-      "UGG Adirondack Boot III Chestnut",
+      "Sorel Caribou Buff"
     ],
+    "shoe": 3
   },
-  // 154
   {
-    gender: "women",
-    weather: ["frost"],
-    style: ["oldmoney", "clean", "stockholm", "luxury"],
-    items: [
-      "Aritzia The Super Puff Long cliMATTE Black",
+    "gender": "women",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
+      "Canada Goose Trillium Parka Navy",
       "UNIQLO Extra Fine Merino Turtleneck White",
       "Levi's Women's 501 Original Medium Wash",
-      "UGG Adirondack Boot III Chestnut",
+      "UGG Adirondack Boot III Chestnut"
     ],
+    "shoe": 3
   },
-  // 155
   {
-    gender: "women",
-    weather: ["frost"],
-    style: ["oldmoney", "luxury", "clean", "dark"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "oldmoney",
+      "luxury",
+      "clean",
+      "dark"
+    ],
+    "items": [
       "Canada Goose Shelburne Parka Black",
       "UNIQLO Women's Merino Turtleneck Jumper Black",
       "Levi's Ribcage Wide Leg Black",
-      "UGG Women's Adirondack Boot III Black",
+      "The North Face Chilkat V 400 Waterproof"
     ],
+    "shoe": 3
   },
-  // 156
   {
-    gender: "men",
-    weather: ["cold", "ice"],
-    style: ["sport", "streetwear", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "Moncler Maya Hooded Short Down Jacket Red",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
       "Fear of God Essentials Fleece Relaxed Sweatpant Heather Grey",
-      "Nike Lunar Force 1 Duckboot Winter White",
+      "Nike Lunar Force 1 Duckboot Winter White"
     ],
+    "shoe": 3
   },
-  // 157
   {
-    gender: "men",
-    weather: ["frost"],
-    style: ["sport", "streetwear"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
       "The North Face McMurdo Parka Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
       "Fear of God Essentials Fleece Relaxed Sweatpant Heather Grey",
-      "UGG Men's Adirondack Boot XXV Black",
+      "UGG Men's Adirondack Boot XXV Black"
     ],
+    "shoe": 3
   },
-  // 158
   {
-    gender: "men",
-    weather: ["deepFrost"],
-    style: ["sport", "streetwear"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
       "Canada Goose Langford Parka Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
       "The North Face Freedom Insulated Pants Black",
-      "UGG Men's Adirondack Boot XXV Black",
+      "The North Face Chilkat V 400 Waterproof",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 159
   {
-    gender: "men",
-    weather: ["cold", "ice"],
-    style: ["sport", "streetwear", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual"
+    ],
+    "items": [
       "The North Face 1996 Retro Nuptse Jacket TNF Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black",
       "Nike Therma-FIT Open Hem Fitness Pants Black",
-      "Nike Lunar Force 1 Duckboot 18 Triple Black",
+      "The North Face Chilkat V 400 Waterproof"
     ],
+    "shoe": 3
   },
-  // 160
   {
-    gender: "men",
-    weather: ["frost"],
-    style: ["sport", "streetwear"],
-    items: [
-      "The North Face McMurdo Parka Black",
+    "gender": "men",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
+      "The North Face Himalayan Down Parka Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black",
       "Nike Therma-FIT Open Hem Fitness Pants Black",
-      "UGG Men's Adirondack Boot XXV Black",
+      "Salomon Toundra Pro CSWP Black"
     ],
+    "shoe": 3
   },
-  // 161
   {
-    gender: "men",
-    weather: ["deepFrost"],
-    style: ["sport", "streetwear"],
-    items: [
-      "Canada Goose Langford Parka Black",
+    "gender": "men",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
+      "The North Face McMurdo Parka Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black",
-      "The North Face Freedom Insulated Pants Black",
-      "UGG Men's Adirondack Boot XXV Black",
+      "Patagonia Insulated Powder Town Pants Black",
+      "Salomon Toundra Pro CSWP Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 162
   {
-    gender: "men",
-    weather: ["cold", "ice"],
-    style: ["sport", "streetwear", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "The North Face Quantum RDS Down Nuptse Jacket Silver Grey",
       "Nike Therma-FIT Hooded Fitness Pullover Black",
       "Polo Ralph Lauren Double-Knit Jogger Grey",
-      "Nike Lunar Force 1 Duckboot Winter White",
+      "Salomon Toundra Pro CSWP Black"
     ],
+    "shoe": 3
   },
-  // 163
   {
-    gender: "men",
-    weather: ["frost"],
-    style: ["sport", "streetwear"],
-    items: [
-      "The North Face McMurdo Parka Black",
+    "gender": "men",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
+      "Polo Ralph Lauren Gorham Down Jacket Black",
       "Nike Therma-FIT Hooded Fitness Pullover Black",
       "Polo Ralph Lauren Double-Knit Jogger Grey",
-      "UGG Men's Adirondack Boot XXV Black",
+      "The North Face Chilkat V 400 Waterproof"
     ],
+    "shoe": 3
   },
-  // 164
   {
-    gender: "men",
-    weather: ["deepFrost"],
-    style: ["sport", "streetwear"],
-    items: [
-      "Canada Goose Langford Parka Black",
+    "gender": "men",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
+      "Canada Goose Emory Parka Navy",
       "Nike Therma-FIT Hooded Fitness Pullover Black",
-      "The North Face Freedom Insulated Pants Black",
+      "Columbia Bugaboo IV Pants Black",
       "UGG Men's Adirondack Boot XXV Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 165
   {
-    gender: "women",
-    weather: ["cold", "ice"],
-    style: ["sport", "streetwear", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "The North Face Women's 1996 Retro Nuptse Jacket Black",
       "adidas Originals Firebird Track Top Red",
       "Nike One Therma-FIT Mid-Rise Wide-Leg Pants Black",
-      "UGG Women's Adirondack Boot III Black",
+      "UGG Women's Adirondack Boot III Black"
     ],
+    "shoe": 3
   },
-  // 166
   {
-    gender: "women",
-    weather: ["frost"],
-    style: ["sport", "streetwear"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
       "Aritzia The Super Puff Long cliMATTE Black",
       "adidas Originals Firebird Track Top Red",
       "Nike One Therma-FIT Mid-Rise Wide-Leg Pants Black",
-      "UGG Women's Adirondack Boot III Black",
+      "The North Face Chilkat V 400 Waterproof"
     ],
+    "shoe": 3
   },
-  // 167
   {
-    gender: "women",
-    weather: ["deepFrost"],
-    style: ["sport", "streetwear"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
       "Canada Goose Shelburne Parka Black",
       "adidas Originals Firebird Track Top Red",
       "The North Face Freedom Insulated Pants Black",
-      "UGG Women's Adirondack Boot III Black",
+      "The North Face Chilkat V 400 Waterproof",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 168
   {
-    gender: "women",
-    weather: ["cold", "ice"],
-    style: ["sport", "streetwear", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual"
+    ],
+    "items": [
       "Aritzia The Super Puff Shorty cliMATTE Black",
       "Nike Sportswear Phoenix Fleece Oversized Full-Zip Hoodie Grey",
       "Nike Sportswear Phoenix Fleece Wide-Leg Grey",
-      "Columbia Moritza Shield Omni-Heat",
+      "Columbia Moritza Shield Omni-Heat"
     ],
+    "shoe": 3
   },
-  // 169
   {
-    gender: "women",
-    weather: ["frost"],
-    style: ["sport", "streetwear"],
-    items: [
-      "Aritzia The Super Puff Long cliMATTE Black",
+    "gender": "women",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
+      "The North Face Women's Himalayan Down Parka Black",
       "Nike Sportswear Phoenix Fleece Oversized Full-Zip Hoodie Grey",
       "Nike Sportswear Phoenix Fleece Wide-Leg Grey",
-      "UGG Women's Adirondack Boot III Black",
+      "Salomon Toundra Pro CSWP Black"
     ],
+    "shoe": 3
   },
-  // 170
   {
-    gender: "women",
-    weather: ["deepFrost"],
-    style: ["sport", "streetwear"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
       "Aritzia The Super Puff Long cliMATTE Black",
       "Nike Sportswear Phoenix Fleece Oversized Full-Zip Hoodie Grey",
-      "The North Face Freedom Insulated Pants Black",
-      "UGG Women's Adirondack Boot III Black",
+      "Patagonia Insulated Powder Town Pants Black",
+      "Salomon Toundra Pro CSWP Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
   },
-  // 171
   {
-    gender: "women",
-    weather: ["cold", "ice"],
-    style: ["sport", "streetwear", "y2k"],
-    items: [
-      "Aritzia The Super Puff Shorty cliMATTE Black",
+    "gender": "women",
+    "weather": [
+      "cold",
+      "ice"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
+      "The North Face Women's Arctic Parka Black",
       "Brandy Melville Christy Hoodie Grey",
       "Brandy Melville Rosa Sweatpants Grey",
-      "UGG Women's Adirondack Boot III Black",
+      "The North Face Chilkat V 400 Waterproof"
     ],
+    "shoe": 3
   },
-  // 172
   {
-    gender: "women",
-    weather: ["frost"],
-    style: ["sport", "streetwear"],
-    items: [
-      "Aritzia The Super Puff Long cliMATTE Black",
+    "gender": "women",
+    "weather": [
+      "frost"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
+      "The North Face Women's Arctic Parka Black",
       "Brandy Melville Christy Hoodie Grey",
       "Brandy Melville Rosa Sweatpants Grey",
-      "UGG Women's Adirondack Boot III Black",
+      "UGG Women's Adirondack Boot III Black"
     ],
+    "shoe": 3
   },
-  // 173
   {
-    gender: "women",
-    weather: ["deepFrost"],
-    style: ["sport", "streetwear"],
-    items: [
-      "Canada Goose Shelburne Parka Black",
+    "gender": "women",
+    "weather": [
+      "deepFrost"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
+      "Canada Goose Trillium Parka Navy",
       "Brandy Melville Christy Hoodie Grey",
-      "The North Face Freedom Insulated Pants Black",
+      "Columbia Bugaboo Omni-Heat Pants Black",
       "UGG Women's Adirondack Boot III Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок. Проверь, не тесно ли двигаться в нескольких слоях.",
+    "shoe": 3
   },
-  // 174
   {
-    gender: "men",
-    weather: ["severe"],
-    style: ["streetwear", "dark", "y2k"],
-    items: [
-      "Canada Goose Langford Parka Black",
-      "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Men's Adirondack Boot XXV Black",
-      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+    "gender": "men",
+    "weather": [
+      "severe"
     ],
-  },
-  // 175
-  {
-    gender: "men",
-    weather: ["severe"],
-    style: ["sport", "streetwear", "y2k", "casual"],
-    items: [
-      "Canada Goose Expedition Parka Black",
-      "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Men's Adirondack Boot XXV Black",
-      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+    "style": [
+      "streetwear",
+      "dark",
+      "y2k"
     ],
-  },
-  // 176
-  {
-    gender: "men",
-    weather: ["severe"],
-    style: ["sport", "streetwear", "y2k", "dark"],
-    items: [
-      "Canada Goose Snow Mantra Parka Black",
-      "Nike Therma-FIT Hooded Fitness Pullover Black",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Men's Adirondack Boot XXV Black",
-      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
-    ],
-  },
-  // 177
-  {
-    gender: "men",
-    weather: ["severe"],
-    style: ["oldmoney", "clean", "stockholm", "casual", "luxury"],
-    items: [
-      "Canada Goose Langford Parka Black",
-      "Polo Ralph Lauren Cable-Knit Cotton Sweater Navy",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Men's Adirondack Boot XXV Black",
-      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
-    ],
-  },
-  // 178
-  {
-    gender: "men",
-    weather: ["severe"],
-    style: ["oldmoney", "clean", "dark", "luxury", "casual"],
-    items: [
-      "Canada Goose Expedition Parka Black",
-      "UNIQLO Merino Turtleneck Jumper Black",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Men's Adirondack Boot XXV Black",
-      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
-    ],
-  },
-  // 179
-  {
-    gender: "men",
-    weather: ["severe"],
-    style: ["oldmoney", "clean", "stockholm", "luxury"],
-    items: [
-      "Canada Goose Snow Mantra Parka Black",
-      "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Navy",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Men's Adirondack Boot XXV Black",
-      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
-    ],
-  },
-  // 180
-  {
-    gender: "men",
-    weather: ["severe"],
-    style: ["sport", "streetwear", "casual", "y2k"],
-    items: [
-      "Canada Goose Langford Parka Black",
-      "Nike Sportswear Club Fleece Pullover Hoodie Grey",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Men's Adirondack Boot XXV Black",
-      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
-    ],
-  },
-  // 181
-  {
-    gender: "men",
-    weather: ["severe"],
-    style: ["dark", "luxury", "streetwear", "stockholm"],
-    items: [
-      "Canada Goose Expedition Parka Black",
-      "Louis Vuitton Monogram Jacquard Sweater Black",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Men's Adirondack Boot XXV Black",
-      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
-    ],
-  },
-  // 182
-  {
-    gender: "men",
-    weather: ["extreme"],
-    style: ["streetwear", "dark", "y2k"],
-    items: [
+    "items": [
       "Canada Goose Expedition Parka Black",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black",
       "RefrigiWear Iron-Tuff Bib Overalls",
-      "UGG Men's Adirondack Boot XXV Black",
+      "Baffin Impact Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли.",
+    "shoe": 3
   },
-  // 183
   {
-    gender: "men",
-    weather: ["extreme"],
-    style: ["sport", "streetwear", "y2k", "casual"],
-    items: [
-      "Canada Goose Snow Mantra Parka Black",
+    "gender": "men",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Snow Mantra Parka Red",
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
-      "RefrigiWear Iron-Tuff Bib Overalls",
-      "UGG Men's Adirondack Boot XXV Black",
+      "Canada Goose Tundra Pant Black",
+      "Salomon Toundra Pro CSWP Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
   },
-  // 184
   {
-    gender: "men",
-    weather: ["extreme"],
-    style: ["sport", "streetwear", "y2k", "dark"],
-    items: [
-      "Canada Goose Expedition Parka Black",
+    "gender": "men",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k",
+      "dark",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Navy",
       "Nike Therma-FIT Hooded Fitness Pullover Black",
-      "RefrigiWear Iron-Tuff Bib Overalls",
+      "Canada Goose Tundra Pant Navy",
       "UGG Men's Adirondack Boot XXV Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок.",
+    "shoe": 3
   },
-  // 185
   {
-    gender: "men",
-    weather: ["extreme"],
-    style: ["oldmoney", "clean", "stockholm", "casual", "luxury"],
-    items: [
-      "Canada Goose Snow Mantra Parka Black",
+    "gender": "men",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Black",
       "Polo Ralph Lauren Cable-Knit Cotton Sweater Navy",
       "RefrigiWear Iron-Tuff Bib Overalls",
-      "UGG Men's Adirondack Boot XXV Black",
+      "Baffin Impact Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли.",
+    "shoe": 3
   },
-  // 186
   {
-    gender: "men",
-    weather: ["extreme"],
-    style: ["oldmoney", "clean", "dark", "luxury", "casual"],
-    items: [
-      "Canada Goose Expedition Parka Black",
-      "UNIQLO Merino Turtleneck Jumper Black",
-      "RefrigiWear Iron-Tuff Bib Overalls",
-      "UGG Men's Adirondack Boot XXV Black",
-      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+    "gender": "men",
+    "weather": [
+      "severe"
     ],
-  },
-  // 187
-  {
-    gender: "men",
-    weather: ["extreme"],
-    style: ["oldmoney", "clean", "stockholm", "luxury"],
-    items: [
+    "style": [
+      "oldmoney",
+      "clean",
+      "dark",
+      "luxury",
+      "casual"
+    ],
+    "items": [
       "Canada Goose Snow Mantra Parka Black",
+      "UNIQLO Merino Turtleneck Jumper Black",
+      "Canada Goose Tundra Pant Black",
+      "Salomon Toundra Pro CSWP Black",
+      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
+    ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
+  },
+  {
+    "gender": "men",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Navy",
       "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Navy",
-      "RefrigiWear Iron-Tuff Bib Overalls",
+      "Canada Goose Tundra Pant Navy",
       "UGG Men's Adirondack Boot XXV Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок.",
+    "shoe": 3
   },
-  // 188
   {
-    gender: "men",
-    weather: ["extreme"],
-    style: ["sport", "streetwear", "casual", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual",
+      "y2k"
+    ],
+    "items": [
       "Canada Goose Expedition Parka Black",
       "Nike Sportswear Club Fleece Pullover Hoodie Grey",
       "RefrigiWear Iron-Tuff Bib Overalls",
-      "UGG Men's Adirondack Boot XXV Black",
+      "Baffin Impact Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли.",
+    "shoe": 3
   },
-  // 189
   {
-    gender: "men",
-    weather: ["extreme"],
-    style: ["dark", "luxury", "streetwear", "stockholm"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "dark",
+      "luxury",
+      "streetwear",
+      "stockholm"
+    ],
+    "items": [
       "Canada Goose Snow Mantra Parka Black",
       "Louis Vuitton Monogram Jacquard Sweater Black",
+      "Canada Goose Tundra Pant Black",
+      "Salomon Toundra Pro CSWP Black",
+      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
+    ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
+  },
+  {
+    "gender": "men",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "y2k"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Black",
+      "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black",
       "RefrigiWear Iron-Tuff Bib Overalls",
+      "Baffin Impact Black",
+      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
+    ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли.",
+    "shoe": 3
+  },
+  {
+    "gender": "men",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Snow Mantra Parka Red",
+      "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
+      "Canada Goose Tundra Pant Black",
+      "Salomon Toundra Pro CSWP Black",
+      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
+    ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
+  },
+  {
+    "gender": "men",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k",
+      "dark",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Navy",
+      "Nike Therma-FIT Hooded Fitness Pullover Black",
+      "Canada Goose Tundra Pant Navy",
       "UGG Men's Adirondack Boot XXV Black",
       "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок.",
+    "shoe": 3
   },
-  // 190
   {
-    gender: "women",
-    weather: ["severe"],
-    style: ["streetwear", "dark", "y2k"],
-    items: [
-      "Aritzia The Super Puff Long cliMATTE Black",
+    "gender": "men",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Black",
+      "Polo Ralph Lauren Cable-Knit Cotton Sweater Navy",
+      "RefrigiWear Iron-Tuff Bib Overalls",
+      "Baffin Impact Black",
+      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
+    ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли.",
+    "shoe": 3
+  },
+  {
+    "gender": "men",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "dark",
+      "luxury",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Snow Mantra Parka Black",
+      "UNIQLO Merino Turtleneck Jumper Black",
+      "Canada Goose Tundra Pant Black",
+      "Salomon Toundra Pro CSWP Black",
+      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
+    ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
+  },
+  {
+    "gender": "men",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Navy",
+      "Polo Ralph Lauren Estate-Rib Quarter-Zip Pullover Navy",
+      "Canada Goose Tundra Pant Navy",
+      "UGG Men's Adirondack Boot XXV Black",
+      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
+    ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок.",
+    "shoe": 3
+  },
+  {
+    "gender": "men",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual",
+      "y2k"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Black",
+      "Nike Sportswear Club Fleece Pullover Hoodie Grey",
+      "RefrigiWear Iron-Tuff Bib Overalls",
+      "Baffin Impact Black",
+      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
+    ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли.",
+    "shoe": 3
+  },
+  {
+    "gender": "men",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "dark",
+      "luxury",
+      "streetwear",
+      "stockholm"
+    ],
+    "items": [
+      "Canada Goose Snow Mantra Parka Black",
+      "Louis Vuitton Monogram Jacquard Sweater Black",
+      "Canada Goose Tundra Pant Black",
+      "Salomon Toundra Pro CSWP Black",
+      "UNIQLO HEATTECH Ultra Warm Crew Neck T-Shirt",
+      "UNIQLO HEATTECH Ultra Warm Thermal Tights Black"
+    ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
+  },
+  {
+    "gender": "women",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "y2k"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Black",
       "UNIQLO Sweat Pullover Hoodie Grey",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Women's Adirondack Boot III Black",
+      "RefrigiWear Women's Iron-Tuff Bib Overalls",
+      "Baffin Impact Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли.",
+    "shoe": 3
   },
-  // 191
   {
-    gender: "women",
-    weather: ["severe"],
-    style: ["sport", "streetwear", "y2k", "casual"],
-    items: [
-      "Canada Goose Women's Expedition Parka Tonal Disc Black",
+    "gender": "women",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Snow Mantra Parka Red",
       "Nike Sportswear Phoenix Fleece Oversized Full-Zip Hoodie Grey",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Women's Adirondack Boot III Black",
+      "Canada Goose Tundra Pant Black",
+      "Salomon Toundra Pro CSWP Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
   },
-  // 192
   {
-    gender: "women",
-    weather: ["severe"],
-    style: ["sport", "streetwear", "y2k", "dark"],
-    items: [
-      "Canada Goose Snow Mantra Parka Black",
+    "gender": "women",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k",
+      "dark",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Navy",
       "adidas Originals Firebird Track Top Red",
-      "Canada Goose Tundra Cargo Pant Black",
+      "Canada Goose Tundra Pant Navy",
       "UGG Women's Adirondack Boot III Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок.",
+    "shoe": 3
   },
-  // 193
   {
-    gender: "women",
-    weather: ["severe"],
-    style: ["oldmoney", "clean", "stockholm", "casual", "luxury"],
-    items: [
-      "Aritzia The Super Puff Long cliMATTE Black",
+    "gender": "women",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Black",
       "ASOS DESIGN Fluffy Crew Neck Jumper Grey",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Women's Adirondack Boot III Black",
+      "RefrigiWear Women's Iron-Tuff Bib Overalls",
+      "Baffin Impact Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли.",
+    "shoe": 3
   },
-  // 194
   {
-    gender: "women",
-    weather: ["severe"],
-    style: ["oldmoney", "clean", "dark", "luxury", "casual"],
-    items: [
-      "Canada Goose Women's Expedition Parka Tonal Disc Black",
-      "UNIQLO Women's Merino Turtleneck Jumper Black",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Women's Adirondack Boot III Black",
-      "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+    "gender": "women",
+    "weather": [
+      "severe"
     ],
-  },
-  // 195
-  {
-    gender: "women",
-    weather: ["severe"],
-    style: ["oldmoney", "clean", "stockholm", "luxury"],
-    items: [
+    "style": [
+      "oldmoney",
+      "clean",
+      "dark",
+      "luxury",
+      "casual"
+    ],
+    "items": [
       "Canada Goose Snow Mantra Parka Black",
+      "UNIQLO Women's Merino Turtleneck Jumper Black",
+      "Canada Goose Tundra Pant Black",
+      "Salomon Toundra Pro CSWP Black",
+      "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
+    ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
+  },
+  {
+    "gender": "women",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Navy",
       "H&M Rib-Knit Jumper Dark Grey",
-      "Canada Goose Tundra Cargo Pant Black",
+      "Canada Goose Tundra Pant Navy",
       "UGG Women's Adirondack Boot III Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок.",
+    "shoe": 3
   },
-  // 196
   {
-    gender: "women",
-    weather: ["severe"],
-    style: ["sport", "streetwear", "casual", "y2k"],
-    items: [
-      "Aritzia The Super Puff Long cliMATTE Black",
+    "gender": "women",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual",
+      "y2k"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Black",
       "Fear of God Essentials Hoodie Heather Grey",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Women's Adirondack Boot III Black",
+      "RefrigiWear Women's Iron-Tuff Bib Overalls",
+      "Baffin Impact Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли.",
+    "shoe": 3
   },
-  // 197
   {
-    gender: "women",
-    weather: ["severe"],
-    style: ["dark", "luxury", "streetwear", "stockholm"],
-    items: [
-      "Canada Goose Women's Expedition Parka Tonal Disc Black",
+    "gender": "women",
+    "weather": [
+      "severe"
+    ],
+    "style": [
+      "dark",
+      "luxury",
+      "streetwear",
+      "stockholm"
+    ],
+    "items": [
+      "Canada Goose Snow Mantra Parka Black",
       "UNIQLO Extra Fine Merino Turtleneck White",
-      "Canada Goose Tundra Cargo Pant Black",
-      "UGG Women's Adirondack Boot III Black",
+      "Canada Goose Tundra Pant Black",
+      "Salomon Toundra Pro CSWP Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
   },
-  // 198
   {
-    gender: "women",
-    weather: ["extreme"],
-    style: ["streetwear", "dark", "y2k"],
-    items: [
-      "Canada Goose Women's Expedition Parka Tonal Disc Black",
+    "gender": "women",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "y2k"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Black",
       "UNIQLO Sweat Pullover Hoodie Grey",
       "RefrigiWear Women's Iron-Tuff Bib Overalls",
-      "UGG Women's Adirondack Boot III Black",
+      "Baffin Impact Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли.",
+    "shoe": 3
   },
-  // 199
   {
-    gender: "women",
-    weather: ["extreme"],
-    style: ["sport", "streetwear", "y2k", "casual"],
-    items: [
-      "Canada Goose Snow Mantra Parka Black",
+    "gender": "women",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Snow Mantra Parka Red",
       "Nike Sportswear Phoenix Fleece Oversized Full-Zip Hoodie Grey",
-      "RefrigiWear Women's Iron-Tuff Bib Overalls",
-      "UGG Women's Adirondack Boot III Black",
+      "Canada Goose Tundra Pant Black",
+      "Salomon Toundra Pro CSWP Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
   },
-  // 200
   {
-    gender: "women",
-    weather: ["extreme"],
-    style: ["sport", "streetwear", "y2k", "dark"],
-    items: [
-      "Canada Goose Women's Expedition Parka Tonal Disc Black",
+    "gender": "women",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k",
+      "dark",
+      "casual"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Navy",
       "adidas Originals Firebird Track Top Red",
-      "RefrigiWear Women's Iron-Tuff Bib Overalls",
+      "Canada Goose Tundra Pant Navy",
       "UGG Women's Adirondack Boot III Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок.",
+    "shoe": 3
   },
-  // 201
   {
-    gender: "women",
-    weather: ["extreme"],
-    style: ["oldmoney", "clean", "stockholm", "casual", "luxury"],
-    items: [
-      "Canada Goose Snow Mantra Parka Black",
+    "gender": "women",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Black",
       "ASOS DESIGN Fluffy Crew Neck Jumper Grey",
       "RefrigiWear Women's Iron-Tuff Bib Overalls",
-      "UGG Women's Adirondack Boot III Black",
+      "Baffin Impact Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли.",
+    "shoe": 3
   },
-  // 202
   {
-    gender: "women",
-    weather: ["extreme"],
-    style: ["oldmoney", "clean", "dark", "luxury", "casual"],
-    items: [
-      "Canada Goose Women's Expedition Parka Tonal Disc Black",
-      "UNIQLO Women's Merino Turtleneck Jumper Black",
-      "RefrigiWear Women's Iron-Tuff Bib Overalls",
-      "UGG Women's Adirondack Boot III Black",
-      "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+    "gender": "women",
+    "weather": [
+      "extreme"
     ],
-  },
-  // 203
-  {
-    gender: "women",
-    weather: ["extreme"],
-    style: ["oldmoney", "clean", "stockholm", "luxury"],
-    items: [
+    "style": [
+      "oldmoney",
+      "clean",
+      "dark",
+      "luxury",
+      "casual"
+    ],
+    "items": [
       "Canada Goose Snow Mantra Parka Black",
+      "UNIQLO Women's Merino Turtleneck Jumper Black",
+      "Canada Goose Tundra Pant Black",
+      "Salomon Toundra Pro CSWP Black",
+      "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
+    ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
+  },
+  {
+    "gender": "women",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "luxury"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Navy",
       "H&M Rib-Knit Jumper Dark Grey",
-      "RefrigiWear Women's Iron-Tuff Bib Overalls",
+      "Canada Goose Tundra Pant Navy",
       "UGG Women's Adirondack Boot III Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Тёмно-синий верх мягче чёрного. Сохрани прямую линию брюк без лишних складок.",
+    "shoe": 3
   },
-  // 204
   {
-    gender: "women",
-    weather: ["extreme"],
-    style: ["sport", "streetwear", "casual", "y2k"],
-    items: [
-      "Canada Goose Women's Expedition Parka Tonal Disc Black",
+    "gender": "women",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual",
+      "y2k"
+    ],
+    "items": [
+      "Canada Goose Expedition Parka Black",
       "Fear of God Essentials Hoodie Heather Grey",
       "RefrigiWear Women's Iron-Tuff Bib Overalls",
-      "UGG Women's Adirondack Boot III Black",
+      "Baffin Impact Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Собери прямую линию низа. Край брючины должен закрывать голенище, но не касаться земли.",
+    "shoe": 3
   },
-  // 205
   {
-    gender: "women",
-    weather: ["extreme"],
-    style: ["dark", "luxury", "streetwear", "stockholm"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "extreme"
+    ],
+    "style": [
+      "dark",
+      "luxury",
+      "streetwear",
+      "stockholm"
+    ],
+    "items": [
       "Canada Goose Snow Mantra Parka Black",
       "UNIQLO Extra Fine Merino Turtleneck White",
-      "RefrigiWear Women's Iron-Tuff Bib Overalls",
-      "UGG Women's Adirondack Boot III Black",
+      "Canada Goose Tundra Pant Black",
+      "Salomon Toundra Pro CSWP Black",
       "UNIQLO Women's HEATTECH Ultra Warm Crew Neck T-Shirt",
-      "UNIQLO HEATTECH Ultra Warm Leggings",
+      "UNIQLO HEATTECH Ultra Warm Leggings"
     ],
+    "note": "Оставь капюшон и плечи свободными. Проверь, что средний слой не сдавлен под паркой.",
+    "shoe": 3
   },
-  // 206
   {
-    gender: "women",
-    weather: ["cool", "fresh"],
-    style: ["sport", "streetwear"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cool",
+      "fresh"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
       "UNIQLO BLOCKTECH Parka Black",
       "adidas Originals Firebird Track Top Red",
       "adidas Originals Firebird Track Pants Black",
-      "Puma Speedcat OG For All Time Red White",
+      "Puma Speedcat OG For All Time Red White"
     ],
+    "shoe": 3
   },
-  // 207
   {
-    gender: "women",
-    weather: ["cool", "fresh"],
-    style: ["sport", "streetwear", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "cool",
+      "fresh"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual"
+    ],
+    "items": [
       "UNIQLO BLOCKTECH Parka Black",
       "Nike Sportswear Phoenix Fleece Oversized Full-Zip Hoodie Grey",
       "Nike Sportswear Phoenix Fleece Wide-Leg Grey",
-      "New Balance 530 White Silver",
+      "ASICS GEL-TERRAIN GTX White Pure Silver"
     ],
+    "note": "Серебристые вставки продолжают серый флис. Дай широким штанинам слегка накрыть кроссовки.",
+    "shoe": 3
   },
-  // 208
   {
-    gender: "women",
-    weather: ["cool"],
-    style: ["dark", "luxury", "oldmoney"],
-    items: [
-      "Mango Double Breasted Wool Coat Black",
+    "gender": "women",
+    "weather": [
+      "cool"
+    ],
+    "style": [
+      "dark",
+      "luxury",
+      "oldmoney"
+    ],
+    "items": [
+      "Aritzia The Super Puff Mid cliMATTE Black",
       "UNIQLO Women's Merino Turtleneck Jumper Black",
       "Levi's Ribcage Wide Leg Black",
       "Toteme The Wide Shaft Boot Black",
-      "Hermès Kelly 20 Black",
+      "Hermès Kelly 20 Black"
     ],
+    "shoe": 3
   },
-  // 209
   {
-    gender: "men",
-    weather: ["fresh", "mild"],
-    style: ["sport", "streetwear"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "sport",
+      "streetwear"
+    ],
+    "items": [
       "Nike Therma-FIT Hooded Fitness Pullover Black",
       "Nike Therma-FIT Open Hem Fitness Pants Black",
-      "Nike NOCTA Hot Step Air Terra Triple Black",
+      "ASICS GT-2160 Black Granite"
     ],
+    "note": "Чёрная сетка и рельефная подошва поддерживают спортивную линию брюк.",
+    "shoe": 2
   },
-  // 210
   {
-    gender: "men",
-    weather: ["fresh", "mild"],
-    style: ["sport", "streetwear", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "fresh",
+      "mild"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual"
+    ],
+    "items": [
       "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
       "Polo Ralph Lauren Double-Knit Jogger Grey",
-      "New Balance 530 White Silver",
+      "New Balance 2002RX GORE-TEX Grey Black"
     ],
+    "note": "Серые панели продолжают цвет костюма, чёрная подошва очерчивает силуэт.",
+    "shoe": 2
   },
-  // 211
   {
-    gender: "men",
-    weather: ["warm"],
-    style: ["dark", "streetwear", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "warm"
+    ],
+    "style": [
+      "dark",
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "UNIQLO U Crew Neck T-Shirt Black",
       "Bershka Super Baggy Jeans Black",
-      "Nike Air Force 1 Low '07 Black",
+      "Nike Air Force 1 Low '07 Black"
     ],
+    "shoe": 2
   },
-  // 212
   {
-    gender: "men",
-    weather: ["warm", "hot", "heat"],
-    style: ["sport", "streetwear", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "warm",
+      "hot",
+      "heat"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "Nike Dri-FIT Legend Fitness T-Shirt White",
       "Nike Dri-FIT DNA Basketball Shorts Black",
-      "Nike Air Force 1 Low '07 White Black Pebbled Leather",
+      "Nike Air Force 1 Low '07 White Black Pebbled Leather"
     ],
+    "shoe": 2
   },
-  // 213
   {
-    gender: "men",
-    weather: ["warm", "hot", "heat"],
-    style: ["sport", "streetwear", "casual"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "warm",
+      "hot",
+      "heat"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual"
+    ],
+    "items": [
       "UNIQLO AIRism Cotton Oversized Crew Neck T-Shirt White",
       "Nike Dri-FIT DNA Basketball Shorts Black",
-      "New Balance 550 White Grey",
+      "New Balance 550 White Grey"
     ],
+    "shoe": 2
   },
-  // 214
   {
-    gender: "women",
-    weather: ["warm", "hot", "heat"],
-    style: ["sport", "streetwear", "casual"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "warm",
+      "hot",
+      "heat"
+    ],
+    "style": [
+      "sport",
+      "streetwear",
+      "casual"
+    ],
+    "items": [
       "Nike One Classic Dri-FIT Short-Sleeve Top White",
       "Nike Pro 3″ Shorts Black",
-      "New Balance 530 White Silver",
+      "New Balance 530 White Silver"
     ],
+    "shoe": 2
   },
-  // 215
   {
-    gender: "women",
-    weather: ["hot", "heat"],
-    style: ["dark", "luxury", "y2k"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "hot",
+      "heat"
+    ],
+    "style": [
+      "dark",
+      "luxury",
+      "y2k"
+    ],
+    "items": [
       "SKIMS Cotton Rib Tank Soot",
       "Zara Mini Skirt Black",
       "Aeyde Uma Black",
-      "Saint Laurent Le 5 à 7 Black",
+      "Saint Laurent Le 5 à 7 Black"
     ],
+    "shoe": 2
   },
-  // 216
   {
-    gender: "women",
-    weather: ["heat"],
-    style: ["oldmoney", "clean", "luxury", "stockholm"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "heat"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "luxury",
+      "stockholm"
+    ],
+    "items": [
       "Polo Ralph Lauren Skinny Fit Mesh Polo Shirt Black",
       "Zara Tie-Belt Bermuda Shorts White",
       "G.H.Bass Whitney Weejuns Black",
-      "Hermès H Belt Black Gold",
+      "Hermès H Belt Black Gold"
     ],
+    "shoe": 2
   },
-  // 217
   {
-    gender: "women",
-    weather: ["heat"],
-    style: ["oldmoney", "clean", "luxury", "stockholm"],
-    items: [
+    "gender": "women",
+    "weather": [
+      "heat"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "luxury",
+      "stockholm"
+    ],
+    "items": [
       "House of CB The Balconette Woven Corset Top Ivory",
       "Zara Tie-Belt Bermuda Shorts White",
       "Hermès Oran Blanc",
-      "Chanel Coco Handle Small White Caviar",
+      "Chanel Coco Handle Small White Caviar"
     ],
+    "shoe": 2
   },
-  // 218
   {
-    gender: "men",
-    weather: ["heat"],
-    style: ["oldmoney", "clean", "stockholm", "casual", "luxury"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "heat"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "casual",
+      "luxury"
+    ],
+    "items": [
       "Polo Ralph Lauren Classic Fit Mesh Polo Navy",
       "Polo Ralph Lauren Polo Prepster Stretch Chino Short Khaki",
-      "adidas Handball Spezial Collegiate Navy / Clear Sky / Gum",
+      "adidas Handball Spezial Collegiate Navy / Clear Sky / Gum"
     ],
+    "shoe": 2
   },
-  // 219
   {
-    gender: "men",
-    weather: ["heat"],
-    style: ["oldmoney", "clean", "stockholm", "casual", "luxury"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "heat"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "casual",
+      "luxury"
+    ],
+    "items": [
       "Polo Ralph Lauren Classic Fit Mesh Polo Shirt Black",
       "UNIQLO Linen Blend Relaxed Pants Beige",
-      "adidas Samba OG Black Gum",
+      "adidas Samba OG Black Gum"
     ],
+    "shoe": 2
   },
-  // 220
   {
-    gender: "men",
-    weather: ["heat"],
-    style: ["oldmoney", "clean", "stockholm", "casual", "luxury"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "heat"
+    ],
+    "style": [
+      "oldmoney",
+      "clean",
+      "stockholm",
+      "casual",
+      "luxury"
+    ],
+    "items": [
       "Polo Ralph Lauren Classic Fit Oxford Shirt Blue",
       "Polo Ralph Lauren Polo Prepster Stretch Chino Short Khaki",
-      "Common Projects Original Achilles Low White",
+      "Common Projects Original Achilles Low White"
     ],
+    "shoe": 2
   },
-  // 221
   {
-    gender: "men",
-    weather: ["heat"],
-    style: ["dark", "streetwear", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "heat"
+    ],
+    "style": [
+      "dark",
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "Polo Ralph Lauren Custom Slim Fit Jersey T-Shirt Black",
       "Levi's 468 Loose Shorts Black",
-      "Nike Air Force 1 Low '07 Black",
+      "Nike Air Force 1 Low '07 Black"
     ],
+    "shoe": 2
   },
-  // 222
   {
-    gender: "men",
-    weather: ["heat"],
-    style: ["dark", "streetwear", "y2k"],
-    items: [
+    "gender": "men",
+    "weather": [
+      "heat"
+    ],
+    "style": [
+      "dark",
+      "streetwear",
+      "y2k"
+    ],
+    "items": [
       "UNIQLO U Crew Neck T-Shirt Black",
       "Levi's 468 Loose Shorts Black",
-      "Nike NOCTA Hot Step Air Terra Triple Black",
+      "Nike NOCTA Hot Step Air Terra Triple Black"
     ],
+    "shoe": 2
   },
+  {
+    "gender": "men",
+    "weather": [
+      "cold"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "luxury",
+      "y2k"
+    ],
+    "note": "Для мокрого асфальта. Высокий чёрный ботинок подхватывает цвет куртки.",
+    "items": [
+      "Burberry Hooded Puffer Jacket Black",
+      "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Black",
+      "Chrome Hearts Cross Patch Flare Jeans Black",
+      "Nike ACG Zoom Gaiadome GORE-TEX Black"
+    ],
+    "minTemp": 1,
+    "shoe": 3
+  },
+  {
+    "gender": "men",
+    "weather": [
+      "cold"
+    ],
+    "style": [
+      "streetwear",
+      "dark",
+      "casual"
+    ],
+    "items": [
+      "The North Face 1996 Retro Nuptse Jacket TNF Black",
+      "Polo Ralph Lauren Double-Knit Full-Zip Hoodie Grey",
+      "Polar Skate Co. Big Boy Jeans Washed Black",
+      "Salomon X Ultra 360 Mid GORE-TEX Black"
+    ],
+    "minTemp": 1,
+    "note": "Для мокрого асфальта. Высокий чёрный ботинок подхватывает цвет куртки.",
+    "shoe": 3
+  },
+  {
+    "gender": "women",
+    "weather": [
+      "cold"
+    ],
+    "style": [
+      "streetwear",
+      "y2k",
+      "dark",
+      "casual"
+    ],
+    "items": [
+      "The North Face Women's 1996 Retro Nuptse Jacket Black",
+      "Fear of God Essentials Hoodie Heather Grey",
+      "Jaded London Woodland Camo Colossus Baggy Jeans",
+      "Salomon X Ultra 360 Mid GORE-TEX Black"
+    ],
+    "minTemp": 1,
+    "note": "Для мокрого асфальта. Высокий чёрный ботинок подхватывает цвет куртки.",
+    "shoe": 3
+  },
+  {
+    "gender": "women",
+    "weather": [
+      "cold"
+    ],
+    "style": [
+      "streetwear",
+      "casual",
+      "y2k"
+    ],
+    "items": [
+      "The North Face Women's 1996 Retro Nuptse Jacket Black",
+      "adidas Originals Firebird Track Top Red",
+      "ARKET Mist Low Rise Baggy Jeans Washed Grey",
+      "Nike ACG Zoom Gaiadome GORE-TEX Black"
+    ],
+    "minTemp": 1,
+    "note": "Для мокрого асфальта. Высокий чёрный ботинок подхватывает цвет куртки.",
+    "shoe": 3
+  }
 ];
